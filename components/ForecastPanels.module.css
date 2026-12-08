@@ -1,0 +1,13 @@
+.container {
+  container-type: inline-size;
+  width: 100%;
+}
+.plot {
+  width: 100%;
+  height: 370px;
+}
+@container (width < 760px) {
+  .plot {
+    height: calc(var(--models) * 225px + 72px);
+  }
+}

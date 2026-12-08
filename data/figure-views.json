@@ -1,0 +1,75 @@
+{
+  "price": [
+    "raw-ttf"
+  ],
+  "framework": [
+    "method"
+  ],
+  "indices": [
+    "indexed"
+  ],
+  "dispersion": [
+    "dispersion"
+  ],
+  "buffers": [
+    "storage-reference",
+    "raw-lng",
+    "raw-capacity"
+  ],
+  "seasonality": [
+    "raw-hdd-anomaly",
+    "profile-wind",
+    "profile-hydro"
+  ],
+  "news": [
+    "raw-media",
+    "raw-media-week"
+  ],
+  "coverage": [
+    "ttf-window-timeline"
+  ],
+  "abnormal": [
+    "ttf-ar-references",
+    "ttf-car-references"
+  ],
+  "ttf-hh": [
+    "pair-direct-daily",
+    "ttf-hh-horizon"
+  ],
+  "ttf-nbp": [
+    "pair-direct-daily",
+    "pair-direct-cumulative"
+  ],
+  "brent-wti": [
+    "pair-direct-daily",
+    "pair-direct-cumulative"
+  ],
+  "bandwidth": [
+    "hac-h1"
+  ],
+  "historical": [
+    "historical-distribution",
+    "historical-counts"
+  ],
+  "weekly": [
+    "h5"
+  ],
+  "annual": [
+    "annual-baseline"
+  ],
+  "pretrend": [
+    "pretrend-path",
+    "pretrend-prices"
+  ],
+  "residuals": [
+    "residuals",
+    "residual-acf"
+  ],
+  "news-sources": [
+    "news-comparison-daily",
+    "news-comparison-weekly"
+  ],
+  "annual-all": [
+    "annual-r2"
+  ]
+}

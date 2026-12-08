@@ -1,0 +1,11 @@
+node_modules/
+.next/
+.vercel/
+.env*
+!.env.example
+*.tsbuildinfo
+*.log
+.DS_Store
+__pycache__/
+release-data/
+blob-verification.json

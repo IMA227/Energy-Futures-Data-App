@@ -1,0 +1,361 @@
+"""Build a source inventory and a separate, content-addressed analytical release.
+
+Run against the author's final PDF/TeX and verified notebook outputs. Only
+metadata and purely descriptive tables belong in Git. No models are fitted.
+"""
+import argparse
+import csv
+import hashlib
+import gzip
+import json
+import re
+from collections import Counter
+from pathlib import Path
+from pypdf import PdfReader
+
+ROOT = Path(__file__).resolve().parents[1]
+META = ROOT / "data"
+FIGURES = {
+    "2.1": ("eda", "price", "TTF", "EUR/MWh"),
+    "3.1": ("event-study", "framework", "research design", "conceptual"),
+    "4.1": ("eda", "indices", "All six markets", "10 January 2022 = 100"),
+    "4.2": ("eda", "dispersion", "TTF, Henry Hub, NBP", "log percentage points"),
+    "4.3": ("eda", "buffers", "AGSI and ALSI", "%, GWh/day"),
+    "4.4": ("eda", "seasonality", "ERA5, ERA5-Land, ENTSO-E", "degree-days, GWh/day"),
+    "4.5": ("eda", "news", "GDELT all-media", "% of eligible URL-days"),
+    "5.1": ("event-study", "coverage", "TTF", "source sessions"),
+    "6.1": ("event-study", "abnormal", "TTF", "log percentage points"),
+    "6.2": ("benchmarks", "ttf-hh", "TTF and Henry Hub", "log percentage points"),
+    "6.3": ("benchmarks", "ttf-nbp", "TTF and NBP", "log percentage points"),
+    "6.4": ("benchmarks", "brent-wti", "Brent and WTI", "log percentage points"),
+    "6.5": ("robustness", "bandwidth", "H1 HAC sensitivity", "log percentage points"),
+    "6.6": ("robustness", "historical", "historical_windows.csv", "multiples of preceding dispersion"),
+    "7.1": ("ols", "weekly", "weekly physical model", "coefficient-specific units"),
+    "7.2": ("mean-forecasting", "annual", "mean_scores.csv", "out-of-sample R²"),
+    "D.1": ("did", "pretrend", "TTF–Henry Hub pre-event assessment", "daily log percentage points"),
+    "E.1": ("robustness", "residuals", "daily and weekly baseline residuals", "decimal log returns, correlations"),
+    "G.1": ("eda", "news-sources", "GDELT all-media and newspaper panel", "% of eligible URL-days"),
+    "G.2": ("mean-forecasting", "annual-all", "mean_scores.csv", "out-of-sample R²"),
+}
+TABLE_GROUPS = {
+    "eda": "2.1 4.1 4.2 4.3 4.4 4.5 A.1 A.2 A.3 A.4 A.5 A.6 A.7",
+    "event-study": "3.1 6.1 6.5 6.6 8.1",
+    "benchmarks": "5.1 6.2 6.3 6.4", "did": "D.3",
+    "ols": "7.1 7.4 7.5 B.1 B.2 E.1 E.2 E.3 E.4 G.1",
+    "robustness": "5.2 6.7 7.2 7.3 C.2 C.3 D.1 D.2 D.4 E.5",
+    "mean-forecasting": "7.6 C.1 F.3 F.4 G.2",
+    "quantile-forecasting": "7.7 7.8 F.1 F.2",
+}
+TEXT_TABLES = set("2.1 3.1 4.1 5.1 5.2 A.3 A.4 A.6 A.7 C.1 C.2 notation".split())
+TAG = re.compile(r"\\begin\{(figure|table|longtable)\}(.*?)\\end\{\1\}", re.S)
+TOKEN = re.compile(r"^(?:[-+]?\d+\.?\d*|[-+]?\.\d+)(?:[eE][-+]?\d+)?$")
+def digest(b):
+    return hashlib.sha256(b).hexdigest()
+
+def save(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+
+def braced(s, start):
+    assert s[start] == "{"
+    depth = 1
+    for i in range(start + 1, len(s)):
+        if s[i] in "{}" and s[i - 1] != "\\":
+            depth += 1 if s[i] == "{" else -1
+            if not depth:
+                return s[start + 1:i], i + 1
+    raise ValueError("Unbalanced TeX group")
+
+def text(s):
+    s = re.sub(r"\\enlargethispage\{[^}]*\}", "", s)
+    s = re.sub(r"\\phantom\{(?:[^{}]|\{[^{}]*\})*\}", "", s)
+    s = re.sub(r"\\flowmark\{(\d+)\}", r" [\1]", s)
+    s = re.sub(r"\\textsuperscript\{\\ensuremath\{(.*?)\}\}", r"\\textsuperscript{\1}", s)
+    super_map = str.maketrans("0123456789-+", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺")
+    s = re.sub(r"\\textsuperscript\{([0-9+-]+)\}", lambda m:m[1].translate(super_map), s)
+    s = re.sub(r"\\(?:par|strut)\b", " ", s)
+    s = s.replace(r"\rightarrow", "→").replace(r"\textless", "<").replace(r"\textgreater", ">")
+    s = re.sub(r"% WORD-BLOCK[^\n]*", "", s)
+    s = re.sub(r"\\(?:newline|linebreak)(?:\{\})?|\\\\", " ", s)
+    s = re.sub(r"\\(?:hyperlink|hypertarget|href)\{[^{}]*\}", "", s)
+    s = re.sub(r"\\eqref\{([^}]+)\}", lambda m: f"({REFS[m[1]]})", s)
+    s = re.sub(r"\\ref\{([^}]+)\}", lambda m: REFS[m[1]], s)
+    s = re.sub(r"\\(?:shortstack|makecell)(?:\[[^\]]*\])?", "", s)
+    s = s.replace(r"\textsuperscript{2}", "²").replace(r"\textsuperscript{3}", "³")
+    for a,b in {r"\%":"%",r"\&":"&",r"\_":"_",r"\$":"$",r"\,":" ",r"\;":" ",r"\ ":" ",r"\times":"×",r"\div":"÷",r"\leq":"≤",r"\geq":"≥",r"\approx":"≈",r"\Delta":"Δ",r"\tau":"τ",r"\mu":"μ",r"\alpha":"α",r"\beta":"β",r"\chi":"χ",r"\pm":"±",r"\sum":"Σ",r"\vert":"|",r"\textendash":"–",r"\textemdash":"—",r"\S":"§","---":"—","--":"–","~":" "}.items():
+        s=s.replace(a,b)
+    s=re.sub(r"\\(?:textbf|textit|emph|ensuremath|mathrm|text|mbox|operatorname|mathbf|hat|overline|textnormal|textasciitilde|protect|raggedright|RaggedRight|arraybackslash)\b","",s)
+    # Protect literal set delimiters while removing TeX grouping braces.
+    s=s.replace(r"\{","\ufff0").replace(r"\}","\ufff1")
+    s=s.replace("$","").replace("{","").replace("}","").replace(r"\(","").replace(r"\)","")
+    s=s.replace("\ufff0","{").replace("\ufff1","}").replace("R^2","R²")
+    return " ".join(s.split()).strip()
+
+def split_cells(s):
+    rows, row, buf, depth, i = [], [], "", 0, 0
+    while i < len(s):
+        char=s[i]
+        if depth==0 and s[i:i+2]==r"\\":
+            row.append(buf.strip()); rows.append(row); row=[]; buf=""; i+=2; continue
+        if char=="&" and depth==0 and (not i or s[i-1]!="\\"):
+            row.append(buf.strip());buf=""
+        else:
+            buf+=char
+            if char in "{}" and (not i or s[i-1]!="\\"):
+                depth += 1 if char=="{" else -1
+        i+=1
+    if buf.strip() or row:
+        row.append(buf.strip());rows.append(row)
+    return rows
+
+def expand_cells(row, columns=()):
+    cells=[]
+    for cell in row:
+        cell=cell.strip()
+        m=re.match(r"\\multicolumn\{(\d+)\}",cell)
+        if m:
+            _,j=braced(cell,m.end())
+            val,_=braced(cell,j)
+            start = len(cells)
+            for col in range(start, start + int(m[1])):
+                # Model-level statistics span the estimate and p-value cells
+                # in print. A shared fit statistic has no coefficient p-value.
+                is_p = columns and col > start and columns[col].endswith(" · p")
+                cells.append("" if is_p else text(val))
+        else:
+            cells.append(text(cell))
+    return cells
+
+def parse_panel(block):
+    if r"\endhead" in block:
+        head=block.split(r"\endfirsthead")[0]
+        block=head+block.split(r"\endhead")[-1]
+    if r"\toprule" in block:
+        block=block.split(r"\toprule",1)[1]
+    else:
+        return None
+    block=re.sub(r"(?m)^\s*%[^\n]*", "", block)
+    block=re.sub(r"\\(?:c?midrule)(?:\([^)]*\))?\{[\d-]+\}", "", block)
+    block=re.sub(r"\\(?:endfoot|endlastfoot|bottomrule|toprule|addlinespace)(?:\[[^\]]*\])?", "", block)
+    block=re.sub(r"\\end\{(?:tabular\*?|tabularx|longtable)\}.*","",block,flags=re.S)
+    # First midrule separates composite headers from observations.
+    header,sep,body=block.partition(r"\midrule")
+    rows=[expand_cells(r) for r in split_cells(header) if any(c.strip() for c in r)]
+    if not sep or not rows:
+        return None
+    heading=None
+    if len(rows)==1 and len(rows[0])>1 and len(set(rows[0]))==1 and r"\midrule" in body:
+        heading=rows[0][0]
+        header,_,body=body.partition(r"\midrule")
+        rows=[expand_cells(r) for r in split_cells(header) if any(c.strip() for c in r)]
+    width=max(len(r) for r in rows)
+    columns=[]
+    for i in range(width):
+        labels=list(dict.fromkeys(r[i] for r in rows if i<len(r) and r[i]))
+        columns.append(" · ".join(labels) or "Measure")
+    body=re.sub(r"\\midrule(?:\[[^\]]*\])?", "", body)
+    body=re.sub(r"\\(?:caption)(?:\[\])?\{[^{}]*\}(?:\\label\{[^}]+\})?", "", body)
+    out=[]
+    for r in split_cells(body):
+        cells=expand_cells(r, columns)
+        if not any(cells):continue
+        if len(cells)>width:
+            raise ValueError(f"Too many cells in {cells!r} / {columns!r}")
+        if len(set(cells))==1 and len(cells)>1 and cells[0].startswith("Panel "):cells=[cells[0]]
+        out.append(cells+[""]*(width-len(cells)))
+    return {"columns":columns,"rows":out,**({"heading":heading} if heading else {})} if out else None
+
+def panels(block, typ):
+    chunks=[block] if typ=="longtable" else [m[2] for m in re.finditer(r"\\begin\{(tabular\*?|tabularx)\}(.*?)\\end\{\1\}",block,re.S)]
+    return [p for c in chunks if (p:=parse_panel(c))]
+
+def pdf_list(pdf_text, word):
+    body=pdf_text.split("List of "+word+"\n")[-1]
+    end="List of Tables" if word=="Figures" else "Abbreviations and notation"
+    body=body.split(end)[0]
+    return re.findall(r"(?:^|[\n\f])([1-9A-G]\.\d+)\s",body)
+
+def release(path, key, obj):
+    data=json.dumps(obj,ensure_ascii=False,separators=(",",":"),allow_nan=False).encode("utf-8")
+    sha=digest(data); name=f"{key}-{sha[:16]}.json.gz"
+    path.mkdir(parents=True,exist_ok=True)
+    target=path/name
+    if not target.exists():
+        target.write_bytes(gzip.compress(data, compresslevel=8, mtime=0))
+    elif gzip.decompress(target.read_bytes()) != data:
+        raise ValueError(f"Existing release failed integrity check: {name}")
+    return {"file":name,"sha256":sha,"bytes":len(data)}
+
+# Non-exhibit cross-references in the final PDF. The supplied .aux predates
+# the last manuscript and lacks the final elastic-net equation label.
+PUBLISHED_REFS = {
+    "ref_yahoo_TTF": "n.d.-e", "ref_yahoo_NG": "n.d.-d",
+    "ref_nbp_dataset": "n.d.-d", "ref_yahoo_JKM": "n.d.-c",
+    "ref_yahoo_BZ": "n.d.-a", "ref_yahoo_CL": "n.d.-b",
+    "ref_cme_span_2022": "2022a", "sec:pre-event-bootstrap": "5.7.2",
+    "sec:weekly-adjustment-method": "5.6", "app:supporting-data": "A",
+    "eq:elastic-net-objective": "21",
+}
+REFS={}
+
+def caption_page(pages, kind, number, caption):
+    if number == "notation":
+        return next(i+1 for i,p in enumerate(pages) if "Abbreviations and notation" in p and "Autocorrelation function" in p)
+    tag = re.compile(r"\b" + kind.title() + " " + re.escape(number) + r"\s*:")
+    candidates = [(i+1, p[m.end():]) for i,p in enumerate(pages) for m in tag.finditer(p)]
+    if len(candidates) == 1:
+        return candidates[0][0]
+    # A citation can end with a colon at a line break before an equation.
+    # Require caption text to distinguish that case from an exhibit heading.
+    normal = lambda s: re.sub(r"[\W_]+", "", s.casefold())
+    prefix = normal(text(caption))[:24]
+    return next(page for page,following in candidates if normal(following).startswith(prefix))
+
+def block_notes(block):
+    notes = [
+        text(value) for value in re.findall(
+            r"\{\\small(?:\\microtypesetup\{[^{}]*\})?\\setstretch\{[\d.]+\}\s*(.*?)\\par\}",
+            block, re.S)
+    ]
+    return notes + ["["+n+"] "+text(value) for n,value in re.findall(r"(?m)^\\flownote\{(\d+)\}\s*(.+)$",block)]
+
+def labelled_panels(no, blocks, caption):
+    out = []
+    split_blocks = []
+    for typ, block in blocks:
+        if no == "D.2":
+            heads = list(re.finditer(r"\{\\small\\bfseries Panel [A-E]\.", block))
+            if len(heads) > 1:
+                positions = [0, *(h.start() for h in heads[1:]), len(block)]
+                split_blocks.extend((typ, block[a:b]) for a, b in zip(positions, positions[1:]))
+                continue
+        split_blocks.append((typ, block))
+    for typ, block in split_blocks:
+        group = panels(block, typ)
+        notes = block_notes(block)
+        heading = re.search(r"\{\\small\\bfseries (Panel [A-E].*?)\\par\}", block, re.S)
+        if heading and len(group) == 1:
+            group[0]["heading"] = text(heading[1])
+        elif not out and len(group) == 1 and " — Panel A" in caption:
+            group[0]["heading"] = caption.split(" — ", 1)[1]
+        for panel in group:
+            out.append({**panel, "notes": notes})
+
+    if no in {"6.3","G.2"}:
+        # These single printed tabulars change their statistical headings
+        # mid-table. Each block needs its own real columns in UI and exports.
+        original, = out
+        rows = original["rows"]
+        second_label = "Common-sample market" if no == "6.3" else "Central 80% prediction intervals"
+        cut = next(i for i,row in enumerate(rows) if row[0] == second_label)
+        first_heading = "H3 contrast" if no == "6.3" else "Mean forecasts"
+        second_heading = "Common-sample market components" if no == "6.3" else second_label
+        header_at = cut if no == "6.3" else cut+1
+        out = [
+            {**original, "heading": first_heading, "columns":[x.removeprefix("Mean forecasts · ") for x in original["columns"]], "rows":rows[:cut]},
+            {"heading":second_heading, "columns":rows[header_at], "rows":rows[header_at+1:], "notes":original["notes"]},
+        ]
+    elif no == "4.5":
+        panel, = out
+        rows = []
+        section = None
+        for row in panel["rows"]:
+            if row[0].startswith("Panel ") and not any(row[1:]):
+                section = row[0]
+            elif len(set(row)) == 1:
+                panel["notes"].insert(0, f"{section}. {row[0]}")
+            else:
+                assert section, row
+                rows.append([section, *row])
+        panel["columns"].insert(0, "Section")
+        panel["rows"] = rows
+    elif no in {"7.4","7.5"}:
+        for panel in out:
+            for i,row in enumerate(panel["rows"]):
+                if not row[0] and any(c.startswith("[") for c in row[1:]):
+                    row[0] = panel["rows"][i-1][0] + " · 95% confidence interval"
+    return out
+
+def compile_catalog(tex_file,pdf_file,release_dir):
+    REFS.clear()
+    REFS.update(PUBLISHED_REFS)
+    src=tex_file.read_text(encoding="utf-8-sig")
+    reader=PdfReader(str(pdf_file))
+    pages=[page.extract_text() or "" for page in reader.pages]
+    full="\f".join(pages)
+    ids={"figure":pdf_list(full,"Figures"),"table":pdf_list(full,"Tables")}
+    counts=Counter()
+    records=[]
+    last=None
+    blocks_to_check=[]
+    for m in TAG.finditer(src):
+        typ,block=m[1],m[2]
+        captions=list(re.finditer(r"\\caption(?:\[[^\]]*\])?\{",block))
+        if typ=="table" and len(captions)>1:
+            splits=[0]
+            for left,right in zip(captions,captions[1:]):
+                next_table=re.search(r"\\begin\{tabular(?:x|\*)?\}",block[left.end():right.start()])
+                if not next_table: raise ValueError("Missing second tabular")
+                splits.append(left.end()+next_table.start())
+            splits.append(len(block))
+            blocks_to_check.extend((typ,block[a:b]) for a,b in zip(splits,splits[1:]))
+        else:
+            blocks_to_check.append((typ,block))
+    for typ,block in blocks_to_check:
+        cap=re.search(r"\\caption(?:\[[^\]]*\])?\{",block)
+        if not cap:
+            if typ=="longtable":
+                records.append(("table","notation","Abbreviations and notation","notation",[(typ,block)]))
+            continue
+        captext,end=braced(block,cap.end()-1)
+        if captext=="(continued)" and r"\ContinuedFloat" in block:
+            last[4].append((typ,block));continue
+        kind="figure" if typ=="figure" else "table"
+        number=ids[kind][counts[kind]]
+        counts[kind]+=1
+        lab=re.search(r"\\label\{([^}]+)\}",block[end:])
+        assert lab,captext
+        REFS[lab[1]]=number
+        last=(kind,number,captext,lab[1],[(typ,block)])
+        records.append(last)
+    assert all(counts[k]==len(v) for k,v in ids.items()),(counts,ids)
+    contexts={}; coverage=[]
+    for kind,no,caption,label,blocks in records:
+        slug="notation" if no=="notation" else kind+"-"+no.lower().replace(".","-")
+        page=caption_page(pages, kind, no, caption)
+        if kind=="figure":
+            tab,view,source,units=FIGURES[no]
+        else:
+            tab=next((g for g,v in TABLE_GROUPS.items() if no in v.split()),"eda" if no=="notation" else None)
+            if not tab:raise ValueError(no)
+            view="table";source="Manuscript table transcription"; units="As labelled in the original columns and notes"
+            if no == "D.4":
+                units = "EUR/MWh"
+        entry={"id":slug,"kind":kind,"number":no,"caption":text(caption),"tab":tab,"view":view,"source":source,"units":units,
+               "origin":{"latexLabel":label,"pdfPage":page},"assets":re.findall(r"\\(?:includegraphics(?:\[[^\]]*\])?|centredplotaxes)\{([^}]+)\}"," ".join(b for t,b in blocks)),
+               "route":"/analysis/"+tab+"?result="+slug,"exports":["csv","xlsx"]}
+        if kind=="table":
+            pp=labelled_panels(no, blocks, entry["caption"])
+            if not pp:raise ValueError("No readable panels in "+no)
+            entry["panelTitles"]=[p.get("heading","Panel "+chr(65+i)) for i,p in enumerate(pp)]
+            # Keep shared notes once and put continuation-specific notes on
+            # the individual panel, including an explicitly empty note list.
+            notes=pp[0]["notes"]
+            if all(p["notes"]==notes for p in pp):
+                for p in pp:
+                    del p["notes"]
+            else:
+                notes=[]
+            payload={"title":entry["caption"].split(" — Panel A")[0],"panels":pp,"notes":notes}
+            entry["panels"]=len(pp)
+            if no in TEXT_TABLES: contexts[slug]=payload
+            else: entry["blob"]=release(release_dir,slug,payload)
+        coverage.append(entry)
+    save(META/"coverage.json",coverage);save(META/"context.json",contexts)
+    save(META/"manuscript.json",{"title":"The Russian Invasion of Ukraine and European Energy Futures Prices: Event-Study Evidence from Gas and Oil Markets, 2018–2024","sha256":digest(pdf_file.read_bytes()),"texSha256":digest(tex_file.read_bytes()),"pages":len(pages),"numberedFigures":counts["figure"],"numberedTables":counts["table"],"additionalTables":["Abbreviations and notation"],"nonAnalyticalGraphics":["University logo on title page","Author declaration"],"verifiedOn":"2026-12-08"})
+    print(dict(counts),"and notation",sum(e.get("panels",0) for e in coverage),"table panels")
+
+if __name__=="__main__":
+    ap=argparse.ArgumentParser()
+    ap.add_argument("--tex",type=Path,required=True);ap.add_argument("--pdf",type=Path,required=True);ap.add_argument("--release-dir",type=Path,required=True)
+    args=ap.parse_args();compile_catalog(args.tex,args.pdf,args.release_dir)

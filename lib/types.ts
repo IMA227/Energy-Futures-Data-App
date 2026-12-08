@@ -1,0 +1,158 @@
+export type Cell = string | number | null;
+export type Row = Cell[];
+export type Chart = {
+  x: string;
+  facetBy?: string;
+  ys: string[];
+  series?: string | null;
+  type?: "line" | "bar" | "scatter";
+};
+export type Frame = {
+  id?: string;
+  title: string;
+  columns: string[];
+  rows: Row[];
+  unit: string;
+  note: string;
+  source: string;
+  sha256?: string;
+  verifiedOn?: string;
+  chart?: Chart | null;
+  market?: string;
+  filters?: string[];
+  defaults?: Record<string, string>;
+  kind: string;
+  units?: Record<string, string>;
+};
+export type BlobRef = { file: string; sha256: string; bytes: number };
+export type Coverage = {
+  id: string;
+  kind: string;
+  number: string;
+  caption: string;
+  tab: string;
+  view: string;
+  units: string;
+  source: string;
+  origin: { latexLabel: string; pdfPage: number | null };
+  route: string;
+  panels?: number;
+  panelTitles?: string[];
+  blob?: BlobRef;
+};
+export type Result = {
+  id: string;
+  title: string;
+  tab: string;
+  group: string;
+  unit: string;
+  units?: Record<string, string>;
+  facetBy?: string;
+  x: string | null;
+  ys: string[];
+  series?: string | null;
+  filters: string[];
+  default: Record<string, string>;
+  chart: string;
+  note: string;
+  kind: string;
+  sources: { path: string; sha256: string }[];
+  count: number;
+  verifiedOn: string;
+  blob: BlobRef;
+};
+export const prettify = (s: string) => labels[s] ?? s.replaceAll("_", " ");
+const labels: Record<string, string> = {
+  residual_RMSE: "Residual RMSE (log pp)",
+  residual_MAE: "Residual MAE (log pp)",
+  StorageFill: "2022 filling",
+  StorageFillReference: "2018–2021 reference",
+  StorageGap: "Filling gap (pp)",
+  ISOWeek: "ISO week",
+  EventTime: "Source sessions from invasion",
+  mean_width: "Mean interval width",
+  coverage: "Observed coverage",
+  queried_days: "Days in source week",
+  post_7: "Primary [0, +7]",
+  ElasticNet: "Elastic Net",
+  QRF: "QRF",
+  AR: "Abnormal return",
+  CAR_from_event0: "CAR from invasion",
+  CAR_from_minus30: "CAR from anticipation",
+  BR: "Daily direct difference",
+  centred_BR: "Daily centred difference",
+  direct_cumulative_log_pp: "Direct cumulative difference",
+  daily_gap_log_pp: "Daily matched difference",
+  matched_count: "Cumulative matched intervals",
+  reference_count: "Reference intervals",
+  reference_mean_log_pp: "Reference mean difference (log pp)",
+  centred_cumulative_log_pp: "Centred cumulative difference",
+  direct_cumulative_from_event0: "Cumulative direct difference",
+  centred_cumulative_from_event0: "Cumulative centred difference",
+  CI_low: "Lower 95% limit",
+  CI_high: "Upper 95% limit",
+  estimate_log_pp: "Estimate (log pp)",
+  CI_low_log_pp: "Lower 95% limit (log pp)",
+  CI_high_log_pp: "Upper 95% limit (log pp)",
+  HAC_SE_log_pp: "HAC standard error (log pp)",
+  normal_mean_log_pp: "Normal mean (log pp/session)",
+  AR_CI_high: "AR upper 95% limit",
+  AR_CI_low: "AR lower 95% limit",
+  HAC_bandwidth_sessions: "HAC bandwidth (sessions)",
+  hypothesis: "Hypothesis",
+  procedure: "Inference procedure",
+  se_log_pp: "Standard error (log pp)",
+  df: "Degrees of freedom",
+  reference_n: "Reference observations",
+  event_n: "Event observations",
+  ci95_low_log_pp: "Lower 95% limit (log pp)",
+  ci95_high_log_pp: "Upper 95% limit (log pp)",
+  CI_below_zero: "Intervals below zero",
+  AuditedReturn: "Eligible log return",
+  R2: "R²",
+  OOS_R2: "Out-of-sample R²",
+  p_two_sided: "Two-sided p",
+  HAC_SE: "HAC standard error",
+  post_endpoint: "Post-event endpoint",
+  estimation: "Reference period",
+  window: "Event window",
+  period: "Evaluation period",
+  variant: "News specification",
+  normalised_status: "Normalisation status",
+  rolling_sd_20: "20-session dispersion",
+  log_pp: "Return differential (log pp)",
+  interval_score: "Interval score",
+  CAR_log_pp: "CAR (log pp)",
+  q10: "10th percentile",
+  q50: "Median",
+  q90: "90th percentile",
+  coverage_pct: "Observed coverage",
+  sum_coefficients: "Sum of lag coefficients",
+  mechanism: "Physical indicator",
+  term: "Regressor",
+  default: "Default",
+  NoNews: "Without news",
+  AllMediaNews: "All-media news",
+  PanelNews: "Newspaper-panel news",
+  HistoricalMean: "Historical mean",
+  ZeroReturn: "Zero return",
+  RandomForest: "Random Forest",
+  LinearQR: "Linear quantile regression",
+  HistoricalQuantiles: "Recursive historical quantiles",
+  HenryHub: "Henry Hub",
+  main: "Original reference",
+  long_396: "Longer reference",
+  main_7: "Primary [0, +7]",
+  pre_30: "Anticipation [−30, −1]",
+  post_30: "Extended [0, +30]",
+  around_7: "Around event [−7, +7]",
+};
+export const MARKET_COLOURS: Record<string, string> = {
+  TTF: "#1c9d9a",
+  HenryHub: "#ba6c20",
+  "Henry Hub": "#ba6c20",
+  NBP: "#876dcc",
+  JKM: "#ce527f",
+  Brent: "#3b79bb",
+  WTI: "#89923a",
+};

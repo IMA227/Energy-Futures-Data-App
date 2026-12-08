@@ -1,0 +1,538 @@
+"use client";
+import {
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+  useState,
+  type Ref,
+} from "react";
+import dynamic from "next/dynamic";
+import { chartData, visibleObservations } from "@/lib/chart-data";
+import { exportRows } from "@/lib/export";
+import HorizonControls from "./HorizonControls";
+import { accuracyMeasures, forecastView, rawQuantiles } from "@/lib/forecast-view";
+import { prettify, type Frame, type Cell } from "@/lib/types";
+const Plot = dynamic(() => import("./Plot"), {
+  ssr: false,
+  loading: () => (
+    <p className="status" role="status">
+      Preparing chart…
+    </p>
+  ),
+});
+const ForecastPanels = dynamic(() => import("./ForecastPanels"), {
+  ssr: false,
+  loading: () => <p className="status" role="status">Preparing chart…</p>,
+});
+const PAGE = 20,
+  empty: string[] = [];
+function display(v: Cell, column: string, frameId?: string) {
+  if (typeof v === "number" && (frameId === "inference-comparison" || frameId === "welch-event")) {
+    if (column === "p_two_sided") return v.toFixed(4);
+    if (column === "df" || column.endsWith("_log_pp")) return v.toFixed(2);
+  }
+  if (
+    typeof v === "number" &&
+    /^(period|year)$/i.test(column) &&
+    v >= 1900 &&
+    v < 2200
+  )
+    return String(v);
+  if (v === null || v === "") return "—";
+  if (typeof v !== "number") return prettify(v);
+  if (v !== 0 && Math.abs(v) < 0.0001) return v.toExponential(3);
+  return v.toLocaleString("en-GB", { maximumFractionDigits: 6 });
+}
+export type DataViewHandle = { resetView: () => void };
+type Props = {
+  frame: Frame;
+  ref?: Ref<DataViewHandle>;
+  onReset?: () => void;
+  initial?: Record<string, string>;
+  compact?: boolean;
+  children?: React.ReactNode;
+};
+export default function DataView({
+  frame: source,
+  ref,
+  onReset,
+  initial,
+  compact = false,
+  children,
+}: Props) {
+  const [metric, setMetric] = useState("");
+  const [horizon, setHorizon] = useState(30);
+  const [raw, setRaw] = useState(false);
+  const metrics = useMemo(() => accuracyMeasures(source), [source]);
+  const frame = useMemo(() => forecastView(source, metric, raw), [source, metric, raw]);
+  const defaults = useMemo(
+    () => ({ ...frame.defaults, ...initial }),
+    [frame.defaults, initial],
+  );
+  const defaultMode = source.chart ? "chart" : "table";
+  const [mode, setMode] = useState<"chart" | "table">(defaultMode),
+    [filters, setFilters] = useState<Record<string, string>>(defaults),
+    [q, setQ] = useState(""),
+    [page, setPage] = useState(0),
+    [sort, setSort] = useState({ key: -1, sign: 1 }),
+    [from, setFrom] = useState(""),
+    [to, setTo] = useState(""),
+    [zoom, setZoom] = useState<string[] | null>(null),
+    [hidden, setHidden] = useState<string[]>([]),
+    [revision, setRevision] = useState(0),
+    [full, setFull] = useState(false),
+    [busy, setBusy] = useState(""),
+    [error, setError] = useState("");
+  const container = useRef<HTMLElement>(null),
+    button = useRef<HTMLButtonElement>(null);
+  const ds = frame.columns,
+    facets = frame.filters ?? empty;
+  const options = useMemo(
+    () =>
+      Object.fromEntries(
+        facets.map((key) => [
+          key,
+          Array.from(
+            new Set(frame.rows.map((r) => String(r[ds.indexOf(key)] ?? ""))),
+          ).filter(Boolean),
+        ]),
+      ),
+    [facets, frame.rows, ds],
+  );
+  const date = ds.findIndex(
+    (k) => k === "Date" || k === "event_end" || k === "date",
+  );
+  const eventSession = frame.id === "ttf-hh-horizon" ? ds.indexOf("EventTime") : -1;
+  const filtered = useMemo(
+    () =>
+      frame.rows.filter((r) => {
+        if (eventSession >= 0 && Number(r[eventSession]) > horizon) return false;
+        if (
+          date >= 0 &&
+          ((from && String(r[date]) < from) || (to && String(r[date]) > to))
+        )
+          return false;
+        if (
+          facets.some(
+            (f) =>
+              filters[f] &&
+              options[f]?.includes(filters[f]) &&
+              String(r[ds.indexOf(f)]) !== filters[f],
+          )
+        )
+          return false;
+        return (
+          !q ||
+          r.some((c) =>
+            String(c ?? "")
+              .toLowerCase()
+              .includes(q.toLowerCase()),
+          )
+        );
+      }),
+    [frame.rows, eventSession, horizon, date, from, to, facets, filters, options, ds, q],
+  );
+  const plot = useMemo(() => chartData(frame, filtered), [frame, filtered]);
+  const onView = useCallback((range: string[] | null, inactive: string[]) => {
+    setZoom(range);
+    setHidden(inactive);
+    setPage(0);
+  }, []);
+  const clearExtent = () => {
+    setZoom(null);
+    setHidden([]);
+    setPage(0);
+    setRevision((n) => n + 1);
+  };
+  const setDateBound = (bound: "from" | "to", value: string) => {
+    if (value === (bound === "from" ? from : to)) return;
+    if (bound === "from") setFrom(value);
+    else setTo(value);
+    clearExtent();
+  };
+  const resetFilters = () => {
+    setHorizon(30);
+    setMetric("");
+    setRaw(false);
+    setFilters(defaults);
+    setFrom("");
+    setTo("");
+    setQ("");
+    setSort({ key: -1, sign: 1 });
+    clearExtent();
+  };
+  const resetView = () => {
+    resetFilters();
+    setMode(defaultMode);
+    setError("");
+    setFull(false);
+    container.current
+      ?.querySelectorAll<HTMLDetailsElement>("details[open]")
+      .forEach((details) => {
+        details.open = false;
+      });
+    container.current?.querySelector(".table-scroll")?.scrollTo(0, 0);
+    onReset?.();
+  };
+  useImperativeHandle(ref, () => ({ resetView }));
+  const shown = useMemo(() => {
+    let out = visibleObservations(frame, filtered, plot, zoom, hidden);
+    if (sort.key >= 0) {
+      out = [...out].sort((a, b) => {
+        const x = a[sort.key],
+          y = b[sort.key];
+        if (x === null) return y === null ? 0 : 1;
+        if (y === null) return -1;
+        return (
+          sort.sign *
+          (typeof x === "number" && typeof y === "number"
+            ? x - y
+            : String(x).localeCompare(String(y), "en", { numeric: true }))
+        );
+      });
+    }
+    return out;
+  }, [filtered, frame, plot, hidden, zoom, sort]);
+  const visibleCols = ds
+    .map((name, i) => ({ name, i }))
+    .filter(
+      (c) =>
+        !plot?.series.some((s) => s.measure === c.name) ||
+        plot.series.some(
+          (s) => s.measure === c.name && !hidden.includes(s.name),
+        ),
+    );
+  const last = Math.max(0, Math.ceil(shown.length / PAGE) - 1),
+    current = Math.min(page, last);
+  const snapshot = async (format: "csv" | "xlsx") => {
+    setBusy(format);
+    setError("");
+    try {
+      const dest = { ...frame, columns: visibleCols.map(({ name }) => name) };
+      const data = shown.map((row) => visibleCols.map(({ i }) => row[i]));
+      await exportRows(
+        format,
+        dest,
+        data,
+        JSON.stringify({
+          ...(eventSession >= 0 ? { finalEventSession: horizon } : {}),
+          filters,
+          search: q,
+          from,
+          to,
+          visibleRange: zoom ? [zoom[0], zoom.at(-1)] : null,
+          hidden,
+        }),
+      );
+    } catch {
+      setError("The export could not be created. Please retry.");
+    } finally {
+      setBusy("");
+    }
+  };
+  useEffect(() => {
+    if (!full) return;
+    const initialFocus = document.activeElement as HTMLElement;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    button.current?.focus();
+    const key = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setFull(false);
+      if (e.key === "Tab") {
+        const list = container.current?.querySelectorAll<HTMLElement>(
+          "button:not(:disabled), input, select, summary, a[href]",
+        );
+        if (!list?.length) return;
+        const first = list[0],
+          last = list[list.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    window.addEventListener("keydown", key);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener("keydown", key);
+      initialFocus?.focus();
+    };
+  }, [full]);
+  return (
+    <section
+      ref={container}
+      className={
+        "data-card " + (full ? "expanded " : "") + (compact ? "compact" : "")
+      }
+      role={full ? "dialog" : undefined}
+      aria-modal={full || undefined}
+      aria-label={frame.title}
+    >
+      <header className="data-head">
+        <div>
+          <span className="eyebrow">{frame.kind}</span>
+          <h3>{frame.title}</h3>
+        </div>
+        <button
+          ref={button}
+          className="icon-btn"
+          onClick={() => setFull(!full)}
+          aria-label={full ? "Exit full screen" : "Full screen"}
+          title={full ? "Exit full screen" : "Full screen"}
+        >
+          {full ? "↙" : "⛶"}
+        </button>
+      </header>
+      {children}
+      {eventSession >= 0 && (
+        <HorizonControls frame={frame} end={horizon} onChange={(end) => {
+          setHorizon(end);
+          clearExtent();
+        }} />
+      )}
+      {facets.length > 0 && (
+        <div className="controls">
+          {facets.map((f) => (
+            <label key={f}>
+              {prettify(f)}
+              <select
+                value={options[f]?.includes(filters[f]) ? filters[f] : ""}
+                onChange={(e) => {
+                  setFilters({ ...filters, [f]: e.target.value });
+                  clearExtent();
+                }}
+              >
+                {frame.id !== "inference-comparison" && <option value="">All</option>}
+                {options[f].map((v) => (
+                  <option key={v} value={v}>
+                    {prettify(v)}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ))}
+        </div>
+      )}
+      {source.columns.includes(rawQuantiles[0]) && (
+        <label>
+          Quantile paths
+          <select
+            value={raw ? "raw" : "scored"}
+            onChange={(e) => {
+              setRaw(e.target.value === "raw");
+              clearExtent();
+            }}
+          >
+            <option value="scored">Ordered quantiles used for scoring</option>
+            <option value="raw">Raw fitted quantiles</option>
+          </select>
+        </label>
+      )}
+      {metrics.length > 1 && (
+        <label>
+          Forecast accuracy measure
+          <select
+            value={metric}
+            onChange={(e) => {
+              setMetric(e.target.value);
+              clearExtent();
+            }}
+          >
+            <option value="">Reported measures</option>
+            {metrics.map((m) => (
+              <option value={m} key={m}>
+                {prettify(m)}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      <div className="viewbar">
+        <div className="segment" aria-label="Representation">
+          {frame.chart && (
+            <button
+              aria-pressed={mode === "chart"}
+              onClick={() => setMode("chart")}
+            >
+              Chart
+            </button>
+          )}
+          <button
+            aria-pressed={mode === "table"}
+            onClick={() => setMode("table")}
+          >
+            Table
+          </button>
+        </div>
+        <div className="tools">
+          <button onClick={resetView}>Reset view</button>
+          <button
+            disabled={!!busy || !shown.length}
+            onClick={() => snapshot("csv")}
+          >
+            ↓ CSV
+          </button>
+          <button
+            disabled={!!busy || !shown.length}
+            onClick={() => snapshot("xlsx")}
+          >
+            {busy === "xlsx" ? "Preparing…" : "↓ Excel"}
+          </button>
+        </div>
+      </div>
+      {!compact && (
+        <details className="filter-disclosure">
+          <summary>
+            Search and filter{q || from || to ? " · active" : ""}
+          </summary>
+          <div className="controls">
+            <label>
+              Search observations
+              <input
+                type="search"
+                value={q}
+                placeholder="Market, date or value"
+                onChange={(e) => {
+                  setQ(e.target.value);
+                  clearExtent();
+                }}
+              />
+            </label>
+            {date >= 0 && (
+              <>
+                <label>
+                  From
+                  <input
+                    type="date"
+                    value={from}
+                    max={to || undefined}
+                    onInput={(e) => setDateBound("from", e.currentTarget.value)}
+                    onChange={(e) => setDateBound("from", e.currentTarget.value)}
+                    onBlur={(e) => setDateBound("from", e.currentTarget.value)}
+                  />
+                </label>
+                <label>
+                  To
+                  <input
+                    type="date"
+                    value={to}
+                    min={from || undefined}
+                    onInput={(e) => setDateBound("to", e.currentTarget.value)}
+                    onChange={(e) => setDateBound("to", e.currentTarget.value)}
+                    onBlur={(e) => setDateBound("to", e.currentTarget.value)}
+                  />
+                </label>
+              </>
+            )}
+          </div>
+        </details>
+      )}
+      {error && <p role="alert">{error}</p>}
+      {!filtered.length ? (
+        <div className="status" role="status">
+          No observations match this selection.{" "}
+          <button onClick={resetFilters}>Reset filters</button>
+        </div>
+      ) : mode === "chart" && plot ? (
+        frame.chart?.facetBy ? (
+          <ForecastPanels frame={frame} rows={filtered} data={plot}
+            selection={{ range: zoom, hidden }} onView={onView} reset={revision} />
+        ) : <Plot
+          frame={frame}
+          data={plot}
+          selection={{ range: zoom, hidden }}
+          onView={onView}
+          reset={revision}
+        />
+      ) : (
+        <>
+          <div className="table-scroll" tabIndex={0}>
+            <table>
+              <thead>
+                <tr>
+                  {visibleCols.map(({ name, i }) => (
+                    <th
+                      key={i}
+                      scope="col"
+                      aria-sort={
+                        sort.key === i
+                          ? sort.sign === 1
+                            ? "ascending"
+                            : "descending"
+                          : "none"
+                      }
+                    >
+                      <button
+                        onClick={() => {
+                          setSort({
+                            key: i,
+                            sign: sort.key === i ? -sort.sign : 1,
+                          });
+                          setPage(0);
+                        }}
+                      >
+                        {prettify(name)}{" "}
+                        {sort.key === i ? (sort.sign === 1 ? "↑" : "↓") : "↕"}
+                      </button>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {shown
+                  .slice(current * PAGE, (current + 1) * PAGE)
+                  .map((r, j) => (
+                    <tr key={j}>
+                      {visibleCols.map(({ i }) => (
+                        <td
+                          className={typeof r[i] === "number" ? "num" : ""}
+                          key={i}
+                        >
+                          {display(r[i], ds[i], frame.id)}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="pager">
+            <span>
+              {(shown.length ? current * PAGE + 1 : 0).toLocaleString("en-GB")}–
+              {Math.min((current + 1) * PAGE, shown.length).toLocaleString(
+                "en-GB",
+              )}{" "}
+              of {shown.length.toLocaleString("en-GB")}
+            </span>
+            <div>
+              <button
+                disabled={current === 0}
+                onClick={() => setPage(current - 1)}
+              >
+                Previous
+              </button>
+              <button
+                disabled={current >= last}
+                onClick={() => setPage(current + 1)}
+              >
+                Next
+              </button>
+            </div>
+          </div>
+        </>
+      )}
+      <div className="caption">
+        {frame.unit && <strong>{frame.unit}. </strong>}
+        {frame.note}
+        {filters.model && ds.includes("Specification detail") && (
+          <span> {filtered[0]?.[ds.indexOf("Specification detail")]}</span>
+        )}
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "market": "NBP",
+    "end": "2024-12-27",
+    "start": "2024-12-24",
+    "evidence": "https://www.ice.com/publicdocs/futures/IFEu_Christmas_and_New_Year_2024.pdf"
+  },
+  {
+    "market": "TTF",
+    "end": "2022-04-18",
+    "start": "2022-04-14",
+    "evidence": "https://www.cmegroup.com/tools-information/holiday-calendar/files/2022-good-friday-holiday-schedule.xls"
+  },
+  {
+    "market": "HenryHub",
+    "end": "2022-04-18",
+    "start": "2022-04-14",
+    "evidence": "https://www.cmegroup.com/tools-information/holiday-calendar/files/2022-good-friday-holiday-schedule.xls"
+  },
+  {
+    "market": "Brent",
+    "end": "2022-04-18",
+    "start": "2022-04-14",
+    "evidence": "https://www.cmegroup.com/tools-information/holiday-calendar/files/2022-good-friday-holiday-schedule.xls"
+  },
+  {
+    "market": "WTI",
+    "end": "2022-04-18",
+    "start": "2022-04-14",
+    "evidence": "https://www.cmegroup.com/tools-information/holiday-calendar/files/2022-good-friday-holiday-schedule.xls"
+  },
+  {
+    "market": "TTF",
+    "end": "2018-04-02",
+    "start": "2018-03-29",
+    "evidence": "https://www.cmegroup.com/tools-information/holiday-calendar/files/2018-holiday-calendars.zip"
+  },
+  {
+    "market": "TTF",
+    "end": "2018-12-26",
+    "start": "2018-12-24",
+    "evidence": "https://www.cmegroup.com/tools-information/holiday-calendar/files/2018-holiday-calendars.zip"
+  },
+  {
+    "market": "TTF",
+    "end": "2019-01-02",
+    "start": "2018-12-31",
+    "evidence": "https://www.cmegroup.com/tools-information/holiday-calendar/files/2018-holiday-calendars.zip"
+  },
+  {
+    "market": "TTF",
+    "end": "2019-04-22",
+    "start": "2019-04-18",
+    "evidence": "https://www.cmegroup.com/tools-information/holiday-calendar/files/2019-holiday-calendars.zip"
+  },
+  {
+    "market": "TTF",
+    "end": "2019-12-26",
+    "start": "2019-12-24",
+    "evidence": "https://www.cmegroup.com/tools-information/holiday-calendar/files/2019-holiday-calendars.zip"
+  },
+  {
+    "market": "TTF",
+    "end": "2020-01-02",
+    "start": "2019-12-31",
+    "evidence": "https://www.cmegroup.com/tools-information/holiday-calendar/files/2019-holiday-calendars.zip"
+  },
+  {
+    "market": "TTF",
+    "end": "2020-04-13",
+    "start": "2020-04-09",
+    "evidence": "https://www.cmegroup.com/tools-information/holiday-calendar/files/2020-holiday-calendars.zip"
+  },
+  {
+    "market": "TTF",
+    "end": "2020-12-28",
+    "start": "2020-12-24",
+    "evidence": "https://www.cmegroup.com/tools-information/holiday-calendar/files/2020-holiday-calendars.zip"
+  },
+  {
+    "market": "TTF",
+    "end": "2021-01-04",
+    "start": "2020-12-31",
+    "evidence": "https://www.cmegroup.com/tools-information/holiday-calendar/files/2020-holiday-calendars.zip"
+  },
+  {
+    "market": "TTF",
+    "end": "2021-04-05",
+    "start": "2021-04-01",
+    "evidence": "https://www.cmegroup.com/tools-information/holiday-calendar/files/2021-holiday-calendars.zip"
+  },
+  {
+    "market": "TTF",
+    "end": "2021-12-27",
+    "start": "2021-12-23",
+    "evidence": "https://www.cmegroup.com/tools-information/holiday-calendar/files/2021-holiday-calendars.zip"
+  },
+  {
+    "market": "TTF",
+    "end": "2022-12-27",
+    "start": "2022-12-23",
+    "evidence": "https://www.cmegroup.com/tools-information/holiday-calendar/files/2022-holiday-calendars.zip"
+  },
+  {
+    "market": "TTF",
+    "end": "2023-01-03",
+    "start": "2022-12-30",
+    "evidence": "https://www.cmegroup.com/tools-information/holiday-calendar/files/2022-holiday-calendars.zip"
+  }
+]

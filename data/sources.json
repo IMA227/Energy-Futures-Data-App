@@ -1,0 +1,684 @@
+{
+  "Brent_Futures_2018_2024.xlsx": {
+    "url": "https://masterthesisdata2026.blob.core.windows.net/thesis-data/Brent_Futures_2018_2024.xlsx",
+    "sha256": "fd5dcb8921ed5b8b61d409bb5f8708934499d9af07522b190f838969fce8e573",
+    "verifiedOn": "2026-12-08",
+    "observationPeriod": "2018–2024",
+    "name": "Brent",
+    "provider": "Yahoo Finance",
+    "variables": [
+      {
+        "id": "brent",
+        "name": "Brent",
+        "provider": "Yahoo Finance",
+        "geography": "International seaborne crude",
+        "field": "Close",
+        "units": "USD/barrel",
+        "worksheet": "Sheet1",
+        "analysis": "/analysis/eda?result=raw-brent",
+        "manuscriptExhibits": [],
+        "notebook": "05_Brent_EDA.ipynb",
+        "analyticalOutputs": [
+          "nb-brent-9-0",
+          "nb-brent-9-1",
+          "nb-brent-9-2",
+          "nb-brent-10-0",
+          "nb-brent-10-1",
+          "nb-brent-11-0",
+          "nb-brent-11-1",
+          "nb-brent-12-0",
+          "nb-brent-13-0",
+          "nb-brent-14-0",
+          "nb-brent-15-0",
+          "nb-brent-16-0"
+        ]
+      }
+    ]
+  },
+  "DTRS_Regression.xlsx": {
+    "url": "https://masterthesisdata2026.blob.core.windows.net/thesis-data/DTRS_Regression.xlsx",
+    "sha256": "e4452efdcf68e850b14d6ad4de0447642c85b84a7db91f772e14db0532c0e908",
+    "verifiedOn": "2026-12-08",
+    "observationPeriod": "2018–2024",
+    "name": "LNG send-out / Declared reference send-out capacity",
+    "provider": "Gas Infrastructure Europe · ALSI",
+    "variables": [
+      {
+        "id": "lng",
+        "name": "LNG send-out",
+        "provider": "Gas Infrastructure Europe · ALSI",
+        "geography": "Published EU LNG-terminal aggregate",
+        "field": "sendOut_gwh_day",
+        "units": "GWh/day",
+        "worksheet": "DTRS",
+        "analysis": "/analysis/eda?result=raw-lng",
+        "manuscriptExhibits": [
+          "figure-4-3"
+        ],
+        "notebook": "08_LNG_SendOut_DTRS_EDA.ipynb",
+        "analyticalOutputs": [
+          "nb-lng-9-0",
+          "nb-lng-9-1",
+          "nb-lng-9-2",
+          "nb-lng-10-0",
+          "nb-lng-10-1",
+          "nb-lng-11-0",
+          "nb-lng-11-1",
+          "nb-lng-13-0",
+          "nb-lng-14-0",
+          "nb-lng-15-0",
+          "nb-lng-16-0",
+          "nb-lng-17-0",
+          "nb-lng-18-0",
+          "nb-lng-18-1",
+          "nb-lng-19-0"
+        ]
+      },
+      {
+        "id": "capacity",
+        "name": "Declared reference send-out capacity",
+        "provider": "Gas Infrastructure Europe · ALSI",
+        "geography": "Published EU LNG-terminal aggregate",
+        "field": "dtrs_gwh_day",
+        "units": "GWh/day",
+        "worksheet": "DTRS",
+        "analysis": "/analysis/eda?result=raw-capacity",
+        "manuscriptExhibits": [
+          "figure-4-3"
+        ],
+        "notebook": "08_LNG_SendOut_DTRS_EDA.ipynb",
+        "analyticalOutputs": [
+          "nb-lng-9-0",
+          "nb-lng-9-1",
+          "nb-lng-9-2",
+          "nb-lng-10-0",
+          "nb-lng-10-1",
+          "nb-lng-11-0",
+          "nb-lng-11-1",
+          "nb-lng-13-0",
+          "nb-lng-14-0",
+          "nb-lng-15-0",
+          "nb-lng-16-0",
+          "nb-lng-17-0",
+          "nb-lng-18-0",
+          "nb-lng-18-1",
+          "nb-lng-19-0"
+        ]
+      }
+    ]
+  },
+  "HDD_country_daily_2018_2024_regression_ready.xlsx": {
+    "url": "https://masterthesisdata2026.blob.core.windows.net/thesis-data/HDD_country_daily_2018_2024_regression_ready.xlsx",
+    "sha256": "c6edde3cc97f7b71a476236389c8c4eab15a75bb8b68434fdfbcd78f5d689b6d",
+    "verifiedOn": "2026-12-08",
+    "observationPeriod": "2018–2024",
+    "name": "Heating degree days",
+    "provider": "Copernicus · ERA5 and ERA5-Land",
+    "variables": [
+      {
+        "id": "hdd",
+        "name": "Heating degree days",
+        "provider": "Copernicus · ERA5 and ERA5-Land",
+        "geography": "EU-27 plus the United Kingdom, fixed 2021 population weights",
+        "field": "HDD_Europe_PopWeighted",
+        "units": "degree-days/day",
+        "worksheet": "Regression_Ready",
+        "analysis": "/analysis/eda?result=raw-hdd",
+        "manuscriptExhibits": [],
+        "notebook": "09_HDD_Heating_Demand_EDA.ipynb",
+        "analyticalOutputs": [
+          "nb-hdd-9-0",
+          "nb-hdd-9-1",
+          "nb-hdd-9-2",
+          "nb-hdd-10-0",
+          "nb-hdd-10-1",
+          "nb-hdd-10-2",
+          "nb-hdd-11-0",
+          "nb-hdd-11-1",
+          "nb-hdd-12-1",
+          "nb-hdd-13-0",
+          "nb-hdd-14-0",
+          "nb-hdd-15-0",
+          "nb-hdd-16-0",
+          "nb-hdd-16-1",
+          "nb-hdd-17-0",
+          "nb-hdd-18-0"
+        ]
+      }
+    ]
+  },
+  "Henry_Hub_Futures_2018_2024.xlsx": {
+    "url": "https://masterthesisdata2026.blob.core.windows.net/thesis-data/Henry_Hub_Futures_2018_2024.xlsx",
+    "sha256": "a19e6b1db84ff0f29c1c00252217b79ed2ad81dade27ca430006f084c32f79a6",
+    "verifiedOn": "2026-12-08",
+    "observationPeriod": "2018–2024",
+    "name": "Henry Hub",
+    "provider": "Yahoo Finance",
+    "variables": [
+      {
+        "id": "henryhub",
+        "name": "Henry Hub",
+        "provider": "Yahoo Finance",
+        "geography": "US natural gas, Louisiana",
+        "field": "Close",
+        "units": "USD/MMBtu",
+        "worksheet": "Sheet1",
+        "analysis": "/analysis/eda?result=raw-henryhub",
+        "manuscriptExhibits": [],
+        "notebook": "02_Henry_Hub_EDA.ipynb",
+        "analyticalOutputs": [
+          "nb-henryhub-9-0",
+          "nb-henryhub-9-1",
+          "nb-henryhub-9-2",
+          "nb-henryhub-10-0",
+          "nb-henryhub-10-1",
+          "nb-henryhub-11-0",
+          "nb-henryhub-11-1",
+          "nb-henryhub-12-0",
+          "nb-henryhub-13-0",
+          "nb-henryhub-14-0",
+          "nb-henryhub-15-0",
+          "nb-henryhub-16-0"
+        ]
+      }
+    ]
+  },
+  "Hydro_Europe_Daily_2018_2024_Regression_Ready.xlsx": {
+    "url": "https://masterthesisdata2026.blob.core.windows.net/thesis-data/Hydro_Europe_Daily_2018_2024_Regression_Ready.xlsx",
+    "sha256": "a6af25484d6efd9d37b2699f60188942ff37d1293c5f929fad3c1846d2f83012",
+    "verifiedOn": "2026-12-08",
+    "observationPeriod": "2018–2024",
+    "name": "B11 hydropower",
+    "provider": "ENTSO-E Transparency Platform",
+    "variables": [
+      {
+        "id": "hydro",
+        "name": "B11 hydropower",
+        "provider": "ENTSO-E Transparency Platform",
+        "geography": "26-country panel, run-of-river and poundage",
+        "field": "Hydro_Main_B11_GWh",
+        "units": "GWh/day",
+        "worksheet": "Regression_Ready",
+        "analysis": "/analysis/eda?result=raw-hydro",
+        "manuscriptExhibits": [],
+        "notebook": "11_Hydro_RunOfRiver_EDA.ipynb",
+        "analyticalOutputs": [
+          "nb-hydro-9-0",
+          "nb-hydro-9-1",
+          "nb-hydro-9-2",
+          "nb-hydro-10-0",
+          "nb-hydro-10-1",
+          "nb-hydro-10-2",
+          "nb-hydro-11-0",
+          "nb-hydro-11-1",
+          "nb-hydro-12-1",
+          "nb-hydro-13-0",
+          "nb-hydro-14-0",
+          "nb-hydro-15-0",
+          "nb-hydro-16-0",
+          "nb-hydro-16-1",
+          "nb-hydro-17-0",
+          "nb-hydro-18-0",
+          "nb-hydro-19-0"
+        ]
+      }
+    ]
+  },
+  "JKM_Futures_2018_2024.xlsx": {
+    "url": "https://masterthesisdata2026.blob.core.windows.net/thesis-data/JKM_Futures_2018_2024.xlsx",
+    "sha256": "a63f06996c844cc8f6bbc1afc10b46a7d802a801797be3047a6243139ab52a91",
+    "verifiedOn": "2026-12-08",
+    "observationPeriod": "2018–2024",
+    "name": "JKM",
+    "provider": "Yahoo Finance",
+    "variables": [
+      {
+        "id": "jkm",
+        "name": "JKM",
+        "provider": "Yahoo Finance",
+        "geography": "North-east Asian LNG benchmark",
+        "field": "Close",
+        "units": "USD/MMBtu",
+        "worksheet": "Sheet1",
+        "analysis": "/analysis/eda?result=raw-jkm",
+        "manuscriptExhibits": [],
+        "notebook": "04_JKM_EDA.ipynb",
+        "analyticalOutputs": [
+          "nb-jkm-9-0",
+          "nb-jkm-9-1",
+          "nb-jkm-9-2",
+          "nb-jkm-10-0",
+          "nb-jkm-10-1",
+          "nb-jkm-11-0",
+          "nb-jkm-11-1",
+          "nb-jkm-12-0",
+          "nb-jkm-13-0",
+          "nb-jkm-14-0",
+          "nb-jkm-15-0",
+          "nb-jkm-16-0"
+        ]
+      }
+    ]
+  },
+  "NBP_Futures_TradingView_2018_2024.xlsx": {
+    "url": "https://masterthesisdata2026.blob.core.windows.net/thesis-data/NBP_Futures_TradingView_2018_2024.xlsx",
+    "sha256": "b0a4c9543e7aec65b3cae6f365f39576270d398ed41d287af89daa275dc2931d",
+    "verifiedOn": "2026-12-08",
+    "observationPeriod": "2018–2024",
+    "name": "NBP",
+    "provider": "TradingView · ICEEUR:GWM1!",
+    "variables": [
+      {
+        "id": "nbp",
+        "name": "NBP",
+        "provider": "TradingView · ICEEUR:GWM1!",
+        "geography": "UK National Balancing Point",
+        "field": "Close",
+        "units": "GBX/therm",
+        "worksheet": "NBP_Futures",
+        "analysis": "/analysis/eda?result=raw-nbp",
+        "manuscriptExhibits": [],
+        "notebook": "03_NBP_EDA.ipynb",
+        "analyticalOutputs": [
+          "nb-nbp-9-0",
+          "nb-nbp-9-1",
+          "nb-nbp-9-2",
+          "nb-nbp-10-0",
+          "nb-nbp-10-1",
+          "nb-nbp-11-0",
+          "nb-nbp-11-1",
+          "nb-nbp-12-0",
+          "nb-nbp-13-0",
+          "nb-nbp-14-0",
+          "nb-nbp-15-0",
+          "nb-nbp-16-0"
+        ]
+      }
+    ]
+  },
+  "Storage_Instrument_Lagged_HDD_Anomalies_2018_2024.xlsx": {
+    "url": "https://masterthesisdata2026.blob.core.windows.net/thesis-data/Storage_Instrument_Lagged_HDD_Anomalies_2018_2024.xlsx",
+    "sha256": "087a0b12f8731ed63b99fe4ff22d267707051c09ac768e8c4e360e5ccf8c23f0",
+    "verifiedOn": "2026-12-08",
+    "observationPeriod": "2018–2024",
+    "name": "HDD seasonal anomaly",
+    "provider": "Copernicus · ERA5 and ERA5-Land",
+    "variables": [
+      {
+        "id": "hdd-anomaly",
+        "name": "HDD seasonal anomaly",
+        "provider": "Copernicus · ERA5 and ERA5-Land",
+        "geography": "EU-27 plus the United Kingdom, relative to the pre-war seasonal reference",
+        "field": "HDD_Anomaly",
+        "units": "degree-days/day",
+        "worksheet": "Regression_Ready_IV",
+        "analysis": "/analysis/eda?result=raw-hdd-anomaly",
+        "manuscriptExhibits": [
+          "figure-4-4"
+        ],
+        "notebook": "12_HDD_Seasonal_Anomaly_EDA.ipynb",
+        "analyticalOutputs": [
+          "nb-hdd-anomaly-9-0",
+          "nb-hdd-anomaly-9-1",
+          "nb-hdd-anomaly-9-2",
+          "nb-hdd-anomaly-10-0",
+          "nb-hdd-anomaly-10-1",
+          "nb-hdd-anomaly-10-2",
+          "nb-hdd-anomaly-11-0",
+          "nb-hdd-anomaly-11-1",
+          "nb-hdd-anomaly-12-1",
+          "nb-hdd-anomaly-13-0",
+          "nb-hdd-anomaly-14-0",
+          "nb-hdd-anomaly-15-0",
+          "nb-hdd-anomaly-16-0",
+          "nb-hdd-anomaly-16-1"
+        ]
+      }
+    ]
+  },
+  "TTF_Futures_2018_2024.xlsx": {
+    "url": "https://masterthesisdata2026.blob.core.windows.net/thesis-data/TTF_Futures_2018_2024.xlsx",
+    "sha256": "6382512ec2a46f843e88dddaef86b6ac5d59b407c1850c4b7b96399d2bb431f7",
+    "verifiedOn": "2026-12-08",
+    "observationPeriod": "2018–2024",
+    "name": "Dutch TTF",
+    "provider": "Yahoo Finance",
+    "variables": [
+      {
+        "id": "ttf",
+        "name": "Dutch TTF",
+        "provider": "Yahoo Finance",
+        "geography": "Dutch gas hub",
+        "field": "Close",
+        "units": "EUR/MWh",
+        "worksheet": "Sheet1",
+        "analysis": "/analysis/eda?result=raw-ttf",
+        "manuscriptExhibits": [
+          "figure-2-1"
+        ],
+        "notebook": "01_TTF_EDA.ipynb",
+        "analyticalOutputs": [
+          "nb-ttf-9-0",
+          "nb-ttf-9-1",
+          "nb-ttf-9-2",
+          "nb-ttf-10-0",
+          "nb-ttf-10-1",
+          "nb-ttf-11-0",
+          "nb-ttf-11-1",
+          "nb-ttf-12-0",
+          "nb-ttf-13-0",
+          "nb-ttf-14-0",
+          "nb-ttf-15-0",
+          "nb-ttf-16-0"
+        ]
+      }
+    ]
+  },
+  "WTI_Futures_2018_2024.xlsx": {
+    "url": "https://masterthesisdata2026.blob.core.windows.net/thesis-data/WTI_Futures_2018_2024.xlsx",
+    "sha256": "d725bd501018c4f0fa68845c9888c0237d147d7a740495389ffcfd0cdc01da43",
+    "verifiedOn": "2026-12-08",
+    "observationPeriod": "2018–2024",
+    "name": "WTI",
+    "provider": "Yahoo Finance",
+    "variables": [
+      {
+        "id": "wti",
+        "name": "WTI",
+        "provider": "Yahoo Finance",
+        "geography": "US crude, Cushing",
+        "field": "Close",
+        "units": "USD/barrel",
+        "worksheet": "Sheet1",
+        "analysis": "/analysis/eda?result=raw-wti",
+        "manuscriptExhibits": [],
+        "notebook": "06_WTI_EDA.ipynb",
+        "analyticalOutputs": [
+          "nb-wti-9-0",
+          "nb-wti-9-1",
+          "nb-wti-9-2",
+          "nb-wti-10-0",
+          "nb-wti-10-1",
+          "nb-wti-11-0",
+          "nb-wti-11-1",
+          "nb-wti-12-0",
+          "nb-wti-13-0",
+          "nb-wti-14-0",
+          "nb-wti-15-0",
+          "nb-wti-16-0"
+        ]
+      }
+    ]
+  },
+  "Wind_Europe_Daily_2018_2024_Regression_Ready.xlsx": {
+    "url": "https://masterthesisdata2026.blob.core.windows.net/thesis-data/Wind_Europe_Daily_2018_2024_Regression_Ready.xlsx",
+    "sha256": "8a87d237af8fe0d24b3a35a51aeeb82be64a2a38121539546c65129176bc33a8",
+    "verifiedOn": "2026-12-08",
+    "observationPeriod": "2018–2024",
+    "name": "Wind generation",
+    "provider": "ENTSO-E Transparency Platform",
+    "variables": [
+      {
+        "id": "wind",
+        "name": "Wind generation",
+        "provider": "ENTSO-E Transparency Platform",
+        "geography": "26-country reporting panel",
+        "field": "Wind_Main_GWh",
+        "units": "GWh/day",
+        "worksheet": "Regression_Ready",
+        "analysis": "/analysis/eda?result=raw-wind",
+        "manuscriptExhibits": [],
+        "notebook": "10_Wind_Generation_EDA.ipynb",
+        "analyticalOutputs": [
+          "nb-wind-9-0",
+          "nb-wind-9-1",
+          "nb-wind-9-2",
+          "nb-wind-10-0",
+          "nb-wind-10-1",
+          "nb-wind-10-2",
+          "nb-wind-11-0",
+          "nb-wind-11-1",
+          "nb-wind-12-0",
+          "nb-wind-12-1",
+          "nb-wind-13-0",
+          "nb-wind-14-0",
+          "nb-wind-15-0",
+          "nb-wind-16-0",
+          "nb-wind-16-1",
+          "nb-wind-17-0",
+          "nb-wind-18-0",
+          "nb-wind-19-0"
+        ]
+      }
+    ]
+  },
+  "agsi_eu_storage_daily_2018_2024.csv": {
+    "url": "https://masterthesisdata2026.blob.core.windows.net/thesis-data/agsi_eu_storage_daily_2018_2024.csv",
+    "sha256": "35d781b98054c438f86bf4ee3102200dd30c4614487e0c7dce383207936ca5b0",
+    "verifiedOn": "2026-12-08",
+    "observationPeriod": "2018–2024",
+    "name": "Gas storage",
+    "provider": "Gas Infrastructure Europe · AGSI",
+    "variables": [
+      {
+        "id": "storage",
+        "name": "Gas storage",
+        "provider": "Gas Infrastructure Europe · AGSI",
+        "geography": "Published EU storage aggregate",
+        "field": "storage_fill_pct",
+        "units": "% of working capacity",
+        "worksheet": null,
+        "analysis": "/analysis/eda?result=raw-storage",
+        "manuscriptExhibits": [],
+        "notebook": "07_EU_Gas_Storage_EDA.ipynb",
+        "analyticalOutputs": [
+          "nb-storage-9-0",
+          "nb-storage-9-1",
+          "nb-storage-9-2",
+          "nb-storage-10-0",
+          "nb-storage-10-1",
+          "nb-storage-10-2",
+          "nb-storage-11-0",
+          "nb-storage-11-1",
+          "nb-storage-12-1",
+          "nb-storage-13-0",
+          "nb-storage-14-0",
+          "nb-storage-15-0",
+          "nb-storage-16-0",
+          "nb-storage-16-1",
+          "nb-storage-17-0"
+        ]
+      }
+    ]
+  },
+  "daily_12Panel_2018-01-01_2024-12-31.csv": {
+    "url": "https://masterthesisdata2026.blob.core.windows.net/thesis-data/daily_12Panel_2018-01-01_2024-12-31.csv",
+    "sha256": "bc68ea5119d50ded4f76f9788cc5eb22986894e9406a6ef1308ddca82236ad86",
+    "verifiedOn": "2026-12-08",
+    "observationPeriod": "2018–2024",
+    "name": "Newspaper panel · daily",
+    "provider": "GDELT WEB",
+    "variables": [
+      {
+        "id": "panel",
+        "name": "Newspaper panel · daily",
+        "provider": "GDELT WEB",
+        "geography": "Selected European newspaper sources",
+        "field": "conflict_news_share_pct",
+        "units": "% of eligible URL-days",
+        "worksheet": null,
+        "analysis": "/analysis/eda?result=raw-panel",
+        "manuscriptExhibits": [
+          "figure-g-1"
+        ],
+        "notebook": "13 GDELT EDA archive",
+        "analyticalOutputs": [
+          "nb-news-acf-pacf",
+          "nb-news-annual-shares",
+          "nb-news-archive-status",
+          "nb-news-boundary-observations",
+          "nb-news-correlations",
+          "nb-news-count-descriptives",
+          "nb-news-data-quality",
+          "nb-news-event-comparison",
+          "nb-news-field-missingness",
+          "nb-news-final-partial-week",
+          "nb-news-largest-changes",
+          "nb-news-largest-shares",
+          "nb-news-ljung-box",
+          "nb-news-monthly-shares",
+          "nb-news-normality-diagnostics",
+          "nb-news-overall-pooled-shares",
+          "nb-news-panel-annual-coverage",
+          "nb-news-pre-post-comparison",
+          "nb-news-share-descriptives",
+          "nb-news-stationarity-diagnostics",
+          "nb-news-weekly-reconciliation"
+        ]
+      }
+    ]
+  },
+  "daily_all_media_no_Panel_2018-01-01_2024-12-31.csv": {
+    "url": "https://masterthesisdata2026.blob.core.windows.net/thesis-data/daily_all_media_no_Panel_2018-01-01_2024-12-31.csv",
+    "sha256": "31bb9e99c3436de2ab023bd0a812c2207e861f9e275f99a6ca1e75358a440818",
+    "verifiedOn": "2026-12-08",
+    "observationPeriod": "2018–2024",
+    "name": "All-media attention · daily",
+    "provider": "GDELT WEB",
+    "variables": [
+      {
+        "id": "media",
+        "name": "All-media attention · daily",
+        "provider": "GDELT WEB",
+        "geography": "All eligible GDELT WEB sources",
+        "field": "conflict_news_share_pct",
+        "units": "% of eligible URL-days",
+        "worksheet": null,
+        "analysis": "/analysis/eda?result=raw-media",
+        "manuscriptExhibits": [
+          "figure-4-5",
+          "figure-g-1"
+        ],
+        "notebook": "13 GDELT EDA archive",
+        "analyticalOutputs": [
+          "nb-news-acf-pacf",
+          "nb-news-annual-shares",
+          "nb-news-archive-status",
+          "nb-news-boundary-observations",
+          "nb-news-correlations",
+          "nb-news-count-descriptives",
+          "nb-news-data-quality",
+          "nb-news-event-comparison",
+          "nb-news-field-missingness",
+          "nb-news-final-partial-week",
+          "nb-news-largest-changes",
+          "nb-news-largest-shares",
+          "nb-news-ljung-box",
+          "nb-news-monthly-shares",
+          "nb-news-normality-diagnostics",
+          "nb-news-overall-pooled-shares",
+          "nb-news-panel-annual-coverage",
+          "nb-news-pre-post-comparison",
+          "nb-news-share-descriptives",
+          "nb-news-stationarity-diagnostics",
+          "nb-news-weekly-reconciliation"
+        ]
+      }
+    ]
+  },
+  "weekly_12Panel_2018-01-01_2024-12-31.csv": {
+    "url": "https://masterthesisdata2026.blob.core.windows.net/thesis-data/weekly_12Panel_2018-01-01_2024-12-31.csv",
+    "sha256": "e4f726cc3b066331e0c83dba272e5b69af34f5d55fbeee321d9be6a5c9c4a16a",
+    "verifiedOn": "2026-12-08",
+    "observationPeriod": "2018–2024",
+    "name": "Newspaper panel · weekly",
+    "provider": "GDELT WEB",
+    "variables": [
+      {
+        "id": "panel-week",
+        "name": "Newspaper panel · weekly",
+        "provider": "GDELT WEB",
+        "geography": "Selected European newspaper sources",
+        "field": "conflict_news_share_pct",
+        "units": "% of eligible URL-days",
+        "worksheet": null,
+        "analysis": "/analysis/eda?result=raw-panel-week",
+        "manuscriptExhibits": [
+          "figure-g-1"
+        ],
+        "notebook": "13 GDELT EDA archive",
+        "analyticalOutputs": [
+          "nb-news-acf-pacf",
+          "nb-news-annual-shares",
+          "nb-news-archive-status",
+          "nb-news-boundary-observations",
+          "nb-news-correlations",
+          "nb-news-count-descriptives",
+          "nb-news-data-quality",
+          "nb-news-event-comparison",
+          "nb-news-field-missingness",
+          "nb-news-final-partial-week",
+          "nb-news-largest-changes",
+          "nb-news-largest-shares",
+          "nb-news-ljung-box",
+          "nb-news-monthly-shares",
+          "nb-news-normality-diagnostics",
+          "nb-news-overall-pooled-shares",
+          "nb-news-panel-annual-coverage",
+          "nb-news-pre-post-comparison",
+          "nb-news-share-descriptives",
+          "nb-news-stationarity-diagnostics",
+          "nb-news-weekly-reconciliation"
+        ]
+      }
+    ]
+  },
+  "weekly_all_media_no_Panel_2018-01-01_2024-12-31.csv": {
+    "url": "https://masterthesisdata2026.blob.core.windows.net/thesis-data/weekly_all_media_no_Panel_2018-01-01_2024-12-31.csv",
+    "sha256": "ef169a0ad27e585890a313c06a0475f29883758601139e903f7eb7371a658f9a",
+    "verifiedOn": "2026-12-08",
+    "observationPeriod": "2018–2024",
+    "name": "All-media attention · weekly",
+    "provider": "GDELT WEB",
+    "variables": [
+      {
+        "id": "media-week",
+        "name": "All-media attention · weekly",
+        "provider": "GDELT WEB",
+        "geography": "All eligible GDELT WEB sources",
+        "field": "conflict_news_share_pct",
+        "units": "% of eligible URL-days",
+        "worksheet": null,
+        "analysis": "/analysis/eda?result=raw-media-week",
+        "manuscriptExhibits": [
+          "figure-4-5",
+          "figure-g-1"
+        ],
+        "notebook": "13 GDELT EDA archive",
+        "analyticalOutputs": [
+          "nb-news-acf-pacf",
+          "nb-news-annual-shares",
+          "nb-news-archive-status",
+          "nb-news-boundary-observations",
+          "nb-news-correlations",
+          "nb-news-count-descriptives",
+          "nb-news-data-quality",
+          "nb-news-event-comparison",
+          "nb-news-field-missingness",
+          "nb-news-final-partial-week",
+          "nb-news-largest-changes",
+          "nb-news-largest-shares",
+          "nb-news-ljung-box",
+          "nb-news-monthly-shares",
+          "nb-news-normality-diagnostics",
+          "nb-news-overall-pooled-shares",
+          "nb-news-panel-annual-coverage",
+          "nb-news-pre-post-comparison",
+          "nb-news-share-descriptives",
+          "nb-news-stationarity-diagnostics",
+          "nb-news-weekly-reconciliation"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,3419 @@
+[
+  {
+    "id": "notation",
+    "kind": "table",
+    "number": "notation",
+    "caption": "Abbreviations and notation",
+    "tab": "eda",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "notation",
+      "pdfPage": 10
+    },
+    "assets": [],
+    "route": "/analysis/eda?result=notation",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "component": "FramePanel",
+    "purpose": "Abbreviations and notation",
+    "viewIds": [
+      "notation"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "notation",
+        "source": "notation"
+      }
+    ]
+  },
+  {
+    "id": "figure-2-1",
+    "kind": "figure",
+    "number": "2.1",
+    "caption": "TTF futures over the full descriptive sample (daily closing prices, 2 January 2018–31 December 2024)",
+    "tab": "eda",
+    "view": "price",
+    "source": "TTF",
+    "units": "EUR/MWh",
+    "origin": {
+      "latexLabel": "fig:2-1",
+      "pdfPage": 16
+    },
+    "assets": [
+      "thesis_image16.png"
+    ],
+    "route": "/analysis/eda?result=figure-2-1",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "component": "Workbench",
+    "purpose": "Describe the level and timing of Dutch TTF repricing.",
+    "viewIds": [
+      "raw-ttf"
+    ],
+    "interactions": [
+      "select panel or inputs where applicable",
+      "chart and table",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "raw-ttf",
+        "sourceFile": "TTF_Futures_2018_2024.xlsx",
+        "sha256": "6382512ec2a46f843e88dddaef86b6ac5d59b407c1850c4b7b96399d2bb431f7"
+      }
+    ]
+  },
+  {
+    "id": "table-2-1",
+    "kind": "table",
+    "number": "2.1",
+    "caption": "Geographical settings and roles of the selected benchmarks",
+    "tab": "eda",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:2-1",
+      "pdfPage": 17
+    },
+    "assets": [],
+    "route": "/analysis/eda?result=table-2-1",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "component": "FramePanel",
+    "purpose": "Geographical settings and roles of the selected benchmarks",
+    "viewIds": [
+      "table-2-1"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-2-1",
+        "source": "tab:2-1"
+      }
+    ]
+  },
+  {
+    "id": "figure-3-1",
+    "kind": "figure",
+    "number": "3.1",
+    "caption": "Conceptual framework linking the two empirical questions",
+    "tab": "event-study",
+    "view": "framework",
+    "source": "research design",
+    "units": "conceptual",
+    "origin": {
+      "latexLabel": "fig:3-1",
+      "pdfPage": 25
+    },
+    "assets": [
+      "thesis_image1.png"
+    ],
+    "route": "/analysis/event-study?result=figure-3-1",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "component": "Framework",
+    "purpose": "Connect the immediate event response and subsequent physical adjustment.",
+    "viewIds": [
+      "method"
+    ],
+    "interactions": [
+      "select panel or inputs where applicable",
+      "chart and table",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "method",
+        "source": "fig:3-1"
+      }
+    ]
+  },
+  {
+    "id": "table-3-1",
+    "kind": "table",
+    "number": "3.1",
+    "caption": "Hypotheses and their main results locations",
+    "tab": "event-study",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:3-4",
+      "pdfPage": 25
+    },
+    "assets": [],
+    "route": "/analysis/event-study?result=table-3-1",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "component": "FramePanel",
+    "purpose": "Hypotheses and their main results locations",
+    "viewIds": [
+      "table-3-1"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-3-1",
+        "source": "tab:3-4"
+      }
+    ]
+  },
+  {
+    "id": "table-4-1",
+    "kind": "table",
+    "number": "4.1",
+    "caption": "Futures data sources, underlying instruments and quotation units",
+    "tab": "eda",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:4-1",
+      "pdfPage": 27
+    },
+    "assets": [],
+    "route": "/analysis/eda?result=table-4-1",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "component": "FramePanel",
+    "purpose": "Futures data sources, underlying instruments and quotation units",
+    "viewIds": [
+      "table-4-1"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-4-1",
+        "source": "tab:4-1"
+      }
+    ]
+  },
+  {
+    "id": "table-4-2",
+    "kind": "table",
+    "number": "4.2",
+    "caption": "Price and return audit",
+    "tab": "eda",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:4-2",
+      "pdfPage": 29
+    },
+    "assets": [],
+    "route": "/analysis/eda?result=table-4-2",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "blob": {
+      "file": "table-4-2-2a22f430cba8e404.json.gz",
+      "sha256": "2a22f430cba8e40444b86b071a3a69f842a05660141a53674a507c8c05f3ddca",
+      "bytes": 364
+    },
+    "component": "FramePanel",
+    "purpose": "Price and return audit",
+    "viewIds": [
+      "table-4-2"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-4-2",
+        "source": "tab:4-2"
+      }
+    ]
+  },
+  {
+    "id": "table-4-3",
+    "kind": "table",
+    "number": "4.3",
+    "caption": "Ordinary return distribution summaries (2018–2024)",
+    "tab": "eda",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:4-4",
+      "pdfPage": 31
+    },
+    "assets": [],
+    "route": "/analysis/eda?result=table-4-3",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "blob": {
+      "file": "table-4-3-6961db0a9e7caece.json.gz",
+      "sha256": "6961db0a9e7caeced3e73b739e400882d420c9ba7c20f946df87182aeafd46a6",
+      "bytes": 481
+    },
+    "component": "FramePanel",
+    "purpose": "Ordinary return distribution summaries (2018–2024)",
+    "viewIds": [
+      "table-4-3"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-4-3",
+        "source": "tab:4-4"
+      }
+    ]
+  },
+  {
+    "id": "figure-4-1",
+    "kind": "figure",
+    "number": "4.1",
+    "caption": "Indexed gas and oil prices around the invasion",
+    "tab": "eda",
+    "view": "indices",
+    "source": "All six markets",
+    "units": "10 January 2022 = 100",
+    "origin": {
+      "latexLabel": "fig:4-1",
+      "pdfPage": 31
+    },
+    "assets": [
+      "thesis_image2.png"
+    ],
+    "route": "/analysis/eda?result=figure-4-1",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "component": "Workbench",
+    "purpose": "Compare movements across differently quoted instruments using a common base.",
+    "viewIds": [
+      "indexed"
+    ],
+    "interactions": [
+      "select panel or inputs where applicable",
+      "chart and table",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "indexed",
+        "release": "indexed-a4ed0eeaf75d6423.json.gz",
+        "sourceFiles": [
+          "Notebooks_Output_Weekly_HDD_20261205/02_Descriptive_Analysis/indexed_prices.csv"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "figure-4-2",
+    "kind": "figure",
+    "number": "4.2",
+    "caption": "Rolling return dispersion — TTF, Henry Hub and NBP",
+    "tab": "eda",
+    "view": "dispersion",
+    "source": "TTF, Henry Hub, NBP",
+    "units": "log percentage points",
+    "origin": {
+      "latexLabel": "fig:4-2",
+      "pdfPage": 32
+    },
+    "assets": [
+      "thesis_image3.png",
+      "thesis_image4.png",
+      "thesis_image5.png"
+    ],
+    "route": "/analysis/eda?result=figure-4-2",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "component": "Workbench",
+    "purpose": "Compare the time variation of eligible gas-return dispersion.",
+    "viewIds": [
+      "dispersion"
+    ],
+    "interactions": [
+      "select panel or inputs where applicable",
+      "chart and table",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "dispersion",
+        "release": "dispersion-a5ad16b616c113ac.json.gz",
+        "sourceFiles": [
+          "Notebooks_Output_Weekly_HDD_20261205/02_Descriptive_Analysis/rolling_volatility.csv"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table-4-4",
+    "kind": "table",
+    "number": "4.4",
+    "caption": "Physical descriptive statistics",
+    "tab": "eda",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:4-5",
+      "pdfPage": 33
+    },
+    "assets": [],
+    "route": "/analysis/eda?result=table-4-4",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "blob": {
+      "file": "table-4-4-b0f042e148b76832.json.gz",
+      "sha256": "b0f042e148b768323cf2b5c5c0860f05dc188a5adecd64678640af00db3fff7b",
+      "bytes": 660
+    },
+    "component": "FramePanel",
+    "purpose": "Physical descriptive statistics",
+    "viewIds": [
+      "table-4-4"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-4-4",
+        "source": "tab:4-5"
+      }
+    ]
+  },
+  {
+    "id": "figure-4-3",
+    "kind": "figure",
+    "number": "4.3",
+    "caption": "Storage buffers, LNG delivery and reference capacity",
+    "tab": "eda",
+    "view": "buffers",
+    "source": "AGSI and ALSI",
+    "units": "%, GWh/day",
+    "origin": {
+      "latexLabel": "fig:4-3",
+      "pdfPage": 33
+    },
+    "assets": [
+      "thesis_image9.png"
+    ],
+    "route": "/analysis/eda?result=figure-4-3",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "component": "Workbench",
+    "purpose": "Compare storage with its fixed seasonal reference and distinguish realised delivery from declared capacity.",
+    "viewIds": [
+      "storage-reference",
+      "raw-lng",
+      "raw-capacity"
+    ],
+    "interactions": [
+      "select panel or inputs where applicable",
+      "chart and table",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "storage-reference",
+        "release": "storage-reference-14b3134e76d3d3cb.json.gz",
+        "sourceFiles": [
+          "Notebooks_Output_Weekly_HDD_20261205/07_Weekly_Adjustment_Model/weekly_model_data.csv"
+        ]
+      },
+      {
+        "id": "raw-lng",
+        "sourceFile": "DTRS_Regression.xlsx",
+        "sha256": "e4452efdcf68e850b14d6ad4de0447642c85b84a7db91f772e14db0532c0e908"
+      },
+      {
+        "id": "raw-capacity",
+        "sourceFile": "DTRS_Regression.xlsx",
+        "sha256": "e4452efdcf68e850b14d6ad4de0447642c85b84a7db91f772e14db0532c0e908"
+      }
+    ]
+  },
+  {
+    "id": "figure-4-4",
+    "kind": "figure",
+    "number": "4.4",
+    "caption": "Heating conditions and generation seasonality",
+    "tab": "eda",
+    "view": "seasonality",
+    "source": "ERA5, ERA5-Land, ENTSO-E",
+    "units": "degree-days, GWh/day",
+    "origin": {
+      "latexLabel": "fig:4-4",
+      "pdfPage": 34
+    },
+    "assets": [
+      "thesis_image17.png"
+    ],
+    "route": "/analysis/eda?result=figure-4-4",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "component": "Workbench",
+    "purpose": "Trace heating anomalies and compare within-year wind and hydro generation profiles.",
+    "viewIds": [
+      "raw-hdd-anomaly",
+      "profile-wind",
+      "profile-hydro"
+    ],
+    "interactions": [
+      "select panel or inputs where applicable",
+      "chart and table",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "raw-hdd-anomaly",
+        "sourceFile": "Storage_Instrument_Lagged_HDD_Anomalies_2018_2024.xlsx",
+        "sha256": "087a0b12f8731ed63b99fe4ff22d267707051c09ac768e8c4e360e5ccf8c23f0"
+      },
+      {
+        "id": "profile-wind",
+        "release": "profile-wind-85c7844468840a0f.json.gz",
+        "sourceFiles": [
+          "Notebooks_Output_Weekly_HDD_20261205/01_Data_Preparation/physical_daily.csv"
+        ]
+      },
+      {
+        "id": "profile-hydro",
+        "release": "profile-hydro-ba3948e2e3c40eaf.json.gz",
+        "sourceFiles": [
+          "Notebooks_Output_Weekly_HDD_20261205/01_Data_Preparation/physical_daily.csv"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table-4-5",
+    "kind": "table",
+    "number": "4.5",
+    "caption": "Sample flow and exclusion reasons",
+    "tab": "eda",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:4-6",
+      "pdfPage": 35
+    },
+    "assets": [],
+    "route": "/analysis/eda?result=table-4-5",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "blob": {
+      "file": "table-4-5-8e6f22d7869857c8.json.gz",
+      "sha256": "8e6f22d7869857c8891b2f2fd5124cc80f9848708c91d92bf89e9cf3b6d13036",
+      "bytes": 2759
+    },
+    "component": "FramePanel",
+    "purpose": "Sample flow and exclusion reasons",
+    "viewIds": [
+      "table-4-5"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-4-5",
+        "source": "tab:4-6"
+      }
+    ]
+  },
+  {
+    "id": "figure-4-5",
+    "kind": "figure",
+    "number": "4.5",
+    "caption": "Daily and weekly values of the conflict news indicator for all media",
+    "tab": "eda",
+    "view": "news",
+    "source": "GDELT all-media",
+    "units": "% of eligible URL-days",
+    "origin": {
+      "latexLabel": "fig:4-5",
+      "pdfPage": 36
+    },
+    "assets": [
+      "all_media_daily_weekly.png"
+    ],
+    "route": "/analysis/eda?result=figure-4-5",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "component": "Workbench",
+    "purpose": "Compare daily and weekly conflict-news attention.",
+    "viewIds": [
+      "raw-media",
+      "raw-media-week"
+    ],
+    "interactions": [
+      "select panel or inputs where applicable",
+      "chart and table",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "raw-media",
+        "sourceFile": "daily_all_media_no_Panel_2018-01-01_2024-12-31.csv",
+        "sha256": "31bb9e99c3436de2ab023bd0a812c2207e861f9e275f99a6ca1e75358a440818"
+      },
+      {
+        "id": "raw-media-week",
+        "sourceFile": "weekly_all_media_no_Panel_2018-01-01_2024-12-31.csv",
+        "sha256": "ef169a0ad27e585890a313c06a0475f29883758601139e903f7eb7371a658f9a"
+      }
+    ]
+  },
+  {
+    "id": "figure-5-1",
+    "kind": "figure",
+    "number": "5.1",
+    "caption": "TTF event windows and valid-return coverage",
+    "tab": "event-study",
+    "view": "coverage",
+    "source": "TTF",
+    "units": "source sessions",
+    "origin": {
+      "latexLabel": "fig:5-1",
+      "pdfPage": 39
+    },
+    "assets": [
+      "thesis_image11.png"
+    ],
+    "route": "/analysis/event-study?result=figure-5-1",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "component": "Workbench",
+    "purpose": "Check the number of observable intervals in the planned event windows.",
+    "viewIds": [
+      "ttf-window-timeline"
+    ],
+    "interactions": [
+      "select panel or inputs where applicable",
+      "chart and table",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "ttf-window-timeline",
+        "release": "ttf-window-timeline-6bbcbb1011b23f87.json.gz",
+        "sourceFiles": [
+          "Notebooks_Output_CME_Calendar_20261113/03_Event_Study/estimation_window_baselines.csv",
+          "Notebooks_Output_CME_Calendar_20261113/03_Event_Study/event_window_calendar.csv"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table-5-1",
+    "kind": "table",
+    "number": "5.1",
+    "caption": "Hypothesis contrasts on common samples",
+    "tab": "benchmarks",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:5-2",
+      "pdfPage": 43
+    },
+    "assets": [],
+    "route": "/analysis/benchmarks?result=table-5-1",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "component": "FramePanel",
+    "purpose": "Hypothesis contrasts on common samples",
+    "viewIds": [
+      "table-5-1"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-5-1",
+        "source": "tab:5-2"
+      }
+    ]
+  },
+  {
+    "id": "table-5-2",
+    "kind": "table",
+    "number": "5.2",
+    "caption": "HAC settings and covariance sensitivities",
+    "tab": "robustness",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:5-4",
+      "pdfPage": 49
+    },
+    "assets": [],
+    "route": "/analysis/robustness?result=table-5-2",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "component": "FramePanel",
+    "purpose": "HAC settings and covariance sensitivities",
+    "viewIds": [
+      "table-5-2"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-5-2",
+        "source": "tab:5-4"
+      }
+    ]
+  },
+  {
+    "id": "table-6-1",
+    "kind": "table",
+    "number": "6.1",
+    "caption": "Mean-adjusted CARs in the primary window [0, +7]",
+    "tab": "event-study",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:6-1",
+      "pdfPage": 54
+    },
+    "assets": [],
+    "route": "/analysis/event-study?result=table-6-1",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "blob": {
+      "file": "table-6-1-51fe942f0ccc756d.json.gz",
+      "sha256": "51fe942f0ccc756d878fb333328657e75fb0cdd8f2547fef66d2fac145bd15fc",
+      "bytes": 604
+    },
+    "component": "FramePanel",
+    "purpose": "Mean-adjusted CARs in the primary window [0, +7]",
+    "viewIds": [
+      "table-6-1"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-6-1",
+        "source": "tab:6-1"
+      }
+    ]
+  },
+  {
+    "id": "figure-6-1",
+    "kind": "figure",
+    "number": "6.1",
+    "caption": "TTF abnormal-return paths under the original and longer references",
+    "tab": "event-study",
+    "view": "abnormal",
+    "source": "TTF",
+    "units": "log percentage points",
+    "origin": {
+      "latexLabel": "fig:6-1",
+      "pdfPage": 55
+    },
+    "assets": [
+      "thesis_image25.png"
+    ],
+    "route": "/analysis/event-study?result=figure-6-1",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "component": "Workbench",
+    "purpose": "Compare daily abnormal returns and the cumulative TTF path across two estimation references.",
+    "viewIds": [
+      "ttf-ar-references",
+      "ttf-car-references"
+    ],
+    "interactions": [
+      "select panel or inputs where applicable",
+      "chart and table",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "ttf-ar-references",
+        "release": "ttf-ar-references-95c184e53a9dcde4.json.gz",
+        "sourceFiles": [
+          "Notebooks_Output_CME_Calendar_20261113/03_Event_Study/TTF_event_paths.csv",
+          "Notebooks_Output_CME_Calendar_20261113/03_Event_Study/TTF_event_paths_long_396.csv"
+        ]
+      },
+      {
+        "id": "ttf-car-references",
+        "release": "ttf-car-references-a6321d085f8a20cb.json.gz",
+        "sourceFiles": [
+          "Notebooks_Output_CME_Calendar_20261113/03_Event_Study/TTF_event_paths.csv",
+          "Notebooks_Output_CME_Calendar_20261113/03_Event_Study/TTF_event_paths_long_396.csv"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table-6-2",
+    "kind": "table",
+    "number": "6.2",
+    "caption": "Matched gas comparisons in the primary window [0, +7]",
+    "tab": "benchmarks",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:6-2",
+      "pdfPage": 56
+    },
+    "assets": [],
+    "route": "/analysis/benchmarks?result=table-6-2",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "blob": {
+      "file": "table-6-2-cd716d5e5e5a25c3.json.gz",
+      "sha256": "cd716d5e5e5a25c3230e2efeefe1adc7bf781cab600c14f085fae7700fc4f099",
+      "bytes": 760
+    },
+    "component": "FramePanel",
+    "purpose": "Matched gas comparisons in the primary window [0, +7]",
+    "viewIds": [
+      "table-6-2"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-6-2",
+        "source": "tab:6-2"
+      }
+    ]
+  },
+  {
+    "id": "figure-6-2",
+    "kind": "figure",
+    "number": "6.2",
+    "caption": "TTF minus Henry Hub: daily matched differences and direct and centred cumulative return gaps",
+    "tab": "benchmarks",
+    "view": "ttf-hh",
+    "source": "TTF and Henry Hub",
+    "units": "log percentage points",
+    "origin": {
+      "latexLabel": "fig:6-2",
+      "pdfPage": 56
+    },
+    "assets": [
+      "thesis_image13.png"
+    ],
+    "route": "/analysis/benchmarks?result=figure-6-2",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "component": "Workbench",
+    "purpose": "Compare the direct and centred cumulative TTF–Henry Hub return differentials across trading horizons.",
+    "viewIds": [
+      "pair-direct-daily",
+      "ttf-hh-horizon"
+    ],
+    "interactions": [
+      "select panel or inputs where applicable",
+      "chart and table",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "pair-direct-daily",
+        "release": "pair-direct-daily-69da1cfff16d5929.json.gz",
+        "sourceFiles": [
+          "Notebooks_Output_CME_Calendar_20261113/04_Benchmark_Comparisons/TTF_HenryHub_paths.csv",
+          "Notebooks_Output_CME_Calendar_20261113/04_Benchmark_Comparisons/TTF_NBP_paths.csv",
+          "Notebooks_Output_CME_Calendar_20261113/04_Benchmark_Comparisons/TTF_JKM_paths.csv",
+          "Notebooks_Output_CME_Calendar_20261113/04_Benchmark_Comparisons/Brent_WTI_paths.csv"
+        ]
+      },
+      {
+        "id": "ttf-hh-horizon",
+        "release": "ttf-hh-horizon-7ecc2155af274573.json.gz",
+        "sourceFiles": [
+          "review-inputs/TTF_HenryHub_horizon.csv"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "figure-6-3",
+    "kind": "figure",
+    "number": "6.3",
+    "caption": "TTF minus NBP matched return paths",
+    "tab": "benchmarks",
+    "view": "ttf-nbp",
+    "source": "TTF and NBP",
+    "units": "log percentage points",
+    "origin": {
+      "latexLabel": "fig:6-3",
+      "pdfPage": 57
+    },
+    "assets": [
+      "thesis_image14.png"
+    ],
+    "route": "/analysis/benchmarks?result=figure-6-3",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "component": "Workbench",
+    "purpose": "Compare matched Dutch and British hub returns.",
+    "viewIds": [
+      "pair-direct-daily",
+      "pair-direct-cumulative"
+    ],
+    "interactions": [
+      "select panel or inputs where applicable",
+      "chart and table",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "pair-direct-daily",
+        "release": "pair-direct-daily-69da1cfff16d5929.json.gz",
+        "sourceFiles": [
+          "Notebooks_Output_CME_Calendar_20261113/04_Benchmark_Comparisons/TTF_HenryHub_paths.csv",
+          "Notebooks_Output_CME_Calendar_20261113/04_Benchmark_Comparisons/TTF_NBP_paths.csv",
+          "Notebooks_Output_CME_Calendar_20261113/04_Benchmark_Comparisons/TTF_JKM_paths.csv",
+          "Notebooks_Output_CME_Calendar_20261113/04_Benchmark_Comparisons/Brent_WTI_paths.csv"
+        ]
+      },
+      {
+        "id": "pair-direct-cumulative",
+        "release": "pair-direct-cumulative-180e3bb6296cc61a.json.gz",
+        "sourceFiles": [
+          "Notebooks_Output_CME_Calendar_20261113/04_Benchmark_Comparisons/TTF_HenryHub_paths.csv",
+          "Notebooks_Output_CME_Calendar_20261113/04_Benchmark_Comparisons/TTF_NBP_paths.csv",
+          "Notebooks_Output_CME_Calendar_20261113/04_Benchmark_Comparisons/TTF_JKM_paths.csv",
+          "Notebooks_Output_CME_Calendar_20261113/04_Benchmark_Comparisons/Brent_WTI_paths.csv"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table-6-3",
+    "kind": "table",
+    "number": "6.3",
+    "caption": "H3 absolute CAR-gap contrast and common-sample components",
+    "tab": "benchmarks",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:6-3",
+      "pdfPage": 57
+    },
+    "assets": [],
+    "route": "/analysis/benchmarks?result=table-6-3",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "H3 contrast",
+      "Common-sample market components"
+    ],
+    "panels": 2,
+    "blob": {
+      "file": "table-6-3-27ed92c539f5dc5f.json.gz",
+      "sha256": "27ed92c539f5dc5fb54e7bbd6e5d2a531c18226032558fa035f24e62e15d5034",
+      "bytes": 710
+    },
+    "component": "FramePanel",
+    "purpose": "H3 absolute CAR-gap contrast and common-sample components",
+    "viewIds": [
+      "table-6-3"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-6-3",
+        "source": "tab:6-3"
+      }
+    ]
+  },
+  {
+    "id": "table-6-4",
+    "kind": "table",
+    "number": "6.4",
+    "caption": "Brent minus WTI: direct and centred return comparisons",
+    "tab": "benchmarks",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:6-4",
+      "pdfPage": 59
+    },
+    "assets": [],
+    "route": "/analysis/benchmarks?result=table-6-4",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "blob": {
+      "file": "table-6-4-56b1740b498ab4ad.json.gz",
+      "sha256": "56b1740b498ab4ad339c2472572b364a5e939b7158797a93a11b7eba6a46d116",
+      "bytes": 600
+    },
+    "component": "FramePanel",
+    "purpose": "Brent minus WTI: direct and centred return comparisons",
+    "viewIds": [
+      "table-6-4"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-6-4",
+        "source": "tab:6-4"
+      }
+    ]
+  },
+  {
+    "id": "figure-6-4",
+    "kind": "figure",
+    "number": "6.4",
+    "caption": "Brent minus WTI matched return paths",
+    "tab": "benchmarks",
+    "view": "brent-wti",
+    "source": "Brent and WTI",
+    "units": "log percentage points",
+    "origin": {
+      "latexLabel": "fig:6-4",
+      "pdfPage": 59
+    },
+    "assets": [
+      "thesis_image15.png"
+    ],
+    "route": "/analysis/benchmarks?result=figure-6-4",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "component": "Workbench",
+    "purpose": "Compare matched international and US oil returns.",
+    "viewIds": [
+      "pair-direct-daily",
+      "pair-direct-cumulative"
+    ],
+    "interactions": [
+      "select panel or inputs where applicable",
+      "chart and table",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "pair-direct-daily",
+        "release": "pair-direct-daily-69da1cfff16d5929.json.gz",
+        "sourceFiles": [
+          "Notebooks_Output_CME_Calendar_20261113/04_Benchmark_Comparisons/TTF_HenryHub_paths.csv",
+          "Notebooks_Output_CME_Calendar_20261113/04_Benchmark_Comparisons/TTF_NBP_paths.csv",
+          "Notebooks_Output_CME_Calendar_20261113/04_Benchmark_Comparisons/TTF_JKM_paths.csv",
+          "Notebooks_Output_CME_Calendar_20261113/04_Benchmark_Comparisons/Brent_WTI_paths.csv"
+        ]
+      },
+      {
+        "id": "pair-direct-cumulative",
+        "release": "pair-direct-cumulative-180e3bb6296cc61a.json.gz",
+        "sourceFiles": [
+          "Notebooks_Output_CME_Calendar_20261113/04_Benchmark_Comparisons/TTF_HenryHub_paths.csv",
+          "Notebooks_Output_CME_Calendar_20261113/04_Benchmark_Comparisons/TTF_NBP_paths.csv",
+          "Notebooks_Output_CME_Calendar_20261113/04_Benchmark_Comparisons/TTF_JKM_paths.csv",
+          "Notebooks_Output_CME_Calendar_20261113/04_Benchmark_Comparisons/Brent_WTI_paths.csv"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table-6-5",
+    "kind": "table",
+    "number": "6.5",
+    "caption": "TTF CARs in the alternative event windows",
+    "tab": "event-study",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:6-6",
+      "pdfPage": 61
+    },
+    "assets": [],
+    "route": "/analysis/event-study?result=table-6-5",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "blob": {
+      "file": "table-6-5-6446ed1d887e783c.json.gz",
+      "sha256": "6446ed1d887e783cfce3b50460b20dce97ef16e7e22043825153c147a09dde08",
+      "bytes": 512
+    },
+    "component": "FramePanel",
+    "purpose": "TTF CARs in the alternative event windows",
+    "viewIds": [
+      "table-6-5"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-6-5",
+        "source": "tab:6-6"
+      }
+    ]
+  },
+  {
+    "id": "table-6-6",
+    "kind": "table",
+    "number": "6.6",
+    "caption": "TTF price levels alongside the event-return evidence",
+    "tab": "event-study",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:6-7",
+      "pdfPage": 61
+    },
+    "assets": [],
+    "route": "/analysis/event-study?result=table-6-6",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "blob": {
+      "file": "table-6-6-cbac05a711150b6f.json.gz",
+      "sha256": "cbac05a711150b6fe3a612e7041520dfa0427c4015ffdf54a7ad369f090f094d",
+      "bytes": 418
+    },
+    "component": "FramePanel",
+    "purpose": "TTF price levels alongside the event-return evidence",
+    "viewIds": [
+      "table-6-6"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-6-6",
+        "source": "tab:6-7"
+      }
+    ]
+  },
+  {
+    "id": "figure-6-5",
+    "kind": "figure",
+    "number": "6.5",
+    "caption": "Sensitivity of the main TTF CAR to the HAC bandwidth",
+    "tab": "robustness",
+    "view": "bandwidth",
+    "source": "H1 HAC sensitivity",
+    "units": "log percentage points",
+    "origin": {
+      "latexLabel": "fig:6-6",
+      "pdfPage": 62
+    },
+    "assets": [
+      "thesis_image19.png"
+    ],
+    "route": "/analysis/robustness?result=figure-6-5",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "component": "Workbench",
+    "purpose": "Assess sensitivity of the interval around the same point estimate.",
+    "viewIds": [
+      "hac-h1"
+    ],
+    "interactions": [
+      "select panel or inputs where applicable",
+      "chart and table",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "hac-h1",
+        "release": "hac-h1-9064eca5e4cf4b07.json.gz",
+        "sourceFiles": [
+          "Notebooks_Output_CME_Calendar_20261113/03_Event_Study/H1_HAC_estimation_window_comparison.csv"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "figure-6-6",
+    "kind": "figure",
+    "number": "6.6",
+    "caption": "Historical distributions of volatility-normalised eight-session TTF CARs and matched TTF–Henry Hub gaps",
+    "tab": "robustness",
+    "view": "historical",
+    "source": "historical_windows.csv",
+    "units": "multiples of preceding dispersion",
+    "origin": {
+      "latexLabel": "fig:historical-window-distributions",
+      "pdfPage": 64
+    },
+    "assets": [
+      "historical_windows.pdf"
+    ],
+    "route": "/analysis/robustness?result=figure-6-6",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "component": "Workbench",
+    "purpose": "Locate the event relative to eligible historical eight-session windows.",
+    "viewIds": [
+      "historical-distribution",
+      "historical-counts"
+    ],
+    "interactions": [
+      "select panel or inputs where applicable",
+      "chart and table",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "historical-distribution",
+        "release": "historical-distribution-a390a345afd85ffe.json.gz",
+        "sourceFiles": [
+          "historical/historical_windows.csv",
+          "historical/historical_summary.csv"
+        ]
+      },
+      {
+        "id": "historical-counts",
+        "release": "historical-counts-e059e47b0d896f4b.json.gz",
+        "sourceFiles": [
+          "historical/historical_summary.csv"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table-6-7",
+    "kind": "table",
+    "number": "6.7",
+    "caption": "Sensitivity of event estimates to the TTF contract treatment",
+    "tab": "robustness",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:6-11",
+      "pdfPage": 65
+    },
+    "assets": [],
+    "route": "/analysis/robustness?result=table-6-7",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "blob": {
+      "file": "table-6-7-16f440a8ce4b3dd4.json.gz",
+      "sha256": "16f440a8ce4b3dd418068132d12c391ba51f721514e03b614ad32c73597ea19a",
+      "bytes": 1033
+    },
+    "component": "FramePanel",
+    "purpose": "Sensitivity of event estimates to the TTF contract treatment",
+    "viewIds": [
+      "table-6-7"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-6-7",
+        "source": "tab:6-11"
+      }
+    ]
+  },
+  {
+    "id": "table-7-1",
+    "kind": "table",
+    "number": "7.1",
+    "caption": "Selected daily TTF model coefficients and fit",
+    "tab": "ols",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:7-1",
+      "pdfPage": 67
+    },
+    "assets": [],
+    "route": "/analysis/ols?result=table-7-1",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A. Principal coefficients",
+      "Panel B. Model fit and coverage"
+    ],
+    "panels": 2,
+    "blob": {
+      "file": "table-7-1-c8811d6091c086cb.json.gz",
+      "sha256": "c8811d6091c086cbbf61c672c24244f281b539d03875c37fe2e54404b53fba91",
+      "bytes": 1044
+    },
+    "component": "FramePanel",
+    "purpose": "Selected daily TTF model coefficients and fit",
+    "viewIds": [
+      "table-7-1"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-7-1",
+        "source": "tab:7-1"
+      }
+    ]
+  },
+  {
+    "id": "figure-7-1",
+    "kind": "figure",
+    "number": "7.1",
+    "caption": "Weekly physical associations and H5's predicted directions",
+    "tab": "ols",
+    "view": "weekly",
+    "source": "weekly physical model",
+    "units": "coefficient-specific units",
+    "origin": {
+      "latexLabel": "fig:7-1",
+      "pdfPage": 69
+    },
+    "assets": [
+      "thesis_image20.png"
+    ],
+    "route": "/analysis/ols?result=figure-7-1",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "component": "Workbench",
+    "purpose": "Compare physical coefficients and their intervals with the H5 sign predictions.",
+    "viewIds": [
+      "h5"
+    ],
+    "interactions": [
+      "select panel or inputs where applicable",
+      "chart and table",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "h5",
+        "release": "h5-eb92be6d71ac6c04.json.gz",
+        "sourceFiles": [
+          "Notebooks_Output_Weekly_HDD_20261205/07_Weekly_Adjustment_Model/H5_cumulative_effects.csv"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table-7-2",
+    "kind": "table",
+    "number": "7.2",
+    "caption": "Selected daily and weekly model diagnostics",
+    "tab": "robustness",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:7-2",
+      "pdfPage": 71
+    },
+    "assets": [],
+    "route": "/analysis/robustness?result=table-7-2",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "blob": {
+      "file": "table-7-2-f8215e5680cb7f7e.json.gz",
+      "sha256": "f8215e5680cb7f7e82f2c85baec1b3102fe4f4a5e7cda054f1064c9a49f14f1e",
+      "bytes": 529
+    },
+    "component": "FramePanel",
+    "purpose": "Selected daily and weekly model diagnostics",
+    "viewIds": [
+      "table-7-2"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-7-2",
+        "source": "tab:7-2"
+      }
+    ]
+  },
+  {
+    "id": "table-7-3",
+    "kind": "table",
+    "number": "7.3",
+    "caption": "Targeted sensitivity summaries — Panel A: common 147-week fits",
+    "tab": "robustness",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:7-3",
+      "pdfPage": 72
+    },
+    "assets": [],
+    "route": "/analysis/robustness?result=table-7-3",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A: common 147-week fits",
+      "Panel B Bartlett HAC bandwidth sensitivity on unchanged baseline samples"
+    ],
+    "panels": 2,
+    "blob": {
+      "file": "table-7-3-ab2909e6da8a0ece.json.gz",
+      "sha256": "ab2909e6da8a0ece53f0d16519b5e4ef7dae9a20dfc1d45651c31a2078322398",
+      "bytes": 1048
+    },
+    "component": "FramePanel",
+    "purpose": "Targeted sensitivity summaries — Panel A: common 147-week fits",
+    "viewIds": [
+      "table-7-3"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-7-3",
+        "source": "tab:7-3"
+      }
+    ]
+  },
+  {
+    "id": "table-7-4",
+    "kind": "table",
+    "number": "7.4",
+    "caption": "Daily news comparison on a common sample",
+    "tab": "ols",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:7-4",
+      "pdfPage": 74
+    },
+    "assets": [],
+    "route": "/analysis/ols?result=table-7-4",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "blob": {
+      "file": "table-7-4-fca3914c55103c00.json.gz",
+      "sha256": "fca3914c55103c0062b40b881ce30c3882f0edd53418958522adb6564bc0a289",
+      "bytes": 929
+    },
+    "component": "FramePanel",
+    "purpose": "Daily news comparison on a common sample",
+    "viewIds": [
+      "table-7-4"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-7-4",
+        "source": "tab:7-4"
+      }
+    ]
+  },
+  {
+    "id": "table-7-5",
+    "kind": "table",
+    "number": "7.5",
+    "caption": "Weekly news comparison on a common sample",
+    "tab": "ols",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:7-5",
+      "pdfPage": 74
+    },
+    "assets": [],
+    "route": "/analysis/ols?result=table-7-5",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "blob": {
+      "file": "table-7-5-552969c64df749aa.json.gz",
+      "sha256": "552969c64df749aab57e7aaacf1fd33715e21eac31e9f87dc2ba85597eeb1bcc",
+      "bytes": 808
+    },
+    "component": "FramePanel",
+    "purpose": "Weekly news comparison on a common sample",
+    "viewIds": [
+      "table-7-5"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-7-5",
+        "source": "tab:7-5"
+      }
+    ]
+  },
+  {
+    "id": "table-7-6",
+    "kind": "table",
+    "number": "7.6",
+    "caption": "Mean forecast accuracy on 898 common evaluation dates",
+    "tab": "mean-forecasting",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:7-6",
+      "pdfPage": 75
+    },
+    "assets": [],
+    "route": "/analysis/mean-forecasting?result=table-7-6",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "blob": {
+      "file": "table-7-6-95d438be9dcbc962.json.gz",
+      "sha256": "95d438be9dcbc96251a64d8594633a91626b6e40fe759d34fe4465912cf82f3e",
+      "bytes": 686
+    },
+    "component": "FramePanel",
+    "purpose": "Mean forecast accuracy on 898 common evaluation dates",
+    "viewIds": [
+      "table-7-6"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-7-6",
+        "source": "tab:7-6"
+      }
+    ]
+  },
+  {
+    "id": "figure-7-2",
+    "kind": "figure",
+    "number": "7.2",
+    "caption": "Annual out-of-sample R² with and without all-media news, relative to the recursive historical mean",
+    "tab": "mean-forecasting",
+    "view": "annual",
+    "source": "mean_scores.csv",
+    "units": "out-of-sample R²",
+    "origin": {
+      "latexLabel": "fig:7-3",
+      "pdfPage": 76
+    },
+    "assets": [
+      "annual_r2_no_news_all_media.png"
+    ],
+    "route": "/analysis/mean-forecasting?result=figure-7-2",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "component": "Workbench",
+    "purpose": "Assess annual accuracy relative to the historical mean for the two baseline news specifications.",
+    "viewIds": [
+      "annual-baseline"
+    ],
+    "interactions": [
+      "select panel or inputs where applicable",
+      "chart and table",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "annual-baseline",
+        "release": "annual-baseline-a494df742c3bb924.json.gz",
+        "sourceFiles": [
+          "Notebooks_Output_Weekly_HDD_20261205/10_Machine_Learning_Forecasts/full_verified_gcp_hdd28/mean_scores.csv"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table-7-7",
+    "kind": "table",
+    "number": "7.7",
+    "caption": "Central 80% prediction intervals for daily TTF returns",
+    "tab": "quantile-forecasting",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:7-7",
+      "pdfPage": 76
+    },
+    "assets": [],
+    "route": "/analysis/quantile-forecasting?result=table-7-7",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "blob": {
+      "file": "table-7-7-e8f6fcf4e0f02f4e.json.gz",
+      "sha256": "e8f6fcf4e0f02f4ebaea4b70000cfdc2b36b2481daa46e0c7cd167cdca5034f1",
+      "bytes": 690
+    },
+    "component": "FramePanel",
+    "purpose": "Central 80% prediction intervals for daily TTF returns",
+    "viewIds": [
+      "table-7-7"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-7-7",
+        "source": "tab:7-7"
+      }
+    ]
+  },
+  {
+    "id": "table-7-8",
+    "kind": "table",
+    "number": "7.8",
+    "caption": "Paired interval-score comparisons on 898 common dates",
+    "tab": "quantile-forecasting",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:7-8",
+      "pdfPage": 77
+    },
+    "assets": [],
+    "route": "/analysis/quantile-forecasting?result=table-7-8",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "blob": {
+      "file": "table-7-8-06f80c2c3a502e41.json.gz",
+      "sha256": "06f80c2c3a502e41bc6eba01b6ca3a4a078a411242e67227b2004e4f57b46b6c",
+      "bytes": 502
+    },
+    "component": "FramePanel",
+    "purpose": "Paired interval-score comparisons on 898 common dates",
+    "viewIds": [
+      "table-7-8"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-7-8",
+        "source": "tab:7-8"
+      }
+    ]
+  },
+  {
+    "id": "table-8-1",
+    "kind": "table",
+    "number": "8.1",
+    "caption": "Summary of findings for H1–H5",
+    "tab": "event-study",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:8-1",
+      "pdfPage": 78
+    },
+    "assets": [],
+    "route": "/analysis/event-study?result=table-8-1",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "blob": {
+      "file": "table-8-1-c52107d4a08eef77.json.gz",
+      "sha256": "c52107d4a08eef77f36cf81c71714aae796678f82e4e7d540ccd5c8587ba246e",
+      "bytes": 913
+    },
+    "component": "FramePanel",
+    "purpose": "Summary of findings for H1–H5",
+    "viewIds": [
+      "table-8-1"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-8-1",
+        "source": "tab:8-1"
+      }
+    ]
+  },
+  {
+    "id": "table-a-1",
+    "kind": "table",
+    "number": "A.1",
+    "caption": "Annual mean futures quotations in native units",
+    "tab": "eda",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:A-1",
+      "pdfPage": 98
+    },
+    "assets": [],
+    "route": "/analysis/eda?result=table-a-1",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "blob": {
+      "file": "table-a-1-3a49b241ec2c41cc.json.gz",
+      "sha256": "3a49b241ec2c41cc579e3cf27817e846d7669f0172d652b50e4731b5ecf31382",
+      "bytes": 549
+    },
+    "component": "FramePanel",
+    "purpose": "Annual mean futures quotations in native units",
+    "viewIds": [
+      "table-a-1"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-a-1",
+        "source": "tab:A-1"
+      }
+    ]
+  },
+  {
+    "id": "table-a-2",
+    "kind": "table",
+    "number": "A.2",
+    "caption": "Fixed population weights for the HDD aggregate",
+    "tab": "eda",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:A-2",
+      "pdfPage": 99
+    },
+    "assets": [],
+    "route": "/analysis/eda?result=table-a-2",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "blob": {
+      "file": "table-a-2-d5aa43285de26939.json.gz",
+      "sha256": "d5aa43285de2693977e9dab4e5e00b22c79dac45faf3b2ec1118548a2242e21e",
+      "bytes": 673
+    },
+    "component": "FramePanel",
+    "purpose": "Fixed population weights for the HDD aggregate",
+    "viewIds": [
+      "table-a-2"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-a-2",
+        "source": "tab:A-2"
+      }
+    ]
+  },
+  {
+    "id": "table-a-3",
+    "kind": "table",
+    "number": "A.3",
+    "caption": "Selected newspaper sources",
+    "tab": "eda",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:4-7",
+      "pdfPage": 100
+    },
+    "assets": [],
+    "route": "/analysis/eda?result=table-a-3",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "component": "FramePanel",
+    "purpose": "Selected newspaper sources",
+    "viewIds": [
+      "table-a-3"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-a-3",
+        "source": "tab:4-7"
+      }
+    ]
+  },
+  {
+    "id": "table-a-4",
+    "kind": "table",
+    "number": "A.4",
+    "caption": "Policy chronology: announcement, legal timing and economic purpose",
+    "tab": "eda",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:2-2",
+      "pdfPage": 100
+    },
+    "assets": [],
+    "route": "/analysis/eda?result=table-a-4",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "component": "FramePanel",
+    "purpose": "Policy chronology: announcement, legal timing and economic purpose",
+    "viewIds": [
+      "table-a-4"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-a-4",
+        "source": "tab:2-2"
+      }
+    ]
+  },
+  {
+    "id": "table-a-5",
+    "kind": "table",
+    "number": "A.5",
+    "caption": "Physical data sources and daily coverage (see Table 4.1 for futures)",
+    "tab": "eda",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:physical-source-coverage",
+      "pdfPage": 101
+    },
+    "assets": [],
+    "route": "/analysis/eda?result=table-a-5",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "blob": {
+      "file": "table-a-5-3b4e1c25952fe60e.json.gz",
+      "sha256": "3b4e1c25952fe60e40e2ef5921f9047a9a7e11c921deae0166c6a6266816845b",
+      "bytes": 1832
+    },
+    "component": "FramePanel",
+    "purpose": "Physical data sources and daily coverage (see Table 4.1 for futures)",
+    "viewIds": [
+      "table-a-5"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-a-5",
+        "source": "tab:physical-source-coverage"
+      }
+    ]
+  },
+  {
+    "id": "table-a-6",
+    "kind": "table",
+    "number": "A.6",
+    "caption": "Physical variable construction and coefficient units",
+    "tab": "eda",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:4-3",
+      "pdfPage": 102
+    },
+    "assets": [],
+    "route": "/analysis/eda?result=table-a-6",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "component": "FramePanel",
+    "purpose": "Physical variable construction and coefficient units",
+    "viewIds": [
+      "table-a-6"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-a-6",
+        "source": "tab:4-3"
+      }
+    ]
+  },
+  {
+    "id": "table-a-7",
+    "kind": "table",
+    "number": "A.7",
+    "caption": "Questions, outcomes and identification in the selected literature",
+    "tab": "eda",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:3-2",
+      "pdfPage": 103
+    },
+    "assets": [],
+    "route": "/analysis/eda?result=table-a-7",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "component": "FramePanel",
+    "purpose": "Questions, outcomes and identification in the selected literature",
+    "viewIds": [
+      "table-a-7"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-a-7",
+        "source": "tab:3-2"
+      }
+    ]
+  },
+  {
+    "id": "table-b-1",
+    "kind": "table",
+    "number": "B.1",
+    "caption": "Reconciliation of planned weekly observations",
+    "tab": "ols",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:B-1",
+      "pdfPage": 104
+    },
+    "assets": [],
+    "route": "/analysis/ols?result=table-b-1",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "blob": {
+      "file": "table-b-1-03cc8134b777e30a.json.gz",
+      "sha256": "03cc8134b777e30a655954910a555bda3a2f7c19933a3fff91e88a507c467911",
+      "bytes": 673
+    },
+    "component": "FramePanel",
+    "purpose": "Reconciliation of planned weekly observations",
+    "viewIds": [
+      "table-b-1"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-b-1",
+        "source": "tab:B-1"
+      }
+    ]
+  },
+  {
+    "id": "table-b-2",
+    "kind": "table",
+    "number": "B.2",
+    "caption": "Mean lagged physical controls across the 147 baseline weeks.",
+    "tab": "ols",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:B-2",
+      "pdfPage": 104
+    },
+    "assets": [],
+    "route": "/analysis/ols?result=table-b-2",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "blob": {
+      "file": "table-b-2-2864db783dcee968.json.gz",
+      "sha256": "2864db783dcee9684b91f1ae9a9f87cc904b5cead7284ffa00b488ebff3acdfc",
+      "bytes": 410
+    },
+    "component": "FramePanel",
+    "purpose": "Mean lagged physical controls across the 147 baseline weeks.",
+    "viewIds": [
+      "table-b-2"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-b-2",
+        "source": "tab:B-2"
+      }
+    ]
+  },
+  {
+    "id": "table-c-1",
+    "kind": "table",
+    "number": "C.1",
+    "caption": "Forecast design and tuning settings",
+    "tab": "mean-forecasting",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:5-6",
+      "pdfPage": 106
+    },
+    "assets": [],
+    "route": "/analysis/mean-forecasting?result=table-c-1",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "component": "FramePanel",
+    "purpose": "Forecast design and tuning settings",
+    "viewIds": [
+      "table-c-1"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-c-1",
+        "source": "tab:5-6"
+      }
+    ]
+  },
+  {
+    "id": "table-c-2",
+    "kind": "table",
+    "number": "C.2",
+    "caption": "Diagnostic questions and limits",
+    "tab": "robustness",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:5-5",
+      "pdfPage": 107
+    },
+    "assets": [],
+    "route": "/analysis/robustness?result=table-c-2",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "component": "FramePanel",
+    "purpose": "Diagnostic questions and limits",
+    "viewIds": [
+      "table-c-2"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-c-2",
+        "source": "tab:5-5"
+      }
+    ]
+  },
+  {
+    "id": "table-c-3",
+    "kind": "table",
+    "number": "C.3",
+    "caption": "Stationarity diagnostics for the conflict-news indicator",
+    "tab": "robustness",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:news-level-stationarity",
+      "pdfPage": 107
+    },
+    "assets": [],
+    "route": "/analysis/robustness?result=table-c-3",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "blob": {
+      "file": "table-c-3-59f54bd9ed43dd5c.json.gz",
+      "sha256": "59f54bd9ed43dd5c8df0e03638fdb19ab47e17585fe1804621f7cac6c6f21827",
+      "bytes": 367
+    },
+    "component": "FramePanel",
+    "purpose": "Stationarity diagnostics for the conflict-news indicator",
+    "viewIds": [
+      "table-c-3"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-c-3",
+        "source": "tab:news-level-stationarity"
+      }
+    ]
+  },
+  {
+    "id": "table-d-1",
+    "kind": "table",
+    "number": "D.1",
+    "caption": "Historical eight-session windows reaching the absolute event statistic",
+    "tab": "robustness",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:historical-event-ranks",
+      "pdfPage": 108
+    },
+    "assets": [],
+    "route": "/analysis/robustness?result=table-d-1",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "blob": {
+      "file": "table-d-1-776dfb2df2ec70c1.json.gz",
+      "sha256": "776dfb2df2ec70c10b36dc603bc5a79725e7375c95b6a5a2108e7a2cbb79a6b2",
+      "bytes": 1044
+    },
+    "component": "FramePanel",
+    "purpose": "Historical eight-session windows reaching the absolute event statistic",
+    "viewIds": [
+      "table-d-1"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-d-1",
+        "source": "tab:historical-event-ranks"
+      }
+    ]
+  },
+  {
+    "id": "table-d-2",
+    "kind": "table",
+    "number": "D.2",
+    "caption": "Primary-window sensitivity comparisons",
+    "tab": "robustness",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:D-1",
+      "pdfPage": 108
+    },
+    "assets": [],
+    "route": "/analysis/robustness?result=table-d-2",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A. TTF baseline and uncertainty sensitivity",
+      "Panel B. Centred matched-return comparisons",
+      "Panel C. Descriptive variance comparisons",
+      "Panel D. H2 covariance sensitivity on the unchanged matched sample",
+      "Panel E. Unequal-variance sensitivity under independent observations"
+    ],
+    "panels": 5,
+    "blob": {
+      "file": "table-d-2-9ae324a0bafc9065.json.gz",
+      "sha256": "9ae324a0bafc906540570d6a1c8be82ceffd3d40aad68592320cde73b5932273",
+      "bytes": 5249
+    },
+    "component": "FramePanel",
+    "purpose": "Primary-window sensitivity comparisons",
+    "viewIds": [
+      "table-d-2"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-d-2",
+        "source": "tab:D-1"
+      }
+    ]
+  },
+  {
+    "id": "table-d-3",
+    "kind": "table",
+    "number": "D.3",
+    "caption": "Supporting DiD results and pre-period diagnostics — Panel A",
+    "tab": "did",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:6-8",
+      "pdfPage": 111
+    },
+    "assets": [],
+    "route": "/analysis/did?result=table-d-3",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A",
+      "Panel B Linear trends in pre-event daily return differentials"
+    ],
+    "panels": 2,
+    "blob": {
+      "file": "table-d-3-b7447a60426dab9a.json.gz",
+      "sha256": "b7447a60426dab9af12a9840e2692120ba018f4306f380d77824d8d644cd9667",
+      "bytes": 1283
+    },
+    "component": "FramePanel",
+    "purpose": "Supporting DiD results and pre-period diagnostics — Panel A",
+    "viewIds": [
+      "table-d-3"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-d-3",
+        "source": "tab:6-8"
+      }
+    ]
+  },
+  {
+    "id": "figure-d-1",
+    "kind": "figure",
+    "number": "D.1",
+    "caption": "TTF–Henry Hub pre-event assessment",
+    "tab": "did",
+    "view": "pretrend",
+    "source": "TTF–Henry Hub pre-event assessment",
+    "units": "daily log percentage points",
+    "origin": {
+      "latexLabel": "fig:6-5",
+      "pdfPage": 112
+    },
+    "assets": [
+      "thesis_image18.png"
+    ],
+    "route": "/analysis/did?result=figure-d-1",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "component": "Workbench",
+    "purpose": "Examine pre-event matched return gaps and indexed price levels.",
+    "viewIds": [
+      "pretrend-path",
+      "pretrend-prices"
+    ],
+    "interactions": [
+      "select panel or inputs where applicable",
+      "chart and table",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "pretrend-path",
+        "release": "pretrend-path-34ceef0845853d79.json.gz",
+        "sourceFiles": [
+          "Notebooks_Output_CME_Calendar_20261113/05_Supporting_DiD/TTF_HenryHub_pretrend_sample.csv",
+          "Notebooks_Output_CME_Calendar_20261113/05_Supporting_DiD/TTF_NBP_pretrend_sample.csv",
+          "Notebooks_Output_CME_Calendar_20261113/05_Supporting_DiD/TTF_JKM_pretrend_sample.csv",
+          "Notebooks_Output_CME_Calendar_20261113/05_Supporting_DiD/Brent_WTI_pretrend_sample.csv",
+          "Notebooks_Output_CME_Calendar_20261113/04_Benchmark_Comparisons/TTF_HenryHub_paths.csv",
+          "Notebooks_Output_CME_Calendar_20261113/04_Benchmark_Comparisons/TTF_NBP_paths.csv",
+          "Notebooks_Output_CME_Calendar_20261113/04_Benchmark_Comparisons/TTF_JKM_paths.csv",
+          "Notebooks_Output_CME_Calendar_20261113/04_Benchmark_Comparisons/Brent_WTI_paths.csv"
+        ]
+      },
+      {
+        "id": "pretrend-prices",
+        "release": "pretrend-prices-27b54d64fa32221e.json.gz",
+        "sourceFiles": [
+          "Notebooks_Output_CME_Calendar_20261113/04_Benchmark_Comparisons/TTF_HenryHub_paths.csv",
+          "Notebooks_Output_CME_Calendar_20261113/04_Benchmark_Comparisons/TTF_NBP_paths.csv",
+          "Notebooks_Output_CME_Calendar_20261113/04_Benchmark_Comparisons/TTF_JKM_paths.csv",
+          "Notebooks_Output_CME_Calendar_20261113/04_Benchmark_Comparisons/Brent_WTI_paths.csv"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table-d-4",
+    "kind": "table",
+    "number": "D.4",
+    "caption": "Recovered TTF contract prices and the event-period Yahoo join",
+    "tab": "robustness",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "EUR/MWh",
+    "origin": {
+      "latexLabel": "tab:6-10",
+      "pdfPage": 112
+    },
+    "assets": [],
+    "route": "/analysis/robustness?result=table-d-4",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "blob": {
+      "file": "table-d-4-da0ff608292b3360.json.gz",
+      "sha256": "da0ff608292b3360d5b3910ba39b7f1e475cff07b606f149cda97a10057126d6",
+      "bytes": 938
+    },
+    "component": "FramePanel",
+    "purpose": "Recovered TTF contract prices and the event-period Yahoo join",
+    "viewIds": [
+      "table-d-4"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-d-4",
+        "source": "tab:6-10"
+      }
+    ]
+  },
+  {
+    "id": "table-e-1",
+    "kind": "table",
+    "number": "E.1",
+    "caption": "Complete selected weekly baseline",
+    "tab": "ols",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:E-1",
+      "pdfPage": 113
+    },
+    "assets": [],
+    "route": "/analysis/ols?result=table-e-1",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "blob": {
+      "file": "table-e-1-65e50837a264df25.json.gz",
+      "sha256": "65e50837a264df25dce2cde7fc40f59715e5e2c16802c22c085ad2814d73b357",
+      "bytes": 1984
+    },
+    "component": "FramePanel",
+    "purpose": "Complete selected weekly baseline",
+    "viewIds": [
+      "table-e-1"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-e-1",
+        "source": "tab:E-1"
+      }
+    ]
+  },
+  {
+    "id": "table-e-2",
+    "kind": "table",
+    "number": "E.2",
+    "caption": "H5 and cumulative physical lag coefficients",
+    "tab": "ols",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:E-2",
+      "pdfPage": 114
+    },
+    "assets": [],
+    "route": "/analysis/ols?result=table-e-2",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "blob": {
+      "file": "table-e-2-583bbfd312d730fa.json.gz",
+      "sha256": "583bbfd312d730faeaffdcc514bcfbed1f592f38ab3ad5dd3fd61f1aeb38a1eb",
+      "bytes": 974
+    },
+    "component": "FramePanel",
+    "purpose": "H5 and cumulative physical lag coefficients",
+    "viewIds": [
+      "table-e-2"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-e-2",
+        "source": "tab:E-2"
+      }
+    ]
+  },
+  {
+    "id": "table-e-3",
+    "kind": "table",
+    "number": "E.3",
+    "caption": "Complete selected daily baseline",
+    "tab": "ols",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:E-3",
+      "pdfPage": 114
+    },
+    "assets": [],
+    "route": "/analysis/ols?result=table-e-3",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "blob": {
+      "file": "table-e-3-f5e3d757c76cfe41.json.gz",
+      "sha256": "f5e3d757c76cfe4188e19b12a335a074b53bffa0da1d4e70576e673cbdc2bc12",
+      "bytes": 2024
+    },
+    "component": "FramePanel",
+    "purpose": "Complete selected daily baseline",
+    "viewIds": [
+      "table-e-3"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-e-3",
+        "source": "tab:E-3"
+      }
+    ]
+  },
+  {
+    "id": "table-e-4",
+    "kind": "table",
+    "number": "E.4",
+    "caption": "Supplementary physical-model specifications and fitted comparison",
+    "tab": "ols",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:physical-supplement",
+      "pdfPage": 115
+    },
+    "assets": [],
+    "route": "/analysis/ols?result=table-e-4",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "blob": {
+      "file": "table-e-4-51dedd908e378e42.json.gz",
+      "sha256": "51dedd908e378e42e9d29a42d7df03a1128ef0a420d768edfc1d107fc47519db",
+      "bytes": 2240
+    },
+    "component": "FramePanel",
+    "purpose": "Supplementary physical-model specifications and fitted comparison",
+    "viewIds": [
+      "table-e-4"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-e-4",
+        "source": "tab:physical-supplement"
+      }
+    ]
+  },
+  {
+    "id": "table-e-5",
+    "kind": "table",
+    "number": "E.5",
+    "caption": "Information criteria for the daily and weekly news-regression specifications",
+    "tab": "robustness",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:news-information-criteria",
+      "pdfPage": 115
+    },
+    "assets": [],
+    "route": "/analysis/robustness?result=table-e-5",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "blob": {
+      "file": "table-e-5-6b31d70ee10fb3af.json.gz",
+      "sha256": "6b31d70ee10fb3afd5d5f5df09fa0f361b563ed542f5ddd99f5ceec08440c2f4",
+      "bytes": 618
+    },
+    "component": "FramePanel",
+    "purpose": "Information criteria for the daily and weekly news-regression specifications",
+    "viewIds": [
+      "table-e-5"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-e-5",
+        "source": "tab:news-information-criteria"
+      }
+    ]
+  },
+  {
+    "id": "figure-e-1",
+    "kind": "figure",
+    "number": "E.1",
+    "caption": "Residual paths and descriptive autocorrelations of the selected baselines",
+    "tab": "robustness",
+    "view": "residuals",
+    "source": "daily and weekly baseline residuals",
+    "units": "decimal log returns, correlations",
+    "origin": {
+      "latexLabel": "fig:7-2",
+      "pdfPage": 116
+    },
+    "assets": [
+      "thesis_image21.png"
+    ],
+    "route": "/analysis/robustness?result=figure-e-1",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "component": "Workbench",
+    "purpose": "Inspect fitted residual paths and serial dependence over contiguous runs.",
+    "viewIds": [
+      "residuals",
+      "residual-acf"
+    ],
+    "interactions": [
+      "select panel or inputs where applicable",
+      "chart and table",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "residuals",
+        "release": "residuals-e14b26e59909917a.json.gz",
+        "sourceFiles": [
+          "Notebooks_Output_Weekly_HDD_20261205/06_Daily_TTF_Regression/daily_main_residuals.csv",
+          "Notebooks_Output_Weekly_HDD_20261205/07_Weekly_Adjustment_Model/weekly_main_residuals.csv"
+        ]
+      },
+      {
+        "id": "residual-acf",
+        "release": "residual-acf-2f16bc3b2c2360d1.json.gz",
+        "sourceFiles": [
+          "Notebooks_Output_Weekly_HDD_20261205/06_Daily_TTF_Regression/daily_main_residuals.csv",
+          "Notebooks_Output_Weekly_HDD_20261205/07_Weekly_Adjustment_Model/weekly_main_residuals.csv"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table-f-1",
+    "kind": "table",
+    "number": "F.1",
+    "caption": "Pinball loss by forecast quantile",
+    "tab": "quantile-forecasting",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:F-1",
+      "pdfPage": 117
+    },
+    "assets": [],
+    "route": "/analysis/quantile-forecasting?result=table-f-1",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "blob": {
+      "file": "table-f-1-867e24ac0a23d78d.json.gz",
+      "sha256": "867e24ac0a23d78d1059172100dc16d4462c1adb6656665ddafaaaf0a2d6b804",
+      "bytes": 762
+    },
+    "component": "FramePanel",
+    "purpose": "Pinball loss by forecast quantile",
+    "viewIds": [
+      "table-f-1"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-f-1",
+        "source": "tab:F-1"
+      }
+    ]
+  },
+  {
+    "id": "table-f-2",
+    "kind": "table",
+    "number": "F.2",
+    "caption": "Annual coverage (%) and interval scores (log pp), and pooled calibration",
+    "tab": "quantile-forecasting",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:F-2",
+      "pdfPage": 118
+    },
+    "assets": [],
+    "route": "/analysis/quantile-forecasting?result=table-f-2",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A",
+      "Panel B"
+    ],
+    "panels": 2,
+    "blob": {
+      "file": "table-f-2-0e96f5cdf459f464.json.gz",
+      "sha256": "0e96f5cdf459f464b05682550cee9b9c831d3bfb1beb952d26192b57f88f82e2",
+      "bytes": 1924
+    },
+    "component": "FramePanel",
+    "purpose": "Annual coverage (%) and interval scores (log pp), and pooled calibration",
+    "viewIds": [
+      "table-f-2"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-f-2",
+        "source": "tab:F-2"
+      }
+    ]
+  },
+  {
+    "id": "table-f-3",
+    "kind": "table",
+    "number": "F.3",
+    "caption": "Selected annual mean-forecast comparisons",
+    "tab": "mean-forecasting",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:annual-mean-selected",
+      "pdfPage": 118
+    },
+    "assets": [],
+    "route": "/analysis/mean-forecasting?result=table-f-3",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "blob": {
+      "file": "table-f-3-4b6226b31258e788.json.gz",
+      "sha256": "4b6226b31258e7884d48c88ff00a8a2b3bb2800fec9c37f845ee1885d12ba7ae",
+      "bytes": 424
+    },
+    "component": "FramePanel",
+    "purpose": "Selected annual mean-forecast comparisons",
+    "viewIds": [
+      "table-f-3"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-f-3",
+        "source": "tab:annual-mean-selected"
+      }
+    ]
+  },
+  {
+    "id": "table-f-4",
+    "kind": "table",
+    "number": "F.4",
+    "caption": "Forecast performance without wind and B11 hydropower",
+    "tab": "mean-forecasting",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:forecast-generation-omission",
+      "pdfPage": 119
+    },
+    "assets": [],
+    "route": "/analysis/mean-forecasting?result=table-f-4",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A",
+      "Panel B"
+    ],
+    "panels": 2,
+    "blob": {
+      "file": "table-f-4-d69231d20291c730.json.gz",
+      "sha256": "d69231d20291c7309ed8849f0e86af111334a48ab8a2691565af04230d6d1012",
+      "bytes": 1730
+    },
+    "component": "FramePanel",
+    "purpose": "Forecast performance without wind and B11 hydropower",
+    "viewIds": [
+      "table-f-4"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-f-4",
+        "source": "tab:forecast-generation-omission"
+      }
+    ]
+  },
+  {
+    "id": "figure-g-1",
+    "kind": "figure",
+    "number": "G.1",
+    "caption": "Conflict news indicator for the newspaper panel and all media, by day and week",
+    "tab": "eda",
+    "view": "news-sources",
+    "source": "GDELT all-media and newspaper panel",
+    "units": "% of eligible URL-days",
+    "origin": {
+      "latexLabel": "fig:news-source-comparison",
+      "pdfPage": 120
+    },
+    "assets": [
+      "thesis_image26.png"
+    ],
+    "route": "/analysis/eda?result=figure-g-1",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "component": "Workbench",
+    "purpose": "Compare coverage by the broader news universe and the restricted newspaper panel.",
+    "viewIds": [
+      "news-comparison-daily",
+      "news-comparison-weekly"
+    ],
+    "interactions": [
+      "select panel or inputs where applicable",
+      "chart and table",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "news-comparison-daily",
+        "sources": [
+          {
+            "sourceFile": "daily_all_media_no_Panel_2018-01-01_2024-12-31.csv",
+            "sha256": "31bb9e99c3436de2ab023bd0a812c2207e861f9e275f99a6ca1e75358a440818"
+          },
+          {
+            "sourceFile": "daily_12Panel_2018-01-01_2024-12-31.csv",
+            "sha256": "bc68ea5119d50ded4f76f9788cc5eb22986894e9406a6ef1308ddca82236ad86"
+          }
+        ]
+      },
+      {
+        "id": "news-comparison-weekly",
+        "sources": [
+          {
+            "sourceFile": "weekly_all_media_no_Panel_2018-01-01_2024-12-31.csv",
+            "sha256": "ef169a0ad27e585890a313c06a0475f29883758601139e903f7eb7371a658f9a"
+          },
+          {
+            "sourceFile": "weekly_12Panel_2018-01-01_2024-12-31.csv",
+            "sha256": "e4f726cc3b066331e0c83dba272e5b69af34f5d55fbeee321d9be6a5c9c4a16a"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table-g-1",
+    "kind": "table",
+    "number": "G.1",
+    "caption": "Newspaper-panel and Le Monde regression sensitivity",
+    "tab": "ols",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:panel-reg",
+      "pdfPage": 121
+    },
+    "assets": [],
+    "route": "/analysis/ols?result=table-g-1",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A. Newspaper-panel regressions",
+      "Panel B. Continuous coverage in Le Monde"
+    ],
+    "panels": 2,
+    "blob": {
+      "file": "table-g-1-0bdd541ce78d628d.json.gz",
+      "sha256": "0bdd541ce78d628d6fc22b96c958887e3e729c26cf4a79d09abe0c3ac327148a",
+      "bytes": 2762
+    },
+    "component": "FramePanel",
+    "purpose": "Newspaper-panel and Le Monde regression sensitivity",
+    "viewIds": [
+      "table-g-1"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-g-1",
+        "source": "tab:panel-reg"
+      }
+    ]
+  },
+  {
+    "id": "table-g-2",
+    "kind": "table",
+    "number": "G.2",
+    "caption": "Baseline forecast performance with newspaper-panel news on 898 common dates",
+    "tab": "mean-forecasting",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:panel-forecasts",
+      "pdfPage": 123
+    },
+    "assets": [],
+    "route": "/analysis/mean-forecasting?result=table-g-2",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Mean forecasts",
+      "Central 80% prediction intervals"
+    ],
+    "panels": 2,
+    "blob": {
+      "file": "table-g-2-69a30c5dc4eee5c6.json.gz",
+      "sha256": "69a30c5dc4eee5c677e191e2a00b2104031d3638c683f3f0632dcd10775f3773",
+      "bytes": 705
+    },
+    "component": "FramePanel",
+    "purpose": "Baseline forecast performance with newspaper-panel news on 898 common dates",
+    "viewIds": [
+      "table-g-2"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-g-2",
+        "source": "tab:panel-forecasts"
+      }
+    ]
+  },
+  {
+    "id": "figure-g-2",
+    "kind": "figure",
+    "number": "G.2",
+    "caption": "Annual out-of-sample R² for all three news specifications relative to the recursive historical mean",
+    "tab": "mean-forecasting",
+    "view": "annual-all",
+    "source": "mean_scores.csv",
+    "units": "out-of-sample R²",
+    "origin": {
+      "latexLabel": "fig:panel-annual-r2",
+      "pdfPage": 123
+    },
+    "assets": [
+      "thesis_image27.png"
+    ],
+    "route": "/analysis/mean-forecasting?result=figure-g-2",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "component": "Workbench",
+    "purpose": "Compare annual mean-forecast accuracy across all three news specifications.",
+    "viewIds": [
+      "annual-r2"
+    ],
+    "interactions": [
+      "select panel or inputs where applicable",
+      "chart and table",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "annual-r2",
+        "release": "annual-r2-8eac05ca8de5d6f5.json.gz",
+        "sourceFiles": [
+          "Notebooks_Output_Weekly_HDD_20261205/10_Machine_Learning_Forecasts/full_verified_gcp_hdd28/mean_scores.csv"
+        ]
+      }
+    ]
+  }
+]

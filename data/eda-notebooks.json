@@ -1,0 +1,86 @@
+[
+  {
+    "dataset": "ttf",
+    "notebook": "01_TTF_EDA.ipynb",
+    "sha256": "63e1d808b8c706276e7fb526dff2d03b703349a59978973795218995de6538f4",
+    "annualMeansMatchFinalSeries": true,
+    "declaredAnnualMeanColumn": "Mean_Close"
+  },
+  {
+    "dataset": "henryhub",
+    "notebook": "02_Henry_Hub_EDA.ipynb",
+    "sha256": "17b36c815653a85033b8cb53a030ae5cda5ba9b1bfbdc316c8a3be09f01b3aa8",
+    "annualMeansMatchFinalSeries": true,
+    "declaredAnnualMeanColumn": "Mean_Close"
+  },
+  {
+    "dataset": "nbp",
+    "notebook": "03_NBP_EDA.ipynb",
+    "sha256": "9f917a83d06c6ab83dd96e6364586835406aecc59d9ed7de683bc38736c7491e",
+    "annualMeansMatchFinalSeries": true,
+    "declaredAnnualMeanColumn": "Mean_Close"
+  },
+  {
+    "dataset": "jkm",
+    "notebook": "04_JKM_EDA.ipynb",
+    "sha256": "463d6228f056fe425f6d050e318d2c4805db1a371225538b7a67751ef41477e0",
+    "annualMeansMatchFinalSeries": true,
+    "declaredAnnualMeanColumn": "Mean_Close"
+  },
+  {
+    "dataset": "brent",
+    "notebook": "05_Brent_EDA.ipynb",
+    "sha256": "a8c65801fda53622bc5e1aa8b6b0f9f7921f5f2b3f6a85b92b6990703e46719e",
+    "annualMeansMatchFinalSeries": true,
+    "declaredAnnualMeanColumn": "Mean_Close"
+  },
+  {
+    "dataset": "wti",
+    "notebook": "06_WTI_EDA.ipynb",
+    "sha256": "a0b66b58a92d8409bb43f1ce722ba46041fd9138f26000e7073ffa193278134c",
+    "annualMeansMatchFinalSeries": true,
+    "declaredAnnualMeanColumn": "Mean_Close"
+  },
+  {
+    "dataset": "storage",
+    "notebook": "07_EU_Gas_Storage_EDA.ipynb",
+    "sha256": "69399dd181174302a8aa5d29e6c55e5f20c56dd923747abf765f12885ce28728",
+    "annualMeansMatchFinalSeries": true,
+    "declaredAnnualMeanColumn": "Mean"
+  },
+  {
+    "dataset": "lng",
+    "notebook": "08_LNG_SendOut_DTRS_EDA.ipynb",
+    "sha256": "6435ec683bc140cecb8b1abc97ee087c1c06b7630b77f292d8d1fed36ba87931",
+    "annualMeansMatchFinalSeries": true,
+    "declaredAnnualMeanColumn": "Mean"
+  },
+  {
+    "dataset": "hdd",
+    "notebook": "09_HDD_Heating_Demand_EDA.ipynb",
+    "sha256": "adf75ecd4977a0e3f1efa9c4f8abdfeae50509d1e7ec2f226f08ed0466ee4da4",
+    "annualMeansMatchFinalSeries": true,
+    "declaredAnnualMeanColumn": "Mean"
+  },
+  {
+    "dataset": "wind",
+    "notebook": "10_Wind_Generation_EDA.ipynb",
+    "sha256": "923bd7c70f2261379867638c8772b9aadb6d950d6cd992e173eeb94a984a7062",
+    "annualMeansMatchFinalSeries": true,
+    "declaredAnnualMeanColumn": "Mean"
+  },
+  {
+    "dataset": "hydro",
+    "notebook": "11_Hydro_RunOfRiver_EDA.ipynb",
+    "sha256": "fe02d1adc4a623482ece04f1aca68e628aa58de6adfa15a4cde494da2b581744",
+    "annualMeansMatchFinalSeries": true,
+    "declaredAnnualMeanColumn": "Mean"
+  },
+  {
+    "dataset": "hdd-anomaly",
+    "notebook": "12_HDD_Seasonal_Anomaly_EDA.ipynb",
+    "sha256": "5e090d9e0bf8082e6cf1c16aefeb645ec7ea519d223579b0b6705d581ef4795b",
+    "annualMeansMatchFinalSeries": true,
+    "declaredAnnualMeanColumn": "Mean"
+  }
+]

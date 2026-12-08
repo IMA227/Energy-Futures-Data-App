@@ -1,0 +1,13 @@
+.git
+.github
+.vercel
+.next
+node_modules
+.env*
+*.log
+*.tsbuildinfo
+__pycache__
+scripts
+tests
+README.md
+VERIFICATION.md
