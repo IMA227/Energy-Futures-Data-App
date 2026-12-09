@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { CREDIT, JLU, tabs } from "@/lib/research";
+import { JLU, tabs } from "@/lib/research";
 import Exploration from "@/components/Exploration";
 import Headlines from "@/components/Headlines";
 export default function Home() {
@@ -46,7 +46,6 @@ export default function Home() {
                 Open the event study
               </Link>
             </div>
-            <p className="attribution">{CREDIT}</p>
           </div>
           <div className="feature">
             <div className="feature-label">
