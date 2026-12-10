@@ -48,123 +48,80 @@ function verticalZoom(base: Base) {
 
 function timeline(frame: Frame, data: PlotData, base: Base) {
   const idx = (field: string) => frame.columns.indexOf(field);
-  const rows = new Map(frame.rows.map((r) => [String(r[idx("window")]), r]));
-  const points = data.categories.map((key, i) => {
+  const rows = new Map(frame.rows.map(r => [String(r[idx("window")]), r]));
+  const points = data.categories.map(key => {
     const row = rows.get(key)!;
-    const first = Number(row[idx("first_slot")]),
-      last = Number(row[idx("last_slot")]);
-    const coverage = row[idx("valid_n")] + " / " + row[idx("nominal_n")];
     return {
-      name:
-        (names[key] ?? key) +
-        " · " +
-        row[idx("source_first")] +
-        " to " +
-        row[idx("source_last")],
-      value: [
-        key === "Estimation" ? -30 : first,
-        key === "Estimation" ? 30 : last,
-        i,
-        first,
-        last,
-      ],
-      coverage,
       key,
+      name: (names[key] ?? key) + " · " + row[idx("source_first")] + " to " + row[idx("source_last")],
+      value: [Number(row[idx("first_slot")]), Number(row[idx("last_slot")]), key],
+      coverage: row[idx("valid_n")] + " / " + row[idx("nominal_n")],
     };
   });
-  const renderItem: Renderer = (params, api) => {
-    const p = points[params.dataIndex],
-      [start, y] = api.coord([api.value(0), api.value(2)]),
-      end = api.coord([api.value(1), api.value(2)])[0],
-      zero = api.coord([0, api.value(2)])[0];
-    const label = (
-      x: number,
-      text: string,
-      align: "left" | "right" | "center",
-    ) => ({
-      type: "text" as const,
-      style: {
-        x,
-        y: y - 9,
-        text,
-        fill: base.textStyle.color,
-        align,
-        verticalAlign: "bottom" as const,
-        font: "11px Arial",
-      },
-    });
-    return {
-      type: "group",
-      children: [
-        {
-          type: "line",
-          shape: { x1: start, x2: end, y1: y, y2: y },
-          style: {
-            stroke: p.key === "post_7" ? colour[0] : "#58879d",
-            lineWidth: 7,
-          },
-        },
-        label((start + end) / 2, p.coverage, "center"),
-        ...(p.key === "Estimation"
-          ? [label(start, "−250", "left"), label(end, "−31", "right")]
-          : [
-              {
-                type: "line" as const,
-                shape: { x1: zero, x2: zero, y1: y - 14, y2: y + 12 },
-                style: { stroke: "#c37953", lineWidth: 1, lineDash: [3, 3] },
-              },
-            ]),
-      ],
-    };
-  };
+  const panels = [
+    points.filter(p => p.key === "Estimation"),
+    points.filter(p => p.key !== "Estimation"),
+  ].filter(panel => panel.length);
+  const hasBoth = panels.length === 2;
+  const text = base.textStyle.color;
+  const estimation = (index: number) => panels[index][0].key === "Estimation";
+
   return {
-    grid: { ...base.grid, left: 92, right: 40, top: 58, bottom: 53 },
-    xAxis: {
-      ...base.xAxis,
-      type: "value",
-      data: undefined,
-      min: -30,
-      max: 30,
-      interval: 10,
-      axisLabel: { color: base.textStyle.color, fontSize: 10 },
-      name: "Event windows · source sessions from invasion",
-    },
-    yAxis: {
-      ...base.xAxis,
-      data: data.categories,
-      inverse: true,
-      name: "Window",
-      nameLocation: "end", nameRotate: 0, nameGap: 8,
-      nameTextStyle: { color: base.textStyle.color, fontSize: 10 },
-      axisLabel: {
-        color: base.textStyle.color,
-        fontSize: 10,
-        formatter: (v: string) => names[v] ?? v,
-      },
-    },
-    dataZoom: verticalZoom(base),
+    legend: { show: false },
+    grid: panels.map((_, i) => ({
+      ...base.grid, left: 83, right: 26,
+      ...(hasBoth && estimation(i) ? { top: 16, height: 25, bottom: undefined } :
+        { top: hasBoth ? 98 : 35, bottom: 47 }),
+    })),
+    xAxis: panels.map((panel, i) => {
+      const isReference = estimation(i);
+      const min = isReference ? Number(panel[0].value[0]) : -30;
+      const max = isReference ? Number(panel[0].value[1]) : 30;
+      return {
+        ...base.xAxis, gridIndex: i, type: "value", data: undefined, min, max,
+        interval: isReference ? max - min : 10,
+        axisLabel: { color: text, fontSize: 10, formatter: (v: number) => v > 0 ? "+" + v : String(v).replace("-", "−") },
+        axisLine: { show: true, onZero: false },
+        splitLine: { show: false },
+        name: isReference ? "Estimation reference (sessions)" : "Event windows (sessions from invasion)",
+        nameLocation: "middle", nameGap: 25,
+      };
+    }),
+    yAxis: panels.map((panel, i) => ({
+      ...base.xAxis, gridIndex: i, type: "category", inverse: true, name: "",
+      data: panel.map(p => p.key),
+      axisLine: { show: false }, axisTick: { show: false },
+      axisLabel: { color: text, fontSize: 10, interval: 0, formatter: (key: string) => names[key] ?? key },
+    })),
+    dataZoom: [],
     tooltip: {
-      ...base.tooltip,
-      trigger: "item",
-      formatter: (p: { data: (typeof points)[number] }) =>
-        p.data.name +
-        "\nSessions " +
-        p.data.value[3] +
-        " to " +
-        p.data.value[4] +
-        "\nEligible / planned: " +
-        p.data.coverage,
+      ...base.tooltip, trigger: "item",
+      formatter: ({data: point}: {data: (typeof points)[number]}) =>
+        point.name + "\nSessions " + point.value[0] + " to " + point.value[1] +
+        "\nEligible / planned: " + point.coverage,
     },
-    series: [
-      {
-        type: "custom",
-        name: data.series[0].name,
-        renderItem,
-        data: points,
-        encode: { x: [0, 1], y: 2 },
-        itemStyle: { color: colour[0] },
-      },
-    ],
+    series: panels.map((panel, i) => {
+      const renderItem: Renderer = (params, api) => {
+        const point = panel[params.dataIndex];
+        const [start, y] = api.coord([api.value(0), api.value(2)]);
+        const end = api.coord([api.value(1), api.value(2)])[0];
+        const zero = estimation(i) ? null : api.coord([0, api.value(2)])[0];
+        return {
+          type: "group",
+          children: [
+            { type: "line", shape: { x1: start, x2: end, y1: y, y2: y },
+              style: { stroke: point.key === "post_7" ? colour[0] : "#58879d", lineWidth: 7 } },
+            { type: "text", style: { x: (start + end) / 2, y: y - 6, text: point.coverage,
+              fill: text, align: "center", verticalAlign: "bottom", font: "11px Arial" } },
+            ...(zero === null ? [] : [{ type: "line" as const, shape: { x1: zero, x2: zero, y1: y - 6, y2: y + 9 },
+              style: { stroke: "#c37953", lineWidth: 1, lineDash: [3, 3] } }]),
+          ],
+        };
+      };
+      return { type: "custom", name: estimation(i) ? "Estimation" : "Event windows",
+        xAxisIndex: i, yAxisIndex: i, encode: {x: [0, 1], y: 2},
+        renderItem, data: panel, itemStyle: {color: colour[0]} };
+    }),
   };
 }
 

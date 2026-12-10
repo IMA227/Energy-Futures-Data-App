@@ -20,7 +20,6 @@ export default function EventWindows() {
     }
   }, [source.frame, ref.frame, calendar.frame, selected, long]);
   const pending = [source, ref, calendar].find(f => f.error);
-  const bounds = [long ? "−396 to −31" : "−250 to −31", "−30 to −1", "24 Feb 2022", "0 to +7", "0 to +30"];
   return (
     <>
       <div className="timeline">
@@ -28,10 +27,10 @@ export default function EventWindows() {
           {long ? "Longer reference" : "Original reference"} ↔
         </button>
         <div className="timeline-track" role="group" aria-label="TTF event window">
-          {windows.map((w, i) => (
+          {windows.map(w => (
             <button type="button" key={w.id} aria-pressed={w.id === selected}
               aria-controls="ttf-window-result" onClick={() => select(w.id)}>
-              {w.label}<small>{bounds[i]}</small>
+              {w.label}<small>{w.id === "Estimation" && long ? "−396 to −31" : w.bounds}</small>
             </button>
           ))}
         </div>

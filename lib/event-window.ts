@@ -2,11 +2,12 @@ import { marketFrame } from "./analytics";
 import type { Frame, Row } from "./types";
 
 export const windows = [
-  { id: "Estimation", label: "Estimation" },
-  { id: "pre_30", label: "Anticipation" },
-  { id: "invasion", label: "Invasion" },
-  { id: "post_7", label: "Primary" },
-  { id: "post_30", label: "Extended" },
+  { id: "Estimation", label: "Estimation", bounds: "−250 to −31" },
+  { id: "pre_30", label: "Anticipation", bounds: "−30 to −1" },
+  { id: "invasion", label: "Invasion", bounds: "24 Feb 2022" },
+  { id: "around_7", label: "Around event", bounds: "−7 to +7" },
+  { id: "post_7", label: "Primary", bounds: "0 to +7" },
+  { id: "post_30", label: "Extended", bounds: "0 to +30" },
 ] as const;
 export type WindowId = (typeof windows)[number]["id"];
 

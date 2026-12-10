@@ -37,13 +37,19 @@ test("event window presets keep exact sessions, dates, gaps and reported abnorma
   const f = frame("event-paths"), refs = frame("event-reference"), calendar = frame("event-calendar");
   for (const long of [false, true]) {
     for (const [id, first, last, n] of [
-      ["pre_30", -30, -1, 28], ["invasion", 0, 0, 1], ["post_7", 0, 7, 8], ["post_30", 0, 30, 31],
+      ["pre_30", -30, -1, 28], ["invasion", 0, 0, 1], ["around_7", -7, 7, 14],
+      ["post_7", 0, 7, 8], ["post_30", 0, 30, 31],
     ] as [WindowId, number, number, number][]) {
       const sample = eventWindowFrame(f, refs, calendar, id, long);
       assert.equal(sample.rows.length, last - first + 1);
       assert.equal(sample.rows[0][0], first);
       assert.equal(sample.rows.at(-1)![0], last);
       assert.equal(sample.rows.filter(r => typeof r[2] === "number").length, n);
+      if (id === "around_7") {
+        assert.equal(sample.rows[0][1], "2022-02-14");
+        assert.equal(sample.rows.at(-1)![1], "2022-03-07");
+        assert.deepEqual(sample.rows.filter(r => r[2] === null).map(r => r[0]), [-2]);
+      }
       for (const r of sample.rows.filter(r => typeof r[2] === "number"))
         assert.ok(Math.abs(Number(r[2]) - Number(r[3]) - Number(r[4])) < 1e-8);
       if (id === "post_7" && !long)

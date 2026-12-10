@@ -440,19 +440,15 @@ function Fitted({
         ? " · bandwidth " + band + " · " + ref
         : " · " + model + " · " + term + " · change = " + delta),
     columns: hac
-      ? ["Measure", "Log pp"]
+      ? frame.columns
       : ["Input change (model increments)", "Implied change (log pp)"],
     rows: hac
-      ? [
-          ["Lower 95% limit", lo],
-          ["Point estimate", est],
-          ["Upper 95% limit", hi],
-        ]
+      ? [r]
       : Array.from(new Set([-2, 0, delta, 2]))
           .sort((a, b) => a - b)
           .map((x) => [x, x * est]),
     chart: hac
-      ? { x: "Measure", ys: ["Log pp"], type: "bar" }
+      ? frame.chart
       : {
           x: "Input change (model increments)",
           ys: ["Implied change (log pp)"],
