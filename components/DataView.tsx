@@ -395,11 +395,15 @@ export default function DataView({
                 <input type={range.type} step={range.type === "number" ? 1 : undefined}
                   value={(lower ? from : to) ?? (lower ? range.min : range.max)}
                   min={min} max={max}
+                  onInput={e => setDateBound(bound, e.currentTarget.value)}
                   onChange={e => setDateBound(bound, e.currentTarget.value)}
                   onBlur={e => {
-                    if (!e.currentTarget.value) setDateBound(bound, null);
-                    else if (e.currentTarget.validity.rangeUnderflow) setDateBound(bound, min);
-                    else if (e.currentTarget.validity.rangeOverflow) setDateBound(bound, max);
+                    const input = e.currentTarget;
+                    if (!input.value) setDateBound(bound, null);
+                    else if (input.validity.rangeUnderflow) setDateBound(bound, min);
+                    else if (input.validity.rangeOverflow) setDateBound(bound, max);
+                    else if (input.value !== ((lower ? from : to) ?? (lower ? range.min : range.max)))
+                      setDateBound(bound, input.value);
                   }} />
               </label>
             );

@@ -119,6 +119,8 @@ label {
 }
 select,
 input[type="date"],
+input[type="month"],
+input[type="number"],
 input[type="search"] {
   min-height: 39px;
   border: 1px solid var(--line);
