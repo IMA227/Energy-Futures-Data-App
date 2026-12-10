@@ -11,7 +11,7 @@ import {
 } from "echarts/components";
 import { CanvasRenderer } from "echarts/renderers";
 import { zoomedCategories, type PlotData } from "@/lib/chart-data";
-import { axisTitles } from "@/lib/chart-presentation";
+import { axisTitles, formatTooltipValue } from "@/lib/chart-presentation";
 import { eventChartOptions } from "@/lib/event-charts";
 import { regressionChartOptions } from "@/lib/regression-plots";
 import { MARKET_COLOURS, type Frame } from "@/lib/types";
@@ -76,6 +76,7 @@ export default function Plot({ frame, data, selection, reset, onView }: Props) {
         return {
           name: label,
           data: weeklyNews ? values.map((value, j) => [times[j], value]) : values,
+          ...(weeklyNews ? { encode: { x: 0, y: 1, tooltip: [1] } } : {}),
           type: dim.type ?? "line",
           showSymbol: frame.id === "pretrend-path" || dates.length < 20,
           showAllSymbol: frame.id === "pretrend-path" ? true : "auto",
@@ -120,6 +121,7 @@ export default function Plot({ frame, data, selection, reset, onView }: Props) {
         grid: { left: 55, right: 22, top: 58, bottom: 78, containLabel: false },
         tooltip: {
           trigger: "axis",
+          valueFormatter: formatTooltipValue,
           renderMode: "richText",
           backgroundColor: card,
           borderColor: line,
@@ -141,6 +143,9 @@ export default function Plot({ frame, data, selection, reset, onView }: Props) {
         },
         xAxis: {
           type: weeklyNews ? "time" : "category",
+          ...(!weeklyNews && frame.id !== "residuals" ? {
+            axisPointer: { label: { formatter: ({ value }: { value: string | number }) => formatTooltipValue(value) } },
+          } : {}),
           name: titles.x,
           nameLocation: "middle",
           nameGap: 26,

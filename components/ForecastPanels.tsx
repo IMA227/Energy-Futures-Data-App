@@ -12,7 +12,7 @@ import {
 } from "echarts/components";
 import { CanvasRenderer } from "echarts/renderers";
 import { prettify, type Frame, type Row } from "@/lib/types";
-import { axisTitles } from "@/lib/chart-presentation";
+import { axisTitles, formatTooltipValue } from "@/lib/chart-presentation";
 import type { PlotData } from "@/lib/chart-data";
 import styles from "./ForecastPanels.module.css";
 
@@ -135,6 +135,7 @@ export default function ForecastPanels({
           textStyle: { color: ink },
           tooltip: {
             trigger: "axis",
+            valueFormatter: formatTooltipValue,
             confine: true,
             renderMode: "richText",
             backgroundColor: css.getPropertyValue("--card").trim(),

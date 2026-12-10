@@ -2,12 +2,16 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import test from "node:test";
-import { axisTitles, chartRange, inChartRange } from "../lib/chart-presentation";
+import { axisTitles, chartRange, formatTooltipValue, inChartRange } from "../lib/chart-presentation";
 import { eventWindowFrame, type WindowId } from "../lib/event-window";
 import { forecastView } from "../lib/forecast-view";
 import type { Frame, Result } from "../lib/types";
 
 const results: Result[] = JSON.parse(readFileSync("data/results.json", "utf8"));
+test("tooltip values round for display and retain dates, signs and missing observations", () => {
+  assert.deepEqual([1.994999, -12.3456, 8, 0.5, -0.0004, null, "2022-02-24", "0.499999999", [1.32, 3.45678]]
+    .map(formatTooltipValue), ["1.99", "-12.35", "8", "0.5", "0", "—", "2022-02-24", "0.5", "1.32 · 3.46"]);
+});
 function frame(id: string): Frame {
   const r = results.find(item => item.id === id)!;
   const data = JSON.parse(gunzipSync(readFileSync("data/releases/" + r.blob.file)).toString());

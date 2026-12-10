@@ -160,7 +160,7 @@ function distribution(frame: Frame, data: PlotData, base: Base) {
             " · window ending " +
             ends[j] +
             "\nAbsolute statistic " +
-            Number(v).toFixed(3),
+            Number(v).toFixed(2),
           value: [Number(v), i + (j % 3) / 8],
         }));
     });
@@ -369,12 +369,13 @@ function bandwidth(frame: Frame, data: PlotData, base: Base) {
         const at = (key: string) => frame.columns.indexOf(key);
         const row = frame.rows.find(r => r[at("hypothesis")] === hypothesis && r[at("procedure")] === procedure);
         if (!row) return p.seriesName;
-        const value = (key: string, digits = 2) => Number(row[at(key)]).toFixed(digits);
+        const value = (key: string) => Number(row[at(key)]).toFixed(2);
+        const pValue = Number(row[at("p_two_sided")]);
         return [
           hypothesis + " · " + procedure,
           "Estimate " + value("estimate_log_pp") + " log pp",
           "95% interval [" + value("CI_low_log_pp") + ", " + value("CI_high_log_pp") + "] log pp",
-          "Two-sided p = " + value("p_two_sided", 4),
+          pValue > 0 && pValue < 0.01 ? "Two-sided p < 0.01" : "Two-sided p ≈ " + value("p_two_sided"),
           ...(procedure === "Welch" ? ["Estimated df " + value("df")] : []),
         ].join("\n");
       },

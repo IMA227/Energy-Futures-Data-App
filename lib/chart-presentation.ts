@@ -1,5 +1,20 @@
 import { prettify, type Frame, type Row } from "./types";
 
+const tooltipNumber = new Intl.NumberFormat("en-GB", {
+  maximumFractionDigits: 2, useGrouping: false,
+});
+
+export function formatTooltipValue(value: unknown): string {
+  if (Array.isArray(value)) return value.map(formatTooltipValue).join(" · ");
+  if (value == null || value === "") return "—";
+  if (typeof value === "string" && !/^[+-]?\d+(?:\.\d+)?(?:e[+-]?\d+)?$/i.test(value))
+    return value;
+  const number = Number(value);
+  if (!Number.isFinite(number)) return "—";
+  const formatted = tooltipNumber.format(number);
+  return formatted === "-0" ? "0" : formatted;
+}
+
 type Range = {
   index: number;
   type: "date" | "month" | "number";

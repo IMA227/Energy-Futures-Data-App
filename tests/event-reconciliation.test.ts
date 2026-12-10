@@ -308,6 +308,6 @@ test("the inference comparison plots and exports the five original-reference pro
     assert.equal((upper.data as number[][])[4][0],welch.ci95_high_log_pp);
     const tip = options.tooltip as {formatter:(p:{seriesName:string;value:number[]})=>string};
     assert.match(tip.formatter({seriesName:plot.series[0].name,value:[Number(welch.estimate_log_pp),4]}),
-      hypothesis === "H1" ? /p = 0\.2296\nEstimated df 7\.03/ : /p = 0\.2300\nEstimated df 7\.04/);
+      hypothesis === "H1" ? /p ≈ 0\.23\nEstimated df 7\.03/ : /p ≈ 0\.23\nEstimated df 7\.04/);
   }
 });

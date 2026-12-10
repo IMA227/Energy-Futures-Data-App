@@ -1,6 +1,7 @@
 import type { CustomSeriesOption } from "echarts/charts";
 import type { EChartsCoreOption } from "echarts/core";
 import type { PlotData } from "./chart-data";
+import { formatTooltipValue } from "./chart-presentation";
 import type { Frame } from "./types";
 
 type Settings = Record<string, unknown>;
@@ -87,8 +88,8 @@ function h5Options(frame: Frame, data: PlotData, base: ChartBase): EChartsCoreOp
         const [estimate, category, low, high, direction, unit] = p.value;
         const key = data.categories[category];
         return [increments[key]?.[0] ?? key, p.seriesName, "H5 predicted sign " + direction,
-          "Per " + unit, "Estimate " + estimate.toFixed(4) + " log pp",
-          "95% HAC interval [" + low.toFixed(4) + ", " + high.toFixed(4) + "]"].join("\n");
+          "Per " + unit, "Estimate " + formatTooltipValue(estimate) + " log pp",
+          "95% HAC interval [" + formatTooltipValue(low) + ", " + formatTooltipValue(high) + "]"].join("\n");
       },
     },
     dataZoom: base.dataZoom.map((z) => ({
@@ -109,6 +110,7 @@ function residualOptions(data: PlotData, base: ChartBase): EChartsCoreOption {
     series: data.series.map((s, i) => ({
       ...base.series[i], type: "line", areaStyle: undefined,
       data: dates.flatMap((time, j) => s.values[j] === null ? [] : [[time, s.values[j]]]),
+      encode: { x: 0, y: 1, tooltip: [1] },
       markLine: { ...zeroLine, data: [{ yAxis: 0 }] },
     })),
   };
