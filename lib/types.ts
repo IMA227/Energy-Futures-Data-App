@@ -3,6 +3,7 @@ export type Row = Cell[];
 export type Chart = {
   x: string;
   facetBy?: string;
+  xTitle?: string;
   ys: string[];
   series?: string | null;
   type?: "line" | "bar" | "scatter";
@@ -63,6 +64,8 @@ export type Result = {
 };
 export const prettify = (s: string) => labels[s] ?? s.replaceAll("_", " ");
 const labels: Record<string, string> = {
+  prediction: "Issued forecast",
+  historical_mean: "Historical mean",
   residual_RMSE: "Residual RMSE (log pp)",
   residual_MAE: "Residual MAE (log pp)",
   StorageFill: "2022 filling",

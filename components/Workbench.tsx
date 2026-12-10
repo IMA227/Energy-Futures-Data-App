@@ -41,13 +41,23 @@ export default function Workbench({
     ...figures.map((r) => r.id),
     ...(tab === "eda" ? datasets.map((d) => "raw-" + d.id) : []),
   ]);
+  // A single-panel exhibit already provides the complete analytical view.
+  const aliases = new Map<string, string>();
+  for (const figure of figures) {
+    if (figure.kind !== "figure") continue;
+    const routes = figureViews[figure.view];
+    if (routes?.length === 1 && items.some(item => item.id === routes[0]))
+      aliases.set(routes[0], figure.id);
+  }
+  function canonical(id: string) { return aliases.get(id) ?? id; }
   const [selected, setSelected] = useState(
-      requested && valid.has(requested) ? requested : preferred[tab],
+      canonical(requested && valid.has(requested) ? requested : preferred[tab]),
     ),
     [sub, setSub] = useState(0),
     [panel, setPanel] = useState(0),
     [notebook, setNotebook] = useState("");
   function choose(id: string) {
+    id = canonical(id);
     setSelected(id);
     setNotebook("");
     setSub(0);
@@ -74,7 +84,7 @@ export default function Workbench({
     datasets.find((d) => "raw-" + d.id === id)?.name ??
     prettify(id);
   const mainItems = items.filter(
-    (i) => !i.group.startsWith("Notebook ·") || i.id === selected,
+    (i) => !aliases.has(i.id) && (!i.group.startsWith("Notebook ·") || i.id === selected),
   );
   const groups = Array.from(new Set(mainItems.map((i) => i.group)));
   const rawId = view?.startsWith("raw-") ? view.slice(4) : "";

@@ -124,6 +124,7 @@ export default function Exploration({
         onReset={resetSelection}
         frame={resolved}
         compact={hero}
+        externalDateRange={!hero}
       />
     </>
   );

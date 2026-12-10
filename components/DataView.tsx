@@ -11,6 +11,7 @@ import {
 import dynamic from "next/dynamic";
 import { chartData, visibleObservations } from "@/lib/chart-data";
 import { exportRows } from "@/lib/export";
+import { chartRange, inChartRange } from "@/lib/chart-presentation";
 import HorizonControls from "./HorizonControls";
 import { accuracyMeasures, forecastView, rawQuantiles } from "@/lib/forecast-view";
 import { prettify, type Frame, type Cell } from "@/lib/types";
@@ -52,6 +53,7 @@ type Props = {
   onReset?: () => void;
   initial?: Record<string, string>;
   compact?: boolean;
+  externalDateRange?: boolean;
   children?: React.ReactNode;
 };
 export default function DataView({
@@ -60,6 +62,7 @@ export default function DataView({
   onReset,
   initial,
   compact = false,
+  externalDateRange = false,
   children,
 }: Props) {
   const [metric, setMetric] = useState("");
@@ -77,8 +80,8 @@ export default function DataView({
     [q, setQ] = useState(""),
     [page, setPage] = useState(0),
     [sort, setSort] = useState({ key: -1, sign: 1 }),
-    [from, setFrom] = useState(""),
-    [to, setTo] = useState(""),
+    [from, setFrom] = useState<string | null>(null),
+    [to, setTo] = useState<string | null>(null),
     [zoom, setZoom] = useState<string[] | null>(null),
     [hidden, setHidden] = useState<string[]>([]),
     [revision, setRevision] = useState(0),
@@ -101,19 +104,13 @@ export default function DataView({
       ),
     [facets, frame.rows, ds],
   );
-  const date = ds.findIndex(
-    (k) => k === "Date" || k === "event_end" || k === "date",
-  );
+  const range = useMemo(() => externalDateRange ? null : chartRange(frame), [externalDateRange, frame]);
   const eventSession = frame.id === "ttf-hh-horizon" ? ds.indexOf("EventTime") : -1;
   const filtered = useMemo(
     () =>
       frame.rows.filter((r) => {
         if (eventSession >= 0 && Number(r[eventSession]) > horizon) return false;
-        if (
-          date >= 0 &&
-          ((from && String(r[date]) < from) || (to && String(r[date]) > to))
-        )
-          return false;
+        if (!inChartRange(r, range, from ?? "", to ?? "")) return false;
         if (
           facets.some(
             (f) =>
@@ -132,7 +129,7 @@ export default function DataView({
           )
         );
       }),
-    [frame.rows, eventSession, horizon, date, from, to, facets, filters, options, ds, q],
+    [frame.rows, eventSession, horizon, range, from, to, facets, filters, options, ds, q],
   );
   const plot = useMemo(() => chartData(frame, filtered), [frame, filtered]);
   const onView = useCallback((range: string[] | null, inactive: string[]) => {
@@ -146,7 +143,7 @@ export default function DataView({
     setPage(0);
     setRevision((n) => n + 1);
   };
-  const setDateBound = (bound: "from" | "to", value: string) => {
+  const setDateBound = (bound: "from" | "to", value: string | null) => {
     if (value === (bound === "from" ? from : to)) return;
     if (bound === "from") setFrom(value);
     else setTo(value);
@@ -157,8 +154,8 @@ export default function DataView({
     setMetric("");
     setRaw(false);
     setFilters(defaults);
-    setFrom("");
-    setTo("");
+    setFrom(null);
+    setTo(null);
     setQ("");
     setSort({ key: -1, sign: 1 });
     clearExtent();
@@ -218,6 +215,7 @@ export default function DataView({
         data,
         JSON.stringify({
           ...(eventSession >= 0 ? { finalEventSession: horizon } : {}),
+          ...(range && (from || to) ? { rangeColumn: ds[range.index] } : {}),
           filters,
           search: q,
           from,
@@ -385,6 +383,30 @@ export default function DataView({
           </button>
         </div>
       </div>
+      {range && (
+        <div className="controls chart-range" role="group" aria-label="Displayed range">
+          {(["from", "to"] as const).map(bound => {
+            const lower = bound === "from";
+            const min = lower ? range.min : (from || range.min);
+            const max = lower ? (to || range.max) : range.max;
+            return (
+              <label key={bound}>
+                {lower ? "First" : "Last"} {range.label}
+                <input type={range.type} step={range.type === "number" ? 1 : undefined}
+                  value={(lower ? from : to) ?? (lower ? range.min : range.max)}
+                  min={min} max={max}
+                  onChange={e => setDateBound(bound, e.currentTarget.value)}
+                  onBlur={e => {
+                    if (!e.currentTarget.value) setDateBound(bound, null);
+                    else if (e.currentTarget.validity.rangeUnderflow) setDateBound(bound, min);
+                    else if (e.currentTarget.validity.rangeOverflow) setDateBound(bound, max);
+                  }} />
+              </label>
+            );
+          })}
+          {(from || to) && <button onClick={() => { setFrom(null); setTo(null); clearExtent(); }}>Full range</button>}
+        </div>
+      )}
       {!compact && (
         <details className="filter-disclosure">
           <summary>
@@ -403,32 +425,7 @@ export default function DataView({
                 }}
               />
             </label>
-            {date >= 0 && (
-              <>
-                <label>
-                  From
-                  <input
-                    type="date"
-                    value={from}
-                    max={to || undefined}
-                    onInput={(e) => setDateBound("from", e.currentTarget.value)}
-                    onChange={(e) => setDateBound("from", e.currentTarget.value)}
-                    onBlur={(e) => setDateBound("from", e.currentTarget.value)}
-                  />
-                </label>
-                <label>
-                  To
-                  <input
-                    type="date"
-                    value={to}
-                    min={from || undefined}
-                    onInput={(e) => setDateBound("to", e.currentTarget.value)}
-                    onChange={(e) => setDateBound("to", e.currentTarget.value)}
-                    onBlur={(e) => setDateBound("to", e.currentTarget.value)}
-                  />
-                </label>
-              </>
-            )}
+
           </div>
         </details>
       )}

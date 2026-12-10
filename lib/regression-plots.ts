@@ -71,7 +71,8 @@ function h5Options(frame: Frame, data: PlotData, base: ChartBase): EChartsCoreOp
       nameLocation: "middle", nameGap: 25, nameTextStyle: base.xAxis.nameTextStyle,
     },
     yAxis: {
-      ...base.xAxis, type: "category", inverse: true, data: data.categories, name: "",
+      ...base.xAxis, type: "category", inverse: true, data: data.categories, name: "Physical indicator",
+      nameLocation: "end", nameGap: 7, nameRotate: 0,
       axisLabel: {
         ...base.xAxis.axisLabel, hideOverlap: false, interval: 0, fontSize: 10, lineHeight: 13,
         formatter: (key: string) => {

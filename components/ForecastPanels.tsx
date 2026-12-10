@@ -12,6 +12,7 @@ import {
 } from "echarts/components";
 import { CanvasRenderer } from "echarts/renderers";
 import { prettify, type Frame, type Row } from "@/lib/types";
+import { axisTitles } from "@/lib/chart-presentation";
 import type { PlotData } from "@/lib/chart-data";
 import styles from "./ForecastPanels.module.css";
 
@@ -164,13 +165,17 @@ export default function ForecastPanels({
             left: left(i) + 8,
             width: panelWidth - 22,
             top: top(i) + 43,
-            height: panelHeight - 55,
+            height: panelHeight - 77,
             containLabel: true,
           })),
           xAxis: panels.map((_, i) => ({
             type: "category",
             gridIndex: i,
             data: years,
+            name: "Evaluation year",
+            nameLocation: "middle",
+            nameGap: 23,
+            nameTextStyle: { color: colour, fontSize: 10 },
             boundaryGap: false,
             axisLabel: { color: colour },
             axisLine: { lineStyle: { color: border } },
@@ -180,7 +185,7 @@ export default function ForecastPanels({
             gridIndex: i,
             min: minScale,
             max: maxScale,
-            name: frame.unit,
+            name: axisTitles(frame).y,
             nameGap: 6,
             nameTextStyle: { color: colour, align: "left", fontSize: 10 },
             axisLabel: {

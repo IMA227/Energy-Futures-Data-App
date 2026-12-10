@@ -133,7 +133,9 @@ function timeline(frame: Frame, data: PlotData, base: Base) {
       ...base.xAxis,
       data: data.categories,
       inverse: true,
-      name: "",
+      name: "Window",
+      nameLocation: "end", nameRotate: 0, nameGap: 8,
+      nameTextStyle: { color: base.textStyle.color, fontSize: 10 },
       axisLabel: {
         color: base.textStyle.color,
         fontSize: 10,
@@ -388,7 +390,9 @@ function bandwidth(frame: Frame, data: PlotData, base: Base) {
     },
     yAxis: {
       ...base.xAxis,
-      name: "",
+      name: compare ? "Inference procedure" : "Bandwidth (sessions)",
+      nameLocation: "end", nameRotate: 0, nameGap: 8,
+      nameTextStyle: { color: base.textStyle.color, fontSize: 10 },
       inverse: true,
       axisLabel: {
         color: base.textStyle.color,

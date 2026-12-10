@@ -127,7 +127,7 @@ export function summaryFrame(
         frequency,
         ["Interval", "Count", "Lower bound", "Upper bound"],
         [],
-        { x: "Interval", ys: ["Count"], type: "bar" },
+        { x: "Interval", xTitle: "Value interval (" + input.unit + ")", ys: ["Count"], type: "bar" },
         "observations",
       );
     const min = sorted[0],
@@ -148,7 +148,7 @@ export function summaryFrame(
         min + i * width,
         min + (i + 1) * width,
       ]),
-      { x: "Interval", ys: ["Count"], type: "bar" },
+      { x: "Interval", xTitle: "Value interval (" + input.unit + ")", ys: ["Count"], type: "bar" },
       "observations",
     );
   }
@@ -181,6 +181,7 @@ export function summaryFrame(
       ? { x: "Period", ys: ["Available", "Missing"], type: "bar" }
       : {
           x: "Period",
+          xTitle: frequency === "Annual means" ? "Calendar year" : frequency === "Seasonal means" ? "Month of year" : "Calendar month",
           ys: ["Mean"],
           type:
             frequency === "Annual means" || frequency === "Seasonal means"

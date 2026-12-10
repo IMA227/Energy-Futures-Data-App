@@ -38,6 +38,8 @@ export function forecastView(
       chart: { ...source.chart, ys: ["Target", ...rawQuantiles] },
     };
   }
+  if (source.id === "mean-path-historicalmean" && !metric)
+    return { ...source, chart: { ...source.chart, ys: ["Target", "prediction"] } };
   if (!metric || !accuracyUnits[metric]) return source;
   return {
     ...source,

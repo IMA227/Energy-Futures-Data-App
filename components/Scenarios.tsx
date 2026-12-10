@@ -3,6 +3,7 @@ import { useMemo, useRef, useState } from "react";
 import { intervalScore, didChange } from "@/lib/analytics";
 import { type Frame, type Row, prettify } from "@/lib/types";
 import { useFrame } from "./useFrame";
+import EventWindows from "./EventWindows";
 import { Notice } from "./FramePanel";
 import DataView, { type DataViewHandle } from "./DataView";
 type Setting = {
@@ -136,49 +137,17 @@ function Controls({
     </div>
   );
 }
-function Timeline({ long, onToggle }: { long: boolean; onToggle: () => void }) {
-  return (
-    <div className="timeline">
-      <button onClick={onToggle} aria-pressed={long}>
-        {long ? "Longer reference" : "Original reference"} <span>↔</span>
-      </button>
-      <div className="timeline-track">
-        <span>
-          Estimation<small>{long ? "−396" : "−250"} to −31</small>
-        </span>
-        <span>
-          Anticipation<small>−30 to −1</small>
-        </span>
-        <span>
-          Invasion<small>24 Feb 2022</small>
-        </span>
-        <span>
-          Primary<small>0 to +7</small>
-        </span>
-        <span>
-          Extended<small>0 to +30</small>
-        </span>
-      </div>
-      <p>The exposé specified 24 February to 7 March after earlier exploratory
-        work had examined invasion-period prices. The UK and US oil-import
-        announcements and the Commission’s first REPowerEU communication on
-        8 March give the endpoint retrospective context.</p>
-    </div>
-  );
-}
 function Educational({ tab }: { tab: string }) {
   const spec = settings[tab];
   const defaults = useMemo(() => spec.map((s) => s.value), [spec]);
   const [v, set] = useState(defaults);
   const [matched, setMatched] = useState(true);
   const [rule, setRule] = useState("OLS");
-  const [long, setLong] = useState(false);
   const view = useRef<DataViewHandle>(null);
   const resetInputs = () => {
     set(defaults);
     setMatched(true);
     setRule("OLS");
-    setLong(false);
   };
   const { out, message, frame } = useMemo(() => {
     const [a, b, c, d] = v;
@@ -317,9 +286,6 @@ function Educational({ tab }: { tab: string }) {
   }, [tab, v, matched, rule, spec]);
   return (
     <div className="method-lab">
-      {tab === "event-study" && (
-        <Timeline long={long} onToggle={() => setLong(!long)} />
-      )}
       {tab === "mean-forecasting" && (
         <div className="timeline-track forecast">
           <span>
@@ -596,6 +562,16 @@ function Fitted({
 }
 export default function Scenario({ tab }: { tab: string }) {
   const [specification, select] = useState("weekly");
+  if (tab === "event-study")
+    return (
+      <>
+        <EventWindows />
+        <details className="method-figure">
+          <summary>Illustrative scenario · build a cumulative abnormal return</summary>
+          <Educational tab={tab} />
+        </details>
+      </>
+    );
   if (tab === "ols")
     return (
       <>

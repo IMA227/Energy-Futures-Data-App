@@ -11,9 +11,10 @@ import {
 } from "echarts/components";
 import { CanvasRenderer } from "echarts/renderers";
 import { zoomedCategories, type PlotData } from "@/lib/chart-data";
+import { axisTitles } from "@/lib/chart-presentation";
 import { eventChartOptions } from "@/lib/event-charts";
 import { regressionChartOptions } from "@/lib/regression-plots";
-import { MARKET_COLOURS, prettify, type Frame } from "@/lib/types";
+import { MARKET_COLOURS, type Frame } from "@/lib/types";
 echarts.use([
   BarChart,
   CustomChart,
@@ -48,6 +49,7 @@ export default function Plot({ frame, data, selection, reset, onView }: Props) {
   current.current = selection;
   useEffect(() => {
     if (!box.current || !frame.chart || !data.series.length) return;
+    const titles = axisTitles(frame);
     const dim = frame.chart,
       dates = data.categories;
     const weeklyNews = dim.x === "Date" && ["news-comparison-weekly", "raw-media-week", "raw-panel-week"].includes(frame.id ?? "");
@@ -138,7 +140,7 @@ export default function Plot({ frame, data, selection, reset, onView }: Props) {
         },
         xAxis: {
           type: weeklyNews ? "time" : "category",
-          name: prettify(dim.x),
+          name: titles.x,
           nameLocation: "middle",
           nameGap: 26,
           nameTextStyle: { color: text, fontSize: 10 },
@@ -159,7 +161,7 @@ export default function Plot({ frame, data, selection, reset, onView }: Props) {
           scale: true,
           axisLabel: { color: text, fontSize: 10 },
           splitLine: { lineStyle: { color: line, type: "dashed" } },
-          name: frame.unit.length < 26 ? frame.unit : "",
+          name: titles.y,
           nameLocation: "end",
           nameTextStyle: { align: "left", color: text, fontSize: 10 },
         },
