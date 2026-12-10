@@ -68,6 +68,13 @@ export default function Header() {
           Energy Futures <b>Research</b>
         </Link>
         <nav aria-label="Project">
+          <Link
+            href="/how-to"
+            className={path === "/how-to" ? "active" : ""}
+            aria-current={path === "/how-to" ? "page" : undefined}
+          >
+            How to use
+          </Link>
           <Link className={path === "/" ? "active" : ""} href="/">
             Overview
           </Link>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { JLU, tabs } from "@/lib/research";
+import { tabs } from "@/lib/research";
 import Exploration from "@/components/Exploration";
 import Headlines from "@/components/Headlines";
 export default function Home() {
@@ -10,7 +10,7 @@ export default function Home() {
         <div className="hero-grid">
           <div className="hero-copy">
             <div className="university">
-              <a href={JLU}>
+              <div className="university-logo">
                 <Image
                   src="/jlu-logo.jpeg"
                   alt="Justus Liebig University Giessen"
@@ -19,12 +19,8 @@ export default function Home() {
                   priority
                   unoptimized
                 />
-              </a>
-              <span>
-                M.Sc. Data Analytics
-                <br />
-                Academic research companion
-              </span>
+              </div>
+              <span>An academic data companion to the master’s thesis</span>
             </div>
             <h1>
               The Russian Invasion of Ukraine and{" "}

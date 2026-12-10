@@ -283,7 +283,7 @@ footer {
   gap: 15px;
   margin-bottom: 25px;
 }
-.university a {
+.university-logo {
   background: #fff;
   display: flex;
   align-items: center;
@@ -297,6 +297,7 @@ footer {
   display: block;
 }
 .university span {
+  max-width: 25ch;
   border-left: 1px solid var(--line);
   padding-left: 14px;
   color: var(--muted);
@@ -1102,6 +1103,66 @@ footer > div:last-child {
 footer a {
   color: var(--accent);
 }
+.guide {
+  padding-block: clamp(32px, 5vw, 72px);
+}
+.guide-header {
+  padding-bottom: 30px;
+  border-bottom: 1px solid var(--line);
+}
+.guide h1 {
+  font-size: clamp(2.6rem, 5vw, 4.5rem);
+}
+.guide-header p {
+  margin-top: 16px;
+  max-width: 65ch;
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+.guide-layout {
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) minmax(0, 3fr);
+  gap: clamp(24px, 5vw, 80px);
+  margin-top: 30px;
+}
+.guide-index {
+  align-self: start;
+  position: sticky;
+  top: 24px;
+  display: grid;
+  gap: 8px;
+}
+.guide-index a, .guide-content a {
+  color: var(--accent);
+}
+.guide-content {
+  max-width: 72ch;
+}
+.guide-content section + section {
+  border-top: 1px solid var(--line);
+  margin-top: 32px;
+  padding-top: 28px;
+}
+.guide h2 {
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  margin-bottom: 14px;
+}
+.guide-content ol {
+  padding-left: 1.5em;
+}
+.guide-content li, .guide-content p + p, .guide-content dt {
+  margin-top: 10px;
+}
+.guide-content li::marker {
+  color: var(--accent);
+  font-weight: 650;
+}
+.guide-content dt {
+  font-weight: 650;
+}
+.guide-content dd {
+  margin: 2px 0 0;
+}
 @media (max-width: 1000px) {
   .hero-grid {
     gap: 24px;
@@ -1116,6 +1177,14 @@ footer a {
   }
 }
 @media (max-width: 760px) {
+  .guide-layout {
+    grid-template-columns: 1fr;
+  }
+  .guide-index {
+    position: static;
+    padding-left: 14px;
+    border-left: 3px solid var(--accent);
+  }
   .mast-inner {
     gap: 12px;
     min-height: 58px;
@@ -1201,7 +1270,7 @@ footer a {
   }
 }
 @media (max-width: 480px) {
-  .mast nav > a:first-child {
+  .mast nav > a[href="/"] {
     display: none;
   }
   .mast nav {

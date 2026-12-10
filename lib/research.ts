@@ -1,11 +1,9 @@
 import views from "@/data/figure-views.json";
 export const TITLE =
   "The Russian Invasion of Ukraine and European Energy Futures Prices: Event-Study Evidence from Gas and Oil Markets, 2018–2024";
-export const CREDIT =
-  "Created by Mohamed Abdelmajeed in the context of his master's thesis at Justus Liebig University Giessen.";
+export const CREDIT = "Created by Mohamed Abdelmajeed.";
 export const STUDY_REPO = "https://github.com/IMA227/Master-Thesis";
 export const APP_REPO = "https://github.com/IMA227/Energy-Futures-Data-App";
-export const JLU = "https://www.uni-giessen.de/en";
 export const tabs = [
   {
     id: "eda",
