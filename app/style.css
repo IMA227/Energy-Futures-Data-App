@@ -800,6 +800,9 @@ footer {
   font-weight: 600;
   color: var(--accent);
 }
+#forecast-stage-chart .controls label {
+  flex-basis: 195px;
+}
 @media (max-width: 600px) {
   .forecast-stages .timeline-track {
     flex-direction: column;

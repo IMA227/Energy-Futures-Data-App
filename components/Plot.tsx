@@ -55,6 +55,7 @@ export default function Plot({ frame, data, selection, reset, onView }: Props) {
     const weeklyNews = dim.x === "Date" && ["news-comparison-weekly", "raw-media-week", "raw-panel-week"].includes(frame.id ?? "");
     const times = weeklyNews ? dates.map(Date.parse) : [];
     const horizon = frame.id === "ttf-hh-horizon";
+    const validationCounts = frame.id === "splits" && dim.type === "bar";
     const invasion = dim.x === "EventTime" ? "0" : "2022-02-24";
     const markerInRange = weeklyNews
       ? dates[0] <= invasion && invasion <= dates[dates.length - 1]
@@ -83,6 +84,9 @@ export default function Plot({ frame, data, selection, reset, onView }: Props) {
           symbolSize: 6,
           connectNulls: false,
           barMaxWidth: 34,
+          label: validationCounts
+            ? { show: true, position: "insideTop", color: "#fff", fontWeight: 600, fontSize: 11 }
+            : undefined,
           itemStyle: { color: colour },
           lineStyle: {
             width: isLimit ? 1.6 : 2.4,
@@ -164,7 +168,7 @@ export default function Plot({ frame, data, selection, reset, onView }: Props) {
         },
         yAxis: {
           type: "value",
-          scale: true,
+          scale: !validationCounts,
           axisLabel: { color: text, fontSize: 10 },
           splitLine: { lineStyle: { color: line, type: "dashed" } },
           name: titles.y,
