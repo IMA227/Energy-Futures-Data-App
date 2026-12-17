@@ -7,6 +7,7 @@ import coverageFile from "@/data/coverage.json";
 import resultFile from "@/data/results.json";
 import contextFile from "@/data/context.json";
 import manuscript from "@/data/manuscript.json";
+import training from "@/data/forecast-training.json";
 import type { BlobRef, Coverage, Result, Frame, Row, Cell } from "./types";
 export const coverage = coverageFile as Coverage[];
 export const results = resultFile as Result[];
@@ -34,6 +35,12 @@ export async function outputFrame(
   id: string,
   panel = 0,
 ): Promise<Frame | null> {
+  if (id === training.id) {
+    const { columns, rows, sha256 } = training;
+    const digest = createHash("sha256").update(JSON.stringify({ columns, rows })).digest("hex");
+    if (digest !== sha256) throw new Error("Training sample integrity check failed");
+    return training;
+  }
   const r = results.find((r) => r.id === id);
   if (r) {
     const obj = await payload<{ columns: string[]; rows: Row[] }>(r.blob);

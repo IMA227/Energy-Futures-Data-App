@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { gunzipSync } from "node:zlib";
 import { chartData, visibleObservations } from "../lib/chart-data";
-import { forecastDisplay, forecastOptions } from "../lib/forecast-explorer";
+import { evaluationFrame, forecastDisplay, forecastOptions, validationFrame } from "../lib/forecast-explorer";
 import { accuracyMeasures } from "../lib/forecast-view";
 import type { Frame, Result, Row } from "../lib/types";
 
@@ -24,6 +24,74 @@ function frame(id: string): Frame {
     chart: entry.x ? { x: entry.x, ys: entry.ys, series: entry.series, facetBy: entry.facetBy } : null,
   };
 }
+
+test("monthly training totals reconcile with the first validation folds and forecast origin", () => {
+  const training: Omit<Frame, "rows"> & { rows: [string, number, number, number, number][] } =
+    JSON.parse(readFileSync("data/forecast-training.json", "utf8"));
+  const rows = training.rows;
+  assert.equal(rows.length, 36);
+  let sessions = 0, eligible = 0;
+  rows.forEach(([month, total, used, cumulative, retained], i) => {
+    assert.equal(month, new Date(Date.UTC(2018, i)).toISOString().slice(0, 7));
+    assert.ok(used >= 0 && used <= total);
+    sessions += total;
+    eligible += used;
+    assert.deepEqual([cumulative, retained], [sessions, eligible]);
+  });
+  const plot = chartData(training, rows)!;
+  assert.deepEqual(plot.categories, rows.map(r => r[0]));
+  assert.deepEqual(plot.series.map(s => s.values.at(-1)), [sessions, eligible]);
+  const { columns, rows: [first] } = frame("mean-path-ols");
+  assert.equal(first[columns.indexOf("SessionSlot")], sessions);
+  assert.equal(first[columns.indexOf("training_n")], eligible);
+  assert.equal(first[columns.indexOf("training_last")], "2020-12-31");
+  const folds = frame("splits").rows.filter(r => r[0] === "2020-12" && r[1] === "NoNews");
+  assert.equal(folds.length, 3);
+  folds.forEach((fold, i) => {
+    assert.equal(Number(fold[3]) + Number(fold[4]), folds[i + 1]?.[3] ?? eligible);
+  });
+  assert.equal(folds[2][8], first[columns.indexOf("training_last")]);
+});
+
+test("each tuning month plots the three shared validation folds once", () => {
+  const source = frame("splits");
+  const months = new Set(source.rows.map(r => String(r[0])));
+  assert.equal(months.size, 48);
+  for (const month of months) {
+    const records = source.rows.filter(r => r[0] === month);
+    const folds = records.filter(r => r[1] === "NoNews");
+    assert.equal(records.length, 9);
+    for (const r of records) assert.deepEqual(r.slice(2), folds[Number(r[2]) - 1].slice(2));
+    const view = validationFrame(source, month);
+    const plot = chartData(view, view.rows)!;
+    assert.equal(view.chart?.type, "bar");
+    assert.equal(view.rows.length, 3);
+    assert.equal(plot.categories.length, 3);
+    assert.deepEqual(plot.series.map(s => s.values), [folds.map(r => r[4]), folds.map(r => r[5])]);
+    for (const field of ["training_n", "training_last", "validation_first", "validation_last"]) {
+      const k = source.columns.indexOf(field);
+      assert.deepEqual(view.rows.map(r => r[k]), folds.map(r => r[k]));
+    }
+  }
+});
+
+test("evaluation charts align observed returns, issued forecasts and historical means on all common dates", () => {
+  const calendar = frame("forecast-chronology").rows;
+  assert.equal(calendar.length, 898);
+  for (const model of ["ols", "elasticnet", "randomforest"]) {
+    const source = frame("mean-path-" + model);
+    for (const variant of ["NoNews", "AllMediaNews", "PanelNews"]) {
+      const col = (key: string) => source.columns.indexOf(key);
+      const expected = source.rows.filter(r => r[col("variant")] === variant && r[col("generation_inputs")] === "Included");
+      const view = evaluationFrame(source, variant);
+      assert.deepEqual(view.rows, expected);
+      const plot = chartData(view, view.rows)!;
+      assert.deepEqual(plot.categories, calendar.map(r => r[0]));
+      const series = ["Target", "prediction", "historical_mean"];
+      assert.deepEqual(plot.series.map(s => s.values), series.map(k => expected.map(r => r[col(k)])));
+    }
+  }
+});
 
 test("the two generation variants share the same chronological validation calendar", () => {
   const primary = frame("splits"), alternate = frame("generation-folds");

@@ -1,4 +1,43 @@
-import type { Frame } from "./types";
+import { prettify, type Frame } from "./types";
+
+export function validationFrame(source: Frame, month: string): Frame {
+  const at = (key: string) => source.columns.indexOf(key);
+  // The same calendar is stored once per news specification.
+  const rows = source.rows.filter(r => r[at("month")] === month && r[at("variant")] === "NoNews");
+  const labels: Record<string, string> = {
+    month: "Tuning month", fold: "Fold", training_n: "Training targets",
+    validation_n: "Eligible targets", validation_nominal_sessions: "Source sessions",
+    training_last: "Last training date", validation_first: "First validation date",
+    validation_last: "Last validation date",
+  };
+  return {
+    ...source,
+    title: "Eligible targets by validation fold",
+    columns: source.columns.map(key => labels[key] ?? key),
+    rows,
+    unit: "Count",
+    filters: [],
+    chart: {
+      x: "Fold", xTitle: "Validation fold (earlier to later)",
+      ys: ["Eligible targets", "Source sessions"], type: "bar",
+    },
+    note: "Each fold trains on earlier data and tests the settings on a later block. Elastic Net and Random Forest use the same folds across news specifications.",
+  };
+}
+
+export function evaluationFrame(source: Frame, variant: string): Frame {
+  const news = source.columns.indexOf("variant");
+  const inputs = source.columns.indexOf("generation_inputs");
+  return {
+    ...source,
+    title: "Observed and forecast TTF returns",
+    rows: source.rows.filter(r => r[news] === variant && r[inputs] === "Included"),
+    filters: [],
+    defaults: {},
+    chart: { x: "Date", xTitle: "Forecast target date", ys: ["Target", "prediction", "historical_mean"] },
+    note: `${prettify(variant)} · Wind and B11 included. Compare the observed next-session return (Target) with the issued forecast and the historical mean available at the time.`,
+  };
+}
 
 const generationPairs = [
   ["mean-scores", "mean-generation"],
