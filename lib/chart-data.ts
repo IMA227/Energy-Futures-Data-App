@@ -61,7 +61,9 @@ export function chartData(frame: Frame, rows: Row[]): PlotData | null {
           ? [...labels]
           : [...labels, frame.id === "residual-acf" && (measure === "lower" || measure === "upper")
               ? (measure === "lower" ? "Lower" : "Upper") + " 95% Bartlett limit"
-              : prettify(measure)];
+              : frame.id === "mean-path-zeroreturn" && measure === "prediction"
+                ? "Zero return"
+                : prettify(measure)];
       if (occurrence > 1) parts.push("Observation " + occurrence);
       const name = parts.join(" · ");
       let s = grouped.get(name);

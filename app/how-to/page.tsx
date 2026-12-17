@@ -39,7 +39,7 @@ export default function HowToPage() {
     <main id="main" className="container guide">
       <header className="guide-header">
         <h1>How to use the data companion</h1>
-        <p>Pick a task and follow the arrows.</p>
+        <p>Start with the main findings. Open Technical details for tables and diagnostics.</p>
       </header>
       <fieldset className="guide-picker">
         <legend className="sr-only">Choose a task</legend>

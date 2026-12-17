@@ -51,6 +51,9 @@ type Props = {
   frame: Frame;
   ref?: Ref<DataViewHandle>;
   onReset?: () => void;
+  onFilterChange?: (filters: Record<string, string>) => void;
+  accuracy?: { metric: string; setMetric: (value: string) => void };
+  hideTitle?: boolean;
   initial?: Record<string, string>;
   compact?: boolean;
   externalDateRange?: boolean;
@@ -60,15 +63,22 @@ export default function DataView({
   frame: source,
   ref,
   onReset,
+  onFilterChange,
+  accuracy,
+  hideTitle = false,
   initial,
   compact = false,
   externalDateRange = false,
   children,
 }: Props) {
-  const [metric, setMetric] = useState("");
+  const [localMetric, setLocalMetric] = useState("");
+  const metric = accuracy?.metric ?? localMetric;
+  const setMetric = accuracy?.setMetric ?? setLocalMetric;
   const [horizon, setHorizon] = useState(30);
   const [raw, setRaw] = useState(false);
   const metrics = useMemo(() => accuracyMeasures(source), [source]);
+  const defaultMeasure = source.chart?.ys.length === 1 && metrics.includes(source.chart.ys[0])
+    ? source.chart.ys[0] : "";
   const frame = useMemo(() => forecastView(source, metric, raw), [source, metric, raw]);
   const defaults = useMemo(
     () => ({ ...frame.defaults, ...initial }),
@@ -154,6 +164,7 @@ export default function DataView({
     setMetric("");
     setRaw(false);
     setFilters(defaults);
+    onFilterChange?.(defaults);
     setFrom(null);
     setTo(null);
     setQ("");
@@ -174,6 +185,7 @@ export default function DataView({
     onReset?.();
   };
   useImperativeHandle(ref, () => ({ resetView }));
+  const embedded = hideTitle && !full;
   const shown = useMemo(() => {
     let out = visibleObservations(frame, filtered, plot, zoom, hidden);
     if (sort.key >= 0) {
@@ -271,7 +283,7 @@ export default function DataView({
       aria-modal={full || undefined}
       aria-label={frame.title}
     >
-      <header className="data-head">
+      {!embedded && <header className="data-head">
         <div>
           <span className="eyebrow">{frame.kind}</span>
           <h3>{frame.title}</h3>
@@ -285,7 +297,7 @@ export default function DataView({
         >
           {full ? "↙" : "⛶"}
         </button>
-      </header>
+      </header>}
       {children}
       {eventSession >= 0 && (
         <HorizonControls frame={frame} end={horizon} onChange={(end) => {
@@ -301,14 +313,18 @@ export default function DataView({
               <select
                 value={options[f]?.includes(filters[f]) ? filters[f] : ""}
                 onChange={(e) => {
-                  setFilters({ ...filters, [f]: e.target.value });
+                  const next = { ...filters, [f]: e.target.value };
+                  setFilters(next);
+                  onFilterChange?.(next);
                   clearExtent();
                 }}
               >
-                {frame.id !== "inference-comparison" && <option value="">All</option>}
+                {frame.id !== "inference-comparison" && (
+                  <option value="">{f === "period" && options[f].includes("All") ? "Each period" : "All"}</option>
+                )}
                 {options[f].map((v) => (
                   <option key={v} value={v}>
-                    {prettify(v)}
+                    {f === "period" && v === "All" ? "Pooled" : prettify(v)}
                   </option>
                 ))}
               </select>
@@ -335,13 +351,13 @@ export default function DataView({
         <label>
           Forecast accuracy measure
           <select
-            value={metric}
+            value={metric || defaultMeasure}
             onChange={(e) => {
               setMetric(e.target.value);
               clearExtent();
             }}
           >
-            <option value="">Reported measures</option>
+            {!defaultMeasure && <option value="">Reported measures</option>}
             {metrics.map((m) => (
               <option value={m} key={m}>
                 {prettify(m)}
@@ -351,24 +367,24 @@ export default function DataView({
         </label>
       )}
       <div className="viewbar">
-        <div className="segment" aria-label="Representation">
-          {frame.chart && (
-            <button
-              aria-pressed={mode === "chart"}
-              onClick={() => setMode("chart")}
-            >
-              Chart
-            </button>
-          )}
+        {frame.chart && <div className="segment" aria-label="Representation">
+          <button
+            aria-pressed={mode === "chart"}
+            onClick={() => setMode("chart")}
+          >
+            Chart
+          </button>
           <button
             aria-pressed={mode === "table"}
             onClick={() => setMode("table")}
           >
             Table
           </button>
-        </div>
+        </div>}
         <div className="tools">
-          <button onClick={resetView}>Reset view</button>
+          {embedded && <button ref={button} className="icon-btn" onClick={() => setFull(true)}
+            aria-label="Full screen" title="Full screen">⛶</button>}
+          {!embedded && <button onClick={resetView}>Reset view</button>}
           <button
             disabled={!!busy || !shown.length}
             onClick={() => snapshot("csv")}
@@ -527,13 +543,13 @@ export default function DataView({
           </div>
         </>
       )}
-      <div className="caption">
+      {!embedded && <div className="caption">
         {frame.unit && !(frame.units && (mode === "table" || frame.note)) && <strong>{frame.unit}. </strong>}
         {frame.note}
         {filters.model && ds.includes("Specification detail") && (
           <span> {filtered[0]?.[ds.indexOf("Specification detail")]}</span>
         )}
-      </div>
+      </div>}
     </section>
   );
 }

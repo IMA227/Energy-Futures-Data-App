@@ -79,6 +79,16 @@ export function columnTitle(frame: Frame, key: string): string {
 }
 
 const labels: Record<string, string> = {
+  daily_main: "Daily baseline · HAC 7",
+  weekly_main: "Weekly baseline · one lag · HAC 4",
+  Baseline_generation: "Wind and B11",
+  Omit_wind_hydro: "Neither",
+  generation_inputs: "Generation inputs",
+  max_lag_calendar_days: "HAC bandwidth (days)",
+  TTF_NBP: "TTF–NBP",
+  TTF_HenryHub: "TTF–Henry Hub",
+  TTF_JKM: "TTF–JKM",
+  Brent_WTI: "Brent–WTI",
   compounded_percent: "Compounded abnormal gain",
   historical_mean_log_pp: "Historical mean",
   historical_differential_mean_log_pp: "Historical mean gap",

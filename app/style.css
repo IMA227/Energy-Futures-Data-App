@@ -825,6 +825,51 @@ footer {
 .workbench {
   min-width: 0;
 }
+.result-sections {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 15px;
+  background: var(--soft);
+  border-radius: 7px;
+}
+.result-sections button {
+  flex: 1;
+  min-width: 0;
+  font-size: clamp(.78rem, 1.4vw, .93rem);
+  font-weight: 600;
+  line-height: 1.3;
+  padding: 10px 3px;
+  border: 0;
+  color: var(--ink);
+  background: transparent;
+  border-radius: 4px;
+}
+.result-sections button[aria-pressed="true"] {
+  color: var(--card);
+  background: var(--accent);
+}
+.sample-note, .notebook-results, .result-body > .filter-disclosure {
+  border-top: 1px solid var(--line);
+  margin-top: 14px;
+  padding-top: 14px;
+}
+.sample-note { margin: 0 0 12px; }
+.sample-note summary, .result-body > .filter-disclosure summary {
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+}
+.sample-note[open] summary, .notebook-results .controls, .result-body > .filter-disclosure[open] summary {
+  margin-bottom: 12px;
+}
+.data-head + .controls, .data-head + .segment, .data-card .controls + .controls {
+  margin-top: 12px;
+}
+.method-figure .data-card.expanded { padding: 18px 20px; }
+.viewbar > .tools:only-child { margin-left: auto; }
+.viewbar .segment + .tools { margin-left: auto; }
 .benchmark-panels {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -842,9 +887,6 @@ footer {
   font-size: 1rem;
   font-weight: 550;
   width: 100%;
-}
-.exhibit-title {
-  margin: 14px 0;
 }
 .controls {
   display: flex;

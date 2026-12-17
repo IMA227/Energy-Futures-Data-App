@@ -1,35 +1,34 @@
 "use client";
-import { useMemo, useState } from "react";
-import { datasets } from "@/lib/eda";
-import { isNewsComparison, newsComparisons } from "@/lib/news-comparison";
+import { useMemo, useRef, useState } from "react";
 import { figureViews } from "@/lib/research";
-import { prettify, type Coverage } from "@/lib/types";
-import FramePanel from "./FramePanel";
+import { families, resultMenu, type Item } from "@/lib/results-menu";
+import { forecastOptions } from "@/lib/forecast-explorer";
+import { isNewsComparison, newsComparisons } from "@/lib/news-comparison";
+import type { Coverage } from "@/lib/types";
+import FramePanel, { Notice } from "./FramePanel";
+import { useFrame } from "./useFrame";
+import DataView from "./DataView";
+import EventExplorer from "./EventExplorer";
+import ForecastExplorer from "./ForecastExplorer";
+import NotebookResults from "./NotebookResults";
 import Exploration from "./Exploration";
 import Framework from "./Framework";
 import BenchmarkFigure from "./BenchmarkFigure";
-export type Item = { id: string; title: string; group: string };
-const preferred: Record<string, string> = {
-  eda: "raw-ttf",
-  "event-study": "event-paths",
-  benchmarks: "figure-6-2",
-  did: "did-estimates",
-  ols: "daily-coefs",
-  robustness: "inference-comparison",
-  "mean-forecasting": "mean-scores",
-  "quantile-forecasting": "intervals",
-};
-const figFilter: Record<string, Record<string, string>> = {
-  "ttf-nbp": { pair: "TTF_NBP" },
-  "brent-wti": { pair: "Brent_WTI" },
-};
+
+function WeeklySample({ expanded }: { expanded: boolean }) {
+  const { frame, error, retry } = useFrame("table-b-1");
+  if (!frame) return <Notice error={error} retry={retry} />;
+  const [planned, retained, excluded] = frame.rows[0];
+  return (
+    <details className="sample-note" open={expanded}>
+      <summary>Weekly sample · {retained} of {planned} weeks retained, {excluded} excluded (Table B.1)</summary>
+      <DataView frame={frame} compact />
+    </details>
+  );
+}
+
 export default function Workbench({
-  tab,
-  items,
-  figures,
-  requested,
-  initialHypothesis,
-  initialPanel,
+  tab, items, figures, requested, initialHypothesis, initialPanel,
 }: {
   tab: string;
   items: Item[];
@@ -38,207 +37,127 @@ export default function Workbench({
   initialPanel: number;
   initialHypothesis: "H1" | "H2";
 }) {
-  const valid = new Set([
-    ...items.map((r) => r.id),
-    ...figures.map((r) => r.id),
-    ...(tab === "eda" ? datasets.map((d) => "raw-" + d.id) : []),
-  ]);
-  // A single-panel exhibit already provides the complete analytical view.
-  const aliases = new Map<string, string>();
-  for (const figure of figures) {
-    if (figure.kind !== "figure") continue;
-    const routes = figureViews[figure.view];
-    if (routes?.length === 1 && items.some(item => item.id === routes[0]))
-      aliases.set(routes[0], figure.id);
+  const menu = useMemo(() => resultMenu(tab, items, figures), [tab, items, figures]);
+  const [active, setActive] = useState(() => menu.resolve(requested, initialPanel));
+  const { id, parent, panel } = active;
+  const section = menu.groups.find(g => g.entries.some(e => e.id === parent))!;
+  const last = useRef(new Map<string, typeof active>());
+  function choose(key: string, index = 0) {
+    last.current.set(section.name, active);
+    const next = menu.resolve(key, index);
+    setActive(next);
+    const url = new URL(window.location.href);
+    url.searchParams.set("result", next.id);
+    if (next.panel) url.searchParams.set("panel", String(next.panel + 1));
+    else url.searchParams.delete("panel");
+    if (next.parent !== "inference-comparison") url.searchParams.delete("hypothesis");
+    history.replaceState(null, "", url);
   }
-  function canonical(id: string) { return aliases.get(id) ?? id; }
-  const [selected, setSelected] = useState(
-      canonical(requested && valid.has(requested) ? requested : preferred[tab]),
-    ),
-    [sub, setSub] = useState(0),
-    [panel, setPanel] = useState(initialPanel),
-    [notebook, setNotebook] = useState("");
-  function updateUrl(id: string, panelIndex = 0) {
-    const u = new URL(window.location.href);
-    u.searchParams.set("result", id);
-    if (panelIndex) u.searchParams.set("panel", String(panelIndex + 1));
-    else u.searchParams.delete("panel");
-    history.replaceState(null, "", u);
-  }
-  function choose(id: string) {
-    id = canonical(id);
-    setSelected(id);
-    setNotebook("");
-    setSub(0);
-    setPanel(0);
-    updateUrl(id);
-  }
-  const entry = figures.find((x) => x.id === selected),
-    routes =
-      entry?.kind === "figure" ? (figureViews[entry.view] ?? []) : [selected];
-  const view = routes[sub] ?? routes[0];
-  const groupName =
-    tab === "eda"
-      ? "Dataset or research exhibit"
-      : "Result or research exhibit";
-  const categories = useMemo(
-    () => Array.from(new Set(datasets.map((x) => x.group))),
-    [],
-  );
-  const lookup = (id: string) =>
-    (isNewsComparison(id) ? newsComparisons[id].title : undefined) ??
-    items.find((i) => i.id === id)?.title ??
-    datasets.find((d) => "raw-" + d.id === id)?.name ??
-    prettify(id);
-  const mainItems = items.filter(
-    (i) => !aliases.has(i.id) && (!i.group.startsWith("Notebook ·") || i.id === selected),
-  );
-  const groups = Array.from(new Set(mainItems.map((i) => i.group)));
-  const rawId = view?.startsWith("raw-") ? view.slice(4) : "";
-  const notebookGroup = /^(media|panel)/.test(rawId)
-    ? "news"
-    : rawId === "capacity"
-      ? "lng"
-      : rawId;
-  const saved = items.filter((i) => i.group === "Notebook · " + notebookGroup);
 
+  const family = families[parent];
+  const member = id === "mean-path-zeroreturn" ? "mean-path-historicalmean"
+    : family?.choices.find(([k]) => k === id)?.[0] ?? family?.choices[0][0];
+  const entry = menu.catalog.get(member ?? parent);
+  const routes = entry?.kind === "figure" ? figureViews[entry.view] : [];
+  const view = routes[panel] ?? member ?? parent;
+  const raw = view.startsWith("raw-") ? view.slice(4) : "";
+  const notebook = /^(media|panel)/.test(raw) ? "news" : raw === "capacity" ? "lng" : raw;
+  const options = forecastOptions(id);
+  const preset = id === "figure-g-2" || id === "annual-r2" ? "annual-r2"
+    : options.generation ? id : view;
+  const groupNames = [...new Set(section.entries.map(e => e.group))];
+
+  function content() {
+    if (id.startsWith("nb-")) return (
+      <>
+        <button type="button" className="back" onClick={() => choose(parent)}>
+          ← Explore {menu.title(parent)}
+        </button>
+        <FramePanel id={id} />
+      </>
+    );
+    if (parent === "figure-6-2") return <BenchmarkFigure />;
+    if (parent === "event-paths") return <EventExplorer id={panel === 1 ? "event-cumulative" : id} />;
+    if (parent === "pair-paths") {
+      const pair = id === "figure-6-3" ? "TTF_NBP" : id === "figure-6-4" ? "Brent_WTI" : "TTF_HenryHub";
+      return <FramePanel id="pair-paths" initial={{
+        pair, representation: id === "pair-direct-cumulative" || panel === 1 ? "Cumulative from session 0" : "Daily",
+      }} />;
+    }
+    if (view === "method") return <Framework />;
+    if (raw) return (
+      <>
+        <Exploration id={raw} completeNewsWeeks={entry?.id === "figure-4-5" && view === "raw-media-week"} />
+        <NotebookResults key={raw} items={items.filter(i => i.group === "Notebook · " + notebook)} />
+      </>
+    );
+    if (options.generation || parent === "figure-7-2" || /^(mean|quantile)-path-/.test(view))
+      return <ForecastExplorer id={preset} />;
+    return (
+      <>
+        {parent === "weekly-coefs" && <WeeklySample expanded={id === "table-b-1"} />}
+        <FramePanel
+          id={id === "matching" ? id : view}
+          panel={entry?.kind === "table" ? panel : 0}
+          initial={view === "inference-comparison" ? { hypothesis: initialHypothesis } : undefined}
+          title={view === "generation-folds" ? "Chronological validation folds · both input sets" : undefined}
+          showSupplement={id === "welch-event" || id.endsWith("-specification-check")}
+        />
+      </>
+    );
+  }
   return (
     <div className="workbench">
-      {tab === "ols" && (
-        <div className="segment" aria-label="Regression specifications">
-          {[
-            ["daily-coefs", "Daily fundamentals"],
-            ["weekly-coefs", "Weekly adjustment"],
-            ["news-models-coefs", "News extensions"],
-            ["table-e-4", "Supplementary specifications"],
-          ].map(([id, label]) => (
-            <button
-              key={id}
-              aria-pressed={selected === id}
-              onClick={() => choose(id)}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-      )}
+      <div className="result-sections" role="group" aria-label="Result categories">
+        {menu.groups.map(group => (
+          <button key={group.name} type="button" aria-pressed={section === group}
+            onClick={() => {
+              if (group === section) return;
+              const previous = last.current.get(group.name);
+              choose(previous?.id ?? group.entries[0].id, previous?.panel);
+            }}>
+            {group.name}
+          </button>
+        ))}
+      </div>
       <label className="dataset-select">
-        {groupName}
-        <select value={selected} onChange={(e) => choose(e.target.value)}>
-          {tab === "eda" &&
-            categories.map((c) => (
-              <optgroup key={c} label={c}>
-                {datasets
-                  .filter((d) => d.group === c)
-                  .map((d) => (
-                    <option key={d.id} value={"raw-" + d.id}>
-                      {d.name}
-                    </option>
-                  ))}
-              </optgroup>
-            ))}
-          {groups.map((g) => (
-            <optgroup key={g} label={g}>
-              {mainItems
-                .filter((i) => i.group === g)
-                .map((i) => (
-                  <option key={i.id} value={i.id}>
-                    {i.title}
-                  </option>
-                ))}
-            </optgroup>
-          ))}
-          {["figure", "table"].map((k) => (
-            <optgroup
-              label={k === "figure" ? "Research figures" : "Research tables"}
-              key={k}
-            >
-              {figures
-                .filter((i) => i.kind === k)
-                .map((i) => (
-                  <option key={i.id} value={i.id}>
-                    {i.number !== "notation" && (k === "figure" ? "Figure " : "Table ") + i.number + " · "}
-                    {i.caption.split(" — Panel A")[0]}
-                  </option>
-                ))}
-            </optgroup>
-          ))}
+        {tab === "eda" && section.name === "Datasets" ? "Dataset" :
+          section.name === "Technical details" ? "Tables and diagnostics" : "Result"}
+        <select value={parent} onChange={e => choose(e.target.value)}>
+          {groupNames.map(group => {
+            const choices = section.entries.filter(item => item.group === group)
+              .map(item => <option key={item.id} value={item.id}>{item.title}</option>);
+            return groupNames.length === 1 ? choices : <optgroup key={group} label={group}>{choices}</optgroup>;
+          })}
         </select>
       </label>
-      {entry?.kind === "figure" && (
-        <h3 className="exhibit-title">{entry.caption}</h3>
+      {family && (
+        <label>
+          {family.label}
+          <select value={member} onChange={e => choose(e.target.value)}>
+            {family.choices.map(([key, title]) => <option key={key} value={key}>{title}</option>)}
+          </select>
+        </label>
       )}
       {routes.length > 1 && entry?.view !== "ttf-hh" && (
         <label>
           Figure panel
-          <select value={sub} onChange={(e) => setSub(Number(e.target.value))}>
-            {routes.map((r, i) => (
-              <option value={i} key={r}>
-                {lookup(r)}
-              </option>
-            ))}
+          <select value={panel} onChange={e => choose(entry!.id, Number(e.target.value))}>
+            {routes.map((r, i) => <option key={r} value={i}>
+              {isNewsComparison(r) ? newsComparisons[r].title : menu.title(r)}
+            </option>)}
           </select>
         </label>
       )}
-      {entry && Number(entry.panels) > 1 && (
+      {entry?.kind === "table" && Number(entry.panels) > 1 && (
         <label>
           Table panel
-          <select
-            value={panel}
-            onChange={(e) => {
-              const next = Number(e.target.value);
-              setPanel(next);
-              updateUrl(selected, next);
-            }}
-          >
-            {Array.from({ length: entry.panels! }, (_, i) => (
-              <option value={i} key={i}>
-                {entry.panelTitles?.[i] ??
-                  "Panel " + String.fromCharCode(65 + i)}
-              </option>
-            ))}
+          <select value={panel} onChange={e => choose(entry.id, Number(e.target.value))}>
+            {entry.panelTitles?.map((t, i) => <option key={i} value={i}>{t}</option>)}
           </select>
         </label>
       )}
-      {entry?.view === "ttf-hh" ? (
-        <BenchmarkFigure />
-      ) : view === "method" ? (
-        <Framework />
-      ) : view?.startsWith("raw-") ? (
-        <Exploration
-          key={selected + "/" + view}
-          id={view.slice(4)}
-          completeNewsWeeks={entry?.id === "figure-4-5" && view === "raw-media-week"}
-        />
-      ) : view ? (
-        <FramePanel
-          key={view + panel + (entry?.id ?? "")}
-          id={view}
-          panel={panel}
-          initial={view === "inference-comparison" ? { hypothesis: initialHypothesis } : entry ? figFilter[entry.view] : undefined}
-        />
-      ) : (
-        <p role="status">No verified series is registered for this exhibit.</p>
-      )}
-      {rawId && saved.length > 0 && (
-        <div className="notebook-results">
-          <label>
-            Saved exploratory analysis
-            <select
-              value={notebook}
-              onChange={(e) => setNotebook(e.target.value)}
-            >
-              <option value="">Select a notebook result</option>
-              {saved.map((i) => (
-                <option key={i.id} value={i.id}>
-                  {i.title}
-                </option>
-              ))}
-            </select>
-          </label>
-          {notebook && <FramePanel key={notebook} id={notebook} />}
-        </div>
-      )}
+      <div className="result-body" key={id + "/" + panel}>{content()}</div>
     </div>
   );
 }

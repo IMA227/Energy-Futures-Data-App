@@ -1,10 +1,10 @@
 "use client";
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { datasets, frequencies, representations } from "@/lib/eda";
 import { marketFrame, summaryFrame } from "@/lib/analytics";
 import { useFrame } from "./useFrame";
 import { Notice } from "./FramePanel";
-import DataView, { type DataViewHandle } from "./DataView";
+import DataView from "./DataView";
 export default function Exploration({
   id,
   hero = false,
@@ -18,7 +18,6 @@ export default function Exploration({
 }) {
   const s = datasets.find((x) => x.id === id)!;
   const { frame, error, retry } = useFrame("raw-" + id);
-  const view = useRef<DataViewHandle>(null);
   const defaultFrequency = hero ? "Monthly means" : initialFrequency;
   const [rep, setRep] = useState("Level"),
     [freq, setFreq] = useState(defaultFrequency),
@@ -112,15 +111,11 @@ export default function Exploration({
                 onChange={(e) => setEnd(e.target.value)}
               />
             </label>
-            <button onClick={() => view.current?.resetView()}>
-              Reset selection
-            </button>
           </div>
         )}
       </div>
       <DataView
         key={[id, rep, freq, start, end].join("-")}
-        ref={view}
         onReset={resetSelection}
         frame={resolved}
         compact={hero}

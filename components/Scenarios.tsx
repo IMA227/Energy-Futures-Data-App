@@ -149,9 +149,10 @@ function Educational({ tab }: { tab: string }) {
     setMatched(true);
     setRule("OLS");
   };
-  const { out, message, frame } = useMemo(() => {
+  const { out, logChange, message, frame } = useMemo(() => {
     const [a, b, c, d] = v;
     let out = "",
+      logChange = "",
       message = "",
       columns: string[] = [],
       rows: Row[] = [],
@@ -161,17 +162,11 @@ function Educational({ tab }: { tab: string }) {
       const ordinary = 100 * (b / a - 1),
         log = 100 * Math.log(b / a);
       out = ordinary.toFixed(2) + "%";
-      message =
-        "Ordinary price change. The same movement is " +
-        log.toFixed(2) +
-        " log percentage points.";
-      columns = ["Observation", "Price"];
-      rows = [
-        ["Initial", a],
-        ["Subsequent", b],
-      ];
-      ys = ["Price"];
-      unit = "EUR/MWh";
+      logChange = log.toFixed(2) + " log pp";
+      message = "The log return is 100 times the natural logarithm of the price ratio.";
+      columns = [...spec.map(s => s.label), "Ordinary change (%)", "Log return (log pp)"];
+      rows = [[a, b, ordinary, log]];
+      unit = "As labelled in each column";
     }
     if (tab === "event-study") {
       out = ((b - a) * c).toFixed(2) + " log pp";
@@ -274,15 +269,15 @@ function Educational({ tab }: { tab: string }) {
         "Hypothetical inputs · " +
         spec.map((s, i) => s.label + " = " + v[i]).join(", ") +
         (tab === "mean-forecasting" ? " · " + rule : ""),
-      chart: {
+      chart: tab === "eda" ? null : {
         x: columns[0],
         ys,
-        type: ["eda", "benchmarks", "quantile-forecasting"].includes(tab)
+        type: ["benchmarks", "quantile-forecasting"].includes(tab)
           ? "bar"
           : "line",
       },
     };
-    return { out, message, frame };
+    return { out, logChange, message, frame };
   }, [tab, v, matched, rule, spec]);
   return (
     <div className="method-lab">
@@ -300,8 +295,12 @@ function Educational({ tab }: { tab: string }) {
         </div>
       )}
       <div className="lab-body">
-        <span className="eyebrow">Illustrative scenario</span>
-        <h3>{titles[tab]}</h3>
+        {tab !== "event-study" && (
+          <>
+            <span className="eyebrow">Illustrative scenario</span>
+            <h3>{titles[tab]}</h3>
+          </>
+        )}
         {tab === "mean-forecasting" && (
           <label>
             Forecasting rule
@@ -327,10 +326,23 @@ function Educational({ tab }: { tab: string }) {
           values={v}
           onChange={(i, x) => set(v.map((n, j) => (i === j ? x : n)))}
         />
-        <div className="lab-result">
-          <strong aria-live="polite">{out}</strong>
-          <p>{message}</p>
-        </div>
+        {tab === "eda" ? (
+          <div className="lab-result" aria-live="polite">
+            <div>
+              <p>Ordinary change</p>
+              <strong>{out}</strong>
+            </div>
+            <div>
+              <p>Log return</p>
+              <strong>{logChange}</strong>
+            </div>
+          </div>
+        ) : (
+          <div className="lab-result">
+            <strong aria-live="polite">{out}</strong>
+            <p>{message}</p>
+          </div>
+        )}
         <button
           className="text-button"
           onClick={() => view.current?.resetView()}
@@ -338,9 +350,10 @@ function Educational({ tab }: { tab: string }) {
           Reset scenario ↺
         </button>
       </div>
-      <details className="method-figure" open>
-        <summary>Scenario chart and data</summary>
-        <DataView ref={view} frame={frame} onReset={resetInputs} compact />
+      <details className="method-figure" open={tab !== "eda"}>
+        <summary>{tab === "eda" ? "Calculation and downloads" : "Scenario chart and data"}</summary>
+        {tab === "eda" && <p className="caption">{message}</p>}
+        <DataView ref={view} frame={frame} onReset={resetInputs} compact hideTitle />
       </details>
     </div>
   );
@@ -550,8 +563,8 @@ function Fitted({
         </button>
       </div>
       <details className="method-figure" open>
-        <summary>Scenario chart and data</summary>
-        <DataView ref={view} frame={form} onReset={resetInputs} compact />
+        <summary>{hac ? "Interval chart and data" : "Scenario chart and data"}</summary>
+        <DataView ref={view} frame={form} onReset={resetInputs} compact hideTitle />
       </details>
     </div>
   );
@@ -563,7 +576,7 @@ export default function Scenario({ tab }: { tab: string }) {
       <>
         <EventWindows />
         <details className="method-figure">
-          <summary>Illustrative scenario · build a cumulative abnormal return</summary>
+          <summary>Illustrative scenario · {titles[tab]}</summary>
           <Educational tab={tab} />
         </details>
       </>

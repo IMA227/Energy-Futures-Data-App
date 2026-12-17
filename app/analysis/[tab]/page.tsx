@@ -36,9 +36,8 @@ export default async function Analysis({
   if (!info) notFound();
   const sp = await searchParams;
   const figures = coverage.filter((x) => x.tab === tab);
-  const panelCount = figures.find((x) => x.id === sp.result)?.panels ?? 0;
   const panel = Number(sp.panel);
-  const initialPanel = Number.isInteger(panel) && panel > 0 && panel <= panelCount ? panel - 1 : 0;
+  const initialPanel = Number.isInteger(panel) && panel > 0 ? panel - 1 : 0;
   const items = results
     .filter((x) => x.tab === tab && x.id !== "headlines")
     .map((x) => ({
