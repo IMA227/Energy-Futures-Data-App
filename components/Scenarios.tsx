@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
 import { intervalScore, didChange } from "@/lib/analytics";
 import { type Frame, type Row, prettify } from "@/lib/types";
@@ -106,6 +107,30 @@ const titles: Record<string, string> = {
   "mean-forecasting": "Compare three forecasting rules",
   "quantile-forecasting": "Score a prediction interval",
 };
+const forecastStages = [
+  {
+    title: "Initial training",
+    caption: "2018–2020",
+    detail: "The models first learn from eligible TTF returns in 2018–2020. As each new return becomes available, it joins the training sample for later forecasts.",
+    result: "table-c-1",
+    link: "See the forecast design",
+  },
+  {
+    title: "Inner validation",
+    caption: "Earlier → later folds",
+    detail: "Each month, Elastic Net and Random Forest settings are tested on three chronological folds. Each fold uses earlier observations to predict returns in the next 63 source sessions.",
+    result: "generation-folds",
+    link: "Inspect the validation folds",
+  },
+  {
+    title: "Evaluation",
+    caption: "2021–2024",
+    detail: "At each eligible close, the models are refitted to forecast the next TTF return. Forecast errors are compared with the historical mean and zero-return benchmarks on the same dates.",
+    result: "mean-scores",
+    link: "Compare forecast accuracy",
+  },
+];
+
 function Controls({
   spec,
   values,
@@ -143,11 +168,13 @@ function Educational({ tab }: { tab: string }) {
   const [v, set] = useState(defaults);
   const [matched, setMatched] = useState(true);
   const [rule, setRule] = useState("OLS");
+  const [stage, setStage] = useState<(typeof forecastStages)[number] | null>(null);
   const view = useRef<DataViewHandle>(null);
   const resetInputs = () => {
     set(defaults);
     setMatched(true);
     setRule("OLS");
+    setStage(null);
   };
   const { out, logChange, message, frame } = useMemo(() => {
     const [a, b, c, d] = v;
@@ -282,16 +309,29 @@ function Educational({ tab }: { tab: string }) {
   return (
     <div className="method-lab">
       {tab === "mean-forecasting" && (
-        <div className="timeline-track forecast">
-          <span>
-            Initial training<small>2018–2020</small>
-          </span>
-          <span>
-            Inner validation<small>Earlier → later folds</small>
-          </span>
-          <span>
-            Evaluation<small>2021–2024</small>
-          </span>
+        <div className="forecast-stages">
+          <div className="timeline-track" role="group" aria-label="Forecasting stages">
+            {forecastStages.map(item => (
+              <button
+                type="button"
+                key={item.result}
+                aria-controls="forecast-stage-detail"
+                aria-expanded={stage === item}
+                onClick={() => setStage(stage === item ? null : item)}
+              >
+                {item.title}
+                <small>{item.caption}</small>
+              </button>
+            ))}
+          </div>
+          <div id="forecast-stage-detail" aria-live="polite" hidden={!stage}>
+            {stage && <>
+              <p>{stage.detail}</p>
+              <Link href={`/analysis/mean-forecasting?result=${stage.result}#results`}>
+                {stage.link} →
+              </Link>
+            </>}
+          </div>
         </div>
       )}
       <div className="lab-body">
