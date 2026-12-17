@@ -168,7 +168,9 @@ def extend(nb,hist,add,raw):
                     if code == "ttf" and label == "Period comparisons":
                         sample += " The notebook includes 148 post-invasion weekly changes. The thesis requires both contributing weeks to be wholly post-invasion and retains 147."
                 elif code == "wind":
-                    sample += " Wind has 348 complete observed weeks. The fitted weekly model has 365 after filling 93 missing days within months."
+                    sample += (" Wind observations cover 348 complete weeks. Filling 93 missing days with the median of observed days "
+                               "in the same year and month gives 365 complete weeks for the weekly series only. The post-invasion "
+                               "regression uses 147 weeks, from the week beginning 7 March 2022 to the week beginning 23 December 2024.")
                 if label == "Residual dependence checks":
                     label = "Serial dependence in the input series"
                     sample += " These Ljung–Box tests use the named input series. Fitted-regression residual tests are reported in Table 7.2."

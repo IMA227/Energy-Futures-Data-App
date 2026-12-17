@@ -28,7 +28,7 @@ export const tabs = [
     design:
       "The mean-adjusted design estimates a fixed daily normal return over source sessions −250 to −31. The primary event covers 24 February to 7 March 2022. The longer reference begins at session −396.",
     interpretation:
-      "TTF gained 40.48 log percentage points of abnormal return on the invasion session and 87.49 over the first eight sessions. By 7 April its cumulative abnormal return had fallen to −8.38 log percentage points, although its closing price was still 17.63% above the pre-invasion close. The ordinary price change and the abnormal return use different reference points.",
+      "TTF’s abnormal return was 40.48 log percentage points on 24 February and 87.49 cumulatively over eight sessions. Between 23 February and 7 March, the price rose from €88.891 to €227.201 per MWh, a 155.60% increase. Relative to the growth implied by the normal return, the compounded abnormal gain was 139.86%. By 7 April, the cumulative abnormal return had fallen to −8.38 log percentage points, although the close was still 17.63% above its 23 February level.",
     hypotheses: ["H1"],
   },
   {
@@ -41,7 +41,7 @@ export const tabs = [
     design:
       "Both endpoints must agree across markets. H2 uses the matched pair, H3 uses a common three-market sample and H4 uses four markets on common event intervals.",
     interpretation:
-      "TTF and NBP moved closely over the first eight sessions. The matched TTF–Henry Hub centred gap reached 83.26 log percentage points and changed little under alternative reference periods and TTF contract treatments. Extending the horizon reversed the result. By 7 April the centred gap was −39.43 log percentage points and the direct gap was −15.64.",
+      "The eight-session TTF–Henry Hub centred gap reached 83.26 log percentage points. On the common three-market sample, the absolute TTF–NBP abnormal-return gap was 82.92 log percentage points smaller than the TTF–Henry Hub gap. On the four-market sample, the absolute direct Brent–WTI gap was 87.52 log percentage points smaller than the gas gap. By 7 April the TTF–Henry Hub centred gap had reversed to −39.43 log percentage points and the direct gap to −15.64.",
     hypotheses: ["H2", "H3", "H4"],
   },
   {
@@ -80,7 +80,7 @@ export const tabs = [
     design:
       "The analysis varies the reported HAC bandwidth, pre-event reference, matching requirement and TTF contract treatment. Historical windows, the block bootstrap and regression diagnostics address different sources of uncertainty.",
     interpretation:
-      "The eight-session TTF gain and matched transatlantic gap were large and unusual. Neither unscaled statistic was exceeded in the historical comparison. After scaling by preceding volatility, seven of 612 TTF windows reached the observed magnitude, forming three overlapping episodes. None of the 555 matched-gap windows reached it. These counts describe the historical record. The primary estimates survive the reference-period and contract checks, but reverse over the extended horizon. Both Welch intervals include zero, and HAC conclusions depend on bandwidth.",
+      "Neither unscaled eight-session statistic was exceeded in the historical comparison. After scaling by preceding volatility, 7 of 612 TTF windows and 0 of 555 matched-gap windows reached the observed magnitude. These counts describe the historical record. Under the original reference, the 95% confidence intervals for H1 and H2 and the joint projection intervals for H3 and H4 exclude zero at HAC bandwidths of 3 and 5 sessions, but include zero at 0 and 1. Both Welch intervals include zero.",
     hypotheses: [],
   },
   {
@@ -91,7 +91,7 @@ export const tabs = [
     question:
       "Can physical conditions predict next-session TTF returns, and does conflict-news attention improve forecast accuracy?",
     design:
-      "Models train on earlier dates, tune chronologically and issue next-session forecasts on common evaluation dates in 2021–2024. The zero return and expanding historical mean provide benchmarks.",
+      "The models use chronological training and validation for 898 common forecast dates in 2021–2024. News comes from the UTC day before each forecast origin. Five origins involved interpolation in wind or B11 hydropower, and 574 involved adjustment for incomplete wind coverage. Availability at the TTF close could not always be verified. The benchmarks are zero return and the expanding historical mean.",
     interpretation:
       "On the common retrospective evaluation dates, none of the fitted mean models beat the expanding historical mean on pooled RMSE. With wind and B11 hydropower included, adding all-media news raised RMSE for OLS, Elastic Net and Random Forest. When both generation inputs were omitted, adding news lowered Random Forest RMSE from 6.2869 to 6.2453 log percentage points.",
     hypotheses: [],
@@ -104,9 +104,9 @@ export const tabs = [
     question:
       "Do physical conditions and conflict-news attention improve forecasts of the conditional distribution of next-session TTF returns?",
     design:
-      "Recursive historical quantiles, linear quantile regression and quantile regression forests issue 0.10, 0.50 and 0.90 quantiles. The outer quantiles bound a nominal 80% prediction interval.",
+      "Recursive historical quantiles, linear quantile regression and quantile regression forests issue 0.10, 0.50 and 0.90 quantiles on 898 common dates. The outer quantiles bound a nominal 80% prediction interval. Across the three news specifications, eight linear forecast triplets crossed and were reordered for scoring. No forest triplets crossed.",
     interpretation:
-      "The all-media quantile forest had the lowest pooled interval score among baseline specifications (22.0107), improving on historical quantiles (23.6453) by 6.91% and on the no-news forest (22.4773) by 2.08%. Both paired score-improvement intervals excluded zero. Its nominal 80% interval covered 74.94% of returns. Omitting wind and B11 hydropower gave a supplementary all-media forest score of 21.6414. These comparisons evaluate retrospectively issued forecasts.",
+      "The all-media quantile forest had the lowest baseline interval score (22.0107), improving on historical quantiles by 6.91% and on the no-news forest by 2.08%. Conditional on the issued forecasts, both paired 95% intervals excluded zero at 28 and 56 days. The nominal 80% interval covered 74.94% of returns. Omitting wind and B11 hydropower gave a score of 21.6414 and coverage of 75.84%. This retrospective comparison cannot isolate the effect of data availability.",
     hypotheses: [],
   },
 ];

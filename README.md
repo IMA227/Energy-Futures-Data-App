@@ -17,7 +17,9 @@ Run `npm test` for the test suite and `npm run check` for TypeScript. Use `npm r
 
 `data/sources.json` lists the Azure Blob inputs. `data/results.json` indexes the verified notebook outputs in `data/releases/`. `data/coverage.json` maps thesis figures and tables to application views. For private Blob access, set `THESIS_BLOB_READ_SAS` on the server.
 
-The two CSVs in `data/review-inputs/` are the reviewed Figure 6.2 horizon ledger and the supplementary H1/H2 Welch results. Run `python scripts/submission_results.py` to package those exact observations for the companion. The full release builder includes the same step. The numbered appendix panel is transcribed from the submitted manuscript.
+The [manuscript register](data/manuscript.json) pins the PDF and TeX by SHA-256. Run `python scripts/build_catalog.py --tex PATH_TO_TEX --pdf PATH_TO_PDF --release-dir data/releases` with Python and pypdf, then `npm run manifests`. Check [VERIFICATION.md](VERIFICATION.md) and run the tests before publishing.
+
+`python scripts/submission_results.py` packages the reviewed Figure 6.2 and H1/H2 Welch data from `data/review-inputs/`.
 
 ## Deployment
 

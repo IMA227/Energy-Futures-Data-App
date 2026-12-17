@@ -17,6 +17,26 @@ LOG="log percentage points"
 DEC="decimal log return"
 DATE="2026-12-08"
 MARKETS=["TTF","HenryHub","NBP","JKM","Brent","WTI"]
+EVENT_PATH_UNITS = {
+    **dict.fromkeys(("AuditedReturn", "AR", "AR_CI_low", "AR_CI_high", "CAR_from_event0", "CAR_from_minus30"), LOG),
+    "Close": "native price unit",
+}
+DECIMAL_INFERENCE = {
+    **dict.fromkeys(("estimate", "HAC_SE", "CI_low", "CI_high"), DEC),
+    "normal_mean": "decimal log return per interval", "event_coverage_fraction": "fraction", "p_two_sided": "probability",
+}
+MATCHING = dict(unit=DEC, units=DECIMAL_INFERENCE,
+                note="Multiply the gap, HAC standard error and interval limits by 100 to compare with the log percentage points in Table D.2.")
+INFLUENCE_NOTE = ("The weekly coefficients and 95% limits use log percentage points per model increment. "
+                  "Storage uses 10 percentage points, HDD one degree-day and capacity 1,000 GWh/day. "
+                  "LNG send-out, wind and B11 hydropower use 1,000 GWh/week.")
+INTERVAL_UNITS = {"coverage": "fraction of observed returns", "nominal_coverage": "fraction",
+                  "mean_width": LOG, "interval_score": LOG}
+INTERVAL_NOTE = ("Observed and nominal coverage are fractions. Mean width and interval scores are in log percentage points. "
+                 "Lower scores favour narrower, well-calibrated intervals.")
+CALIBRATION_UNITS = {"coverage_pct": "% of observed returns", "mean_width": LOG, "interval_score": LOG, "miss_penalty": LOG}
+SCORE_UNITS = {**dict.fromkeys(("mean_difference", "se", "ci_low", "ci_high"), LOG), "max_lag_calendar_days": "calendar days"}
+
 def scalar(s):
     if s is None or s.strip() in ("","NaN","nan","NaT"): return None
     if TOKEN.match(s):
@@ -94,12 +114,14 @@ def build(nb,hist,verification):
                 event_data.append(dict({k:rec[k] for k in choose},market=m,reference=ref))
     event_data = scale(["AuditedReturn","AR","AR_CI_low","AR_CI_high","CAR_from_event0","CAR_from_minus30"])(event_data)
     add("event-paths","Daily abnormal returns by reference","event-study",eps,"EventTime","AR",LOG,["market","reference"],
-        series="reference",default={"market":"TTF"},source_rows=event_data,
+        series="reference",default={"market":"TTF"},source_rows=event_data,units=EVENT_PATH_UNITS,
         note="Daily abnormal returns and their approximate 95% limits use the source-session axis. Choose Cumulative abnormal returns by reference for the path from session zero.")
     add("event-cumulative","Cumulative abnormal returns by reference","event-study",eps,"EventTime","CAR_from_event0",LOG,
-        ["market","reference"],series="reference",default={"market":"TTF"},source_rows=[r for r in event_data if r["EventTime"]>=0],
+        ["market","reference"],series="reference",default={"market":"TTF"},source_rows=[r for r in event_data if r["EventTime"]>=0],units=EVENT_PATH_UNITS,
         note="Both historical references use the same event returns. Accumulation starts on the invasion session.")
-    add("event-reference","Estimation-period means","event-study",ev/"estimation_window_baselines.csv",note="Normal returns retain the notebook’s decimal-log units.")
+    add("event-reference","Estimation-period means","event-study",ev/"estimation_window_baselines.csv",
+        units={"normal_mean":DEC, "historical_mean_log_pp":LOG},
+        note="The same normal return is shown in decimal log units and in log percentage points per eligible interval.")
     pathfiles=[]; pairrows=[]
     for pair in ["TTF_HenryHub","TTF_NBP","TTF_JKM","Brent_WTI"]:
         centred=bench/(pair+"_centred_paths_estimation_window_comparison.csv")
@@ -117,9 +139,9 @@ def build(nb,hist,verification):
     add("pair-paths","Matched market return paths","benchmarks",pathfiles,"EventTime","log_pp",LOG,["pair","comparison","representation"],
         default={"pair":"TTF_HenryHub","comparison":"Direct (reference independent)","representation":"Daily"},source_rows=pairrows,
         note="Switch between direct and centred comparisons and between daily and cumulative paths. Matched intervals share both endpoints. Accumulation starts at session zero.")
-    add("common-three","Three-market H3 component CARs","benchmarks",bench/"H3_common_CARs_estimation_window_comparison.csv","market","estimate",DEC,["estimation"],chart="bar",default={"estimation":"main"})
-    add("common-four","Four-market direct cumulative differentials","benchmarks",bench/"H4_common_CBRs.csv","pair","common_direct_CBR",DEC,chart="bar")
-    add("matching","Alternative matching requirements","robustness",bench/"shared_market_robustness.csv",facet=["pair","centred","sample"],kind="Reported sensitivity analysis")
+    add("common-three","Three-market H3 component CARs","benchmarks",bench/"H3_common_CARs_estimation_window_comparison.csv","market","estimate",DEC,["estimation"],chart="bar",default={"estimation":"main"},units=DECIMAL_INFERENCE)
+    add("common-four","Four-market direct cumulative differentials","benchmarks",bench/"H4_common_CBRs.csv","pair","common_direct_CBR",DEC,chart="bar",units={"common_direct_CBR":DEC})
+    add("matching","Alternative matching requirements","robustness",bench/"shared_market_robustness.csv",facet=["pair","centred","sample"],kind="Reported sensitivity analysis",**MATCHING)
     add("did-estimates","Short and extended return-gap changes","did",did/"DiD_results.csv","pair",["coefficient","CI_low","CI_high"],"log pp per session",["post_endpoint"],chart="bar",default={"post_endpoint":"7"},transform=scale(["coefficient","HAC_SE","CI_low","CI_high"]),note="The coefficient is the change in the average matched daily return gap. Comparison markets were also exposed.")
     add("pretrend-tests","Pre-event trend tests","did",did/"pretrend_checks.csv","model",["coefficient","CI_low","CI_high"],"log pp per session of trend",chart="bar",transform=scale(["coefficient","HAC_SE","CI_low","CI_high"]))
     event_estimates(add, rows, old, nb)
@@ -127,7 +149,10 @@ def build(nb,hist,verification):
     historical=[hist/"historical_windows.csv",hist/"historical_summary.csv"]
     add("historical","Historical eight-session comparisons","robustness",historical[0],"event_end","normalised_statistic","preceding-variability units",["hypothesis","normalised_status"],default={"hypothesis":"H1","normalised_status":"eligible"},note="Overlapping historical windows are descriptive comparisons. Exceedance counts are not formal p-values.",kind="Reported sensitivity analysis")
     add("historical-counts","Historical exceedances and event statistics","robustness",historical[1],kind="Reported sensitivity analysis")
-    add("roll-prices","Contract-specific TTF settlements","robustness",old/"12_CME_TTF_Contract_Sensitivity"/"contract_price_comparison.csv",kind="Reported sensitivity analysis")
+    add("roll-prices","Contract-specific TTF settlements","robustness",old/"12_CME_TTF_Contract_Sensitivity"/"contract_price_comparison.csv",kind="Reported sensitivity analysis",
+        units={**dict.fromkeys(("Yahoo_Close", "March_SET", "April_SET", "Yahoo_minus_matching_SET"), "EUR/MWh"),
+               "AuditedReturn":DEC, "April_return":DEC},
+        note="Yahoo closes, CME settlements and their differences are in EUR/MWh. Multiply each decimal log return by 100 for log percentage points.")
     for ident,name,folder in [("daily","Daily fundamentals",daily),("weekly","Weekly physical adjustment",weekly),("news-models","News-extended regressions",news)]:
         paths=sorted(folder.glob("*_coefficients.csv"))
         if ident=="news-models":paths=[p for p in paths if p.stem.split("_")[0] in ["D0","W0","DAll","WAll","DPanel","WPanel"] and "original" not in p.name]
@@ -142,8 +167,12 @@ def build(nb,hist,verification):
     add("stationarity","Stationarity of fitted-model inputs","robustness",stations)
     residuals=[daily/"daily_main_residuals.csv",weekly/"weekly_main_residuals.csv"]
     add("residuals","Selected-model residual paths","robustness",residuals,"Date","residual",DEC,["frequency"],series="frequency",default={"frequency":"Daily"},source_rows=tagged(residuals,["Daily","Weekly"],"frequency"))
-    add("influence","Leave-one-week and leave-one-quarter estimates","robustness",inf/"weekly_influence_coefficients.csv","omission",["coefficient_log_pp","CI_low_log_pp","CI_high_log_pp"],"log pp per model increment",["kind","term"],default={"term":"HDD_L1"},kind="Reported sensitivity analysis")
-    add("influence-summary","Influential weeks and quarters","robustness",inf/"weekly_influence_summary.csv",facet=["kind","term"],kind="Reported sensitivity analysis")
+    add("influence","Leave-one-week and leave-one-quarter estimates","robustness",inf/"weekly_influence_coefficients.csv","omission",["coefficient_log_pp","CI_low_log_pp","CI_high_log_pp"],"log pp per model increment",["kind","term"],default={"term":"HDD_L1"},kind="Reported sensitivity analysis",note=INFLUENCE_NOTE,
+        units=dict.fromkeys(("coefficient_log_pp","HAC_SE_log_pp","CI_low_log_pp","CI_high_log_pp"),"log pp per model increment"))
+    add("influence-summary","Influential weeks and quarters","robustness",inf/"weekly_influence_summary.csv",facet=["kind","term"],kind="Reported sensitivity analysis",unit="log pp per model increment",note=INFLUENCE_NOTE,
+        units={**dict.fromkeys(("min_estimate","max_estimate","min_CI_low","max_CI_high"),"log pp per model increment"),
+               **dict.fromkeys(("refits","negative_count","CI_below_zero","CI_above_zero"),"count"),
+               "p_min":"probability","p_max":"probability"})
     for group in ["mean","quantile"]:
         tab=group+"-forecasting"
         f=forecast/(group+"_forecasts.csv")
@@ -180,23 +209,34 @@ def build(nb,hist,verification):
     add("annual-r2","Annual out-of-sample R² by news specification","mean-forecasting",forecast/"mean_scores.csv","period","OOS_R2","out-of-sample R²",["model","variant"],series="Specification",facet_by="model",transform=lambda d:annual_scores(d,NEWS_NAMES),note="Each model uses the same annual evaluation dates. R² is relative to the recursive historical mean; RMSE and MAE are in log percentage points.")
     add("tuning","Monthly tuning selections","mean-forecasting",forecast/"tuning_selections.csv",facet=["variant"])
     add("splits","Chronological inner-validation splits","mean-forecasting",forecast/"inner_split_manifest.csv")
-    add("intervals","Central 80% interval performance","quantile-forecasting",forecast/"interval_scores.csv","Specification","interval_score",LOG,["period","variant","model"],chart="bar",default={"period":"All"},transform=lambda r:pivot_label(scale(["mean_width","interval_score"])(r)),note="coverage is an observed fraction. Mean width and interval scores are in log percentage points. Lower scores favour narrower, well-calibrated intervals.")
+    add("intervals","Central 80% interval performance","quantile-forecasting",forecast/"interval_scores.csv","Specification","interval_score",LOG,["period","variant","model"],chart="bar",default={"period":"All"},transform=lambda r:pivot_label(scale(["mean_width","interval_score"])(r)),units=INTERVAL_UNITS,note=INTERVAL_NOTE)
     add("pinball","Pinball loss at the three quantiles","quantile-forecasting",forecast/"quantile_scores.csv","tau","pinball_loss",LOG,["period","model","variant"],series="Specification",default={"period":"All","model":"QRF"},transform=lambda r:pivot_label(scale(["pinball_loss"])(r)))
-    add("calibration","Annual calibration and interval misses","quantile-forecasting",unc/"interval_diagnostics.csv","period","coverage_pct","%",["model"],chart="bar",default={"model":"AllMedia"})
-    add("score-comparisons","Paired interval-score improvements","quantile-forecasting",unc/"paired_loss_comparisons.csv","comparison",["mean_difference","ci_low","ci_high"],LOG,["max_lag_calendar_days"],chart="bar",default={"max_lag_calendar_days":"28"},note="Confidence intervals for differences in forecast performance condition on the issued forecasts. They are distinct from prediction intervals for future returns.")
+    add("calibration","Annual calibration and interval misses","quantile-forecasting",unc/"interval_diagnostics.csv","period","coverage_pct","%",["model"],chart="bar",default={"model":"AllMedia"},
+        units={**CALIBRATION_UNITS, "miss_rate_pct":"% of observed returns", "mean_miss_distance":LOG,
+               **dict.fromkeys(("n","misses","lower_misses","upper_misses"),"observations")},
+        note="Coverage and the miss rate are percentages. Width, interval score, mean miss distance and miss penalty are in log percentage points.")
+    add("score-comparisons","Paired interval-score improvements","quantile-forecasting",unc/"paired_loss_comparisons.csv","comparison",["mean_difference","ci_low","ci_high"],LOG,["max_lag_calendar_days"],chart="bar",default={"max_lag_calendar_days":"28"},
+        units={**SCORE_UNITS,"benchmark_score":LOG,"model_score":LOG,"improvement_pct":"%"},
+        note="Confidence intervals for differences in forecast performance condition on the issued forecasts. They are distinct from prediction intervals for future returns.")
     for tab,n,type_ in [("mean-forecasting","mean","mean"),("quantile-forecasting","interval","interval")]:
         p=gen/"forecast_scores_before_after.csv"
         measures=["RMSE","MAE"] if n=="mean" else ["interval_score","mean_width"]
         rr=[r for r in rows(p) if r.get(measures[0]) is not None]
         applicable=[key for key in rr[0] if any(row[key] is not None for row in rr)]
         rr=[{key:row[key] for key in applicable} for row in rr]
-        add(n+"-generation","Forecasts with and without generation inputs",tab,p,"Specification",measures,LOG,["version","period","model","variant"],chart="bar",source_rows=rr,transform=lambda r:pivot_label(scale(measures)(r)),default={"period":"All"},kind="Reported sensitivity analysis")
-    add("pair-baselines","Matched historical return differences","benchmarks",bench/"benchmark_estimation_window_baselines.csv","pair","historical_differential_mean_log_pp",LOG,["estimation"],chart="bar",default={"estimation":"main"})
+        add(n+"-generation","Forecasts with and without generation inputs",tab,p,"Specification",measures,LOG,["version","period","model","variant"],chart="bar",source_rows=rr,transform=lambda r:pivot_label(scale(measures)(r)),default={"period":"All"},kind="Reported sensitivity analysis",
+            units=INTERVAL_UNITS if n=="interval" else {"RMSE":LOG, "MAE":LOG, "OOS_R2":"dimensionless"},
+            note=INTERVAL_NOTE if n=="interval" else "RMSE and MAE are in log percentage points. Out-of-sample R² is dimensionless.")
+    add("pair-baselines","Matched historical return differences","benchmarks",bench/"benchmark_estimation_window_baselines.csv","pair","historical_differential_mean_log_pp",LOG,["estimation"],chart="bar",default={"estimation":"main"},
+        units={"normal_mean":DEC, "historical_differential_mean_log_pp":LOG},
+        note="The same return gap is shown in decimal log units and in log percentage points per matched interval.")
     add("common-three-dates","H3 common-sample interval ledger","benchmarks",bench/"H3_common_sample_dates_estimation_window_comparison.csv",facet=["sample","estimation"],unit=DEC)
     add("common-four-dates","H4 common-sample interval ledger","benchmarks",bench/"audit_H4_common_intervals.csv",unit=DEC)
-    add("matching-references","Reference periods and matching requirements","robustness",bench/"shared_market_estimation_window_comparison.csv",facet=["pair","estimation","centred","sample"],unit=DEC,kind="Reported sensitivity analysis")
-    add("generation-interval-comparison","Paired performance under generation-input sensitivity","quantile-forecasting",gen/"paired_score_comparison_before_after.csv","comparison",["mean_difference","ci_low","ci_high"],LOG,["version","max_lag_calendar_days"],chart="bar",kind="Reported sensitivity analysis",group="Generation sensitivity")
-    add("generation-calibration","Calibration with and without generation inputs","quantile-forecasting",gen/"QRF_interval_diagnostics_before_after.csv","period","coverage_pct","%",["version","model"],chart="bar",kind="Reported sensitivity analysis",group="Generation sensitivity")
+    add("matching-references","Reference periods and matching requirements","robustness",bench/"shared_market_estimation_window_comparison.csv",facet=["pair","estimation","centred","sample"],kind="Reported sensitivity analysis",**MATCHING)
+    add("generation-interval-comparison","Paired performance under generation-input sensitivity","quantile-forecasting",gen/"paired_score_comparison_before_after.csv","comparison",["mean_difference","ci_low","ci_high"],LOG,["version","max_lag_calendar_days"],chart="bar",kind="Reported sensitivity analysis",group="Generation sensitivity",
+        units={**SCORE_UNITS,"relative_reduction_pct":"%"})
+    add("generation-calibration","Calibration with and without generation inputs","quantile-forecasting",gen/"QRF_interval_diagnostics_before_after.csv","period","coverage_pct","%",["version","model"],chart="bar",kind="Reported sensitivity analysis",group="Generation sensitivity",
+        units=CALIBRATION_UNITS, note="Coverage is a percentage. Mean width, interval score and miss penalty are in log percentage points.")
     add("generation-tuning","Tuning selections without generation inputs","mean-forecasting",gen/"omit_generation"/"tuning.csv",facet=["variant"],kind="Reported sensitivity analysis",group="Generation sensitivity")
     add("generation-folds","Validation folds without generation inputs","mean-forecasting",gen/"omit_generation"/"folds.csv",facet=["variant"],kind="Reported sensitivity analysis",group="Generation sensitivity")
     from supplements import extend

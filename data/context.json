@@ -326,7 +326,7 @@
       {
         "columns": [
           "Country",
-          "Outlets"
+          "Outlets (days observed)"
         ],
         "rows": [
           [
@@ -353,89 +353,103 @@
             "United Kingdom",
             "The Times of London (1,904); Financial Times (1,767)"
           ]
+        ],
+        "heading": "Selected outlets"
+      },
+      {
+        "heading": "Joint coverage",
+        "columns": [
+          "Period",
+          "Joint coverage"
+        ],
+        "rows": [
+          [
+            "2018–2024",
+            "All 12 outlets on 398 days"
+          ],
+          [
+            "2022",
+            "Eight outlets on 357 days and seven on the remaining eight days"
+          ]
         ]
       }
     ],
-    "notes": [
-      "Note. The outlet list combines the European EPU documentation with Vliegenthart and Damstra (2019). Counts in parentheses are days with at least one eligible URL-day for the outlet, out of 2,557 days in 2018–2024."
-    ]
+    "notes": []
   },
   "table-a-4": {
-    "title": "Policy chronology: announcement, legal timing and economic purpose",
+    "title": "Policy chronology and original provisions",
     "panels": [
       {
         "columns": [
           "Measure",
           "Dates and status",
-          "Purpose and original provisions"
+          "Original provisions"
         ],
         "rows": [
           [
             "REPowerEU",
-            "8 March 2022: initial communication. 18 May 2022: detailed plan.",
-            "A programme for energy saving, supply diversification, clean-energy substitution and investment; not a regulation with one implementation date."
+            "Initial communication on 8 March 2022 and detailed plan on 18 May",
+            "Programme with no single implementation date"
           ],
           [
             "Gas storage",
-            "Regulation dated 29 June 2022; entry into force 1 July. Filling deadline: 1 November.",
-            "General national aggregate underground-storage targets: 80% in 2022 and 90% from 2023, subject to the specified adjustments. Intended to strengthen winter supply buffers."
+            "Regulation of 29 June 2022, in force from 1 July",
+            "National underground storage targets for 1 November were 80% in 2022 and 90% from 2023, subject to adjustments."
           ],
           [
             "Gas demand",
-            "Adopted 5 August 2022; entry into force 9 August. Reduction period began 1 August 2022 and ended 31 March 2023.",
-            "Voluntary reduction of at least 15% against corresponding periods in the preceding five years. Mandatory reduction required a Union alert declared by the Council, with exemptions and adjustments."
+            "Adopted on 5 August 2022, in force from 9 August Reduction period from 1 August 2022 to 31 March 2023",
+            "Voluntary cut of at least 15% relative to the same periods in the previous five years. A mandatory cut required a Council declaration of a Union alert, subject to exemptions and adjustments."
           ],
           [
             "Market correction mechanism",
-            "19 December 2022: political agreement. 22 December: regulation date. 1 February 2023: entry into force; Article 4 applies from 15 February.",
-            "Conditional dynamic bid limit on eligible TTF derivatives, addressing excessive gas prices. Entry into force and applicability do not themselves establish activation of the limit."
+            "Political agreement 19 December 2022, regulation 22 December. In force 1 February 2023, Article 4 applicable from 15 February",
+            "The dynamic bid limit on eligible TTF derivatives was conditional. The legal dates alone do not establish activation."
           ]
         ]
       }
     ],
-    "notes": [
-      "Note. Policy provisions follow the European Commission (2022), Regulation (EU) 2022/1032 (2022), Council Regulation (EU) 2022/1369 (2022), and Council Regulation (EU) 2022/2578 (2022). Rogge (2024) documents the timing of the market correction mechanism."
-    ]
+    "notes": []
   },
   "table-a-6": {
     "title": "Physical variable construction and coefficient units",
     "panels": [
       {
         "columns": [
-          "Variable / regressor",
-          "Panel A: daily definition and coefficient unit",
-          "Panel B: weekly construction and coefficient unit"
+          "Indicator",
+          "Daily specification",
+          "Weekly specification"
         ],
         "rows": [
           [
-            "Storage Storage10",
-            "storage_fill_pct ÷ 10 Filling stock; per 10 percentage points",
-            "(Sunday filling - fixed ISO-week reference) ÷ 10 Per 10 filling percentage points above reference"
+            "Storage",
+            "Filling (10 percentage points)",
+            "Sunday filling less the fixed ISO-week reference (10 percentage points)"
           ],
           [
-            "Heating HDD",
-            "HDD_Europe_PopWeighted Per 1 degree-day/day",
-            "Sum of seven daily HDD anomalies Per 1 degree-day/week anomaly"
+            "Heating",
+            "HDD level (degree-days)",
+            "Sum of daily HDD anomalies (degree-days)"
           ],
           [
-            "LNG supply LNG1000",
-            "sendOut_gwh_day ÷ 1,000 Per 1,000 GWh/day send-out",
-            "Seven daily rates integrated over one-day intervals, ÷ 1,000 Per 1,000 GWh/week send-out"
+            "LNG send-out",
+            "1,000 GWh/day",
+            "Weekly total (TWh)"
           ],
           [
-            "Reference capacity DTRS1000",
-            "dtrs_gwh_day ÷ 1,000 Per 1,000 GWh/day reference capacity",
-            "Seven-day mean reference capacity ÷ 1,000 Per 1,000 GWh/day mean capacity"
+            "DTRS capacity",
+            "1,000 GWh/day",
+            "Seven-day mean (1,000 GWh/day)"
           ],
           [
-            "Wind Wind1000",
-            "Wind_Main_GWh ÷ 1,000 Per 1,000 GWh/day wind",
-            "Sum of seven daily values after the year-month median fill ÷ 1,000 Per 1,000 GWh/week wind"
+            "Wind",
+            "1,000 GWh/day",
+            "Weekly total after imputation with the median for the same month and year (TWh)"
           ],
           [
-            "B11 hydro Hydro1000",
-            "Hydro_Main_B11_GWh ÷ 1,000 Per 1,000 GWh/day B11 hydro",
-            "Sum of seven daily generation values ÷ 1,000 Per 1,000 GWh/week B11 hydro"
+            "B11 hydropower",
+            "1,000 GWh/day",
+            "Weekly total (TWh)"
           ]
         ]
       }
@@ -447,53 +461,53 @@
     "panels": [
       {
         "columns": [
-          "Study and question",
-          "Coverage, outcome and sample",
-          "Shock definition and design",
-          "Uncertainty and interpretive limit"
+          "Study",
+          "Market and outcome",
+          "Event or exposure",
+          "Empirical approach"
         ],
         "rows": [
           [
-            "Caldara and Iacoviello (2022) Risk and economic activity",
-            "US VAR: quarterly 1986Q1–2019Q4; macro variables and real WTI price. Contract type is not specified in the main text.",
-            "Newspaper risk innovation; two-lag VAR with risk ordered first. Impulse responses concern broad geopolitical risk, not the 2022 invasion.",
-            "68%/90% pointwise credible sets; recursive identification."
+            "Caldara and Iacoviello (2022)",
+            "US economic activity and real WTI prices",
+            "Geopolitical risk, 1986–2019",
+            "Recursive VAR with risk ordered first"
           ],
           [
-            "Goodell et al. (2023) Supply announcements",
-            "Daily TTF futures returns and reported realised volatility; January 2013–October 2022. NBP and Henry Hub enter as controls.",
-            "24 Nord Stream dates, 2015–2022; conditional mean and quantile regressions for announcement day and subsequent days, with regime interactions.",
-            "Newey–West errors; quantile bootstrap with 20 replications. The printed daily return is the log of the price change. Reported volatility is 252 times the sum of squared intraday percentage returns."
+            "Goodell et al. (2023)",
+            "TTF futures returns and realised volatility",
+            "24 Nord Stream news dates, 2015–2022",
+            "Mean and quantile regressions with NBP and Henry Hub controls"
           ],
           [
-            "Belhoula et al. (2024) Efficiency and tails",
-            "NBP, Zeebrugge and TTF day-ahead prices; June 2019–June 2022. Exact endpoints differ within the article.",
-            "COVID-19 and war subsamples; asymmetric multifractality, market-deficiency measure and power-law tail exponent. No separately identified invasion shock.",
-            "Asymptotic tail-estimate errors; efficiency rankings are point comparisons."
+            "Belhoula et al. (2024)",
+            "NBP, Zeebrugge and TTF day-ahead prices",
+            "COVID-19 and war periods",
+            "Comparison of market efficiency and price tails"
           ],
           [
-            "Umar et al. (2022) Cross-asset event returns",
-            "International clean-energy securities, conventional-energy indices and metals; daily 2 September 2021–25 March 2022. Individual energy contracts are not clearly specified.",
-            "24 February event; Dow Jones Global market model. Estimation [-125, -6]; event [-5, +21]. AR, CAR and cross-asset averages.",
-            "Reported t statistics; covariance construction unspecified. Equation (2) prints 100 times the log of the fractional price change."
+            "Umar et al. (2022)",
+            "Energy securities, indices and metals",
+            "Invasion, [-5,+21]",
+            "Dow Jones Global market model"
           ],
           [
-            "Aizenman et al. (2024) War-news transmission",
-            "Commodity futures/indices, including European and US gas; daily 3 January 2022–30 March 2024.",
-            "84 selected news dates; five-variable, five-lag VAR identified through heteroskedasticity. Price response to an average selected event.",
-            "95% bootstrap intervals, 1,000 replications; event classification and shock-variance restrictions matter."
+            "Aizenman et al. (2024)",
+            "Commodity markets including European and US gas",
+            "84 selected war-news dates",
+            "VAR identified through heteroskedasticity"
           ],
           [
-            "Auer et al. (2025) Event and wider impacts",
-            "29 commodity futures across global markets, with additional spot-price series; daily 1 January 2018–21 December 2022. Linked global economic and portfolio scenarios.",
-            "24 February event; Bloomberg Commodity Index market model, CAR [-5, +5]. Separate one-year war scenarios extend the analysis.",
-            "Two-tailed parametric t tests for CAR; scenario assumptions are not confidence intervals."
+            "Auer et al. (2025)",
+            "29 commodity futures",
+            "Invasion, [-5,+5]",
+            "Bloomberg Commodity Index market model"
           ],
           [
-            "Zhang et al. (2025) Conflict and policy effects",
-            "Monthly TTF futures versus Chinese spot prices; NBP futures for policy comparison. November 2020–February 2024, with shorter samples; levels in CNY/m³.",
-            "Fixed-effects DiD; conflict onset November 2021, policy onset May 2022. Pretrend and placebo exercises assess comparator assumptions.",
-            "Reported t statistics; covariance estimator unspecified. The outcome is in CNY/m³, but the authors interpret the coefficient of 3.819 as 381.9% in their §4.1."
+            "Zhang et al. (2025)",
+            "Monthly TTF futures vs Chinese spot prices, NBP for policy",
+            "Conflict from Nov 2021, policy from May 2022",
+            "Fixed-effects DiD in levels. The reported 3.819 CNY/m³ does not imply a 381.9% return."
           ]
         ]
       }
@@ -544,44 +558,46 @@
         ]
       }
     ],
-    "notes": [
-      "Note. I chose the grid values and split sizes and did not expand the grid in response to evaluation results. Selection frequencies are descriptive. The Elastic Net penalties use the loss scaling in Equation (21). Appendix A documents the source-data preparation."
-    ]
+    "notes": []
   },
   "table-c-2": {
-    "title": "Diagnostic questions and limits",
+    "title": "Diagnostic specifications and limits",
     "panels": [
       {
         "columns": [
           "Diagnostic",
-          "Interpretation and computation limits"
+          "Specification",
+          "Conditions and limits"
         ],
         "rows": [
           [
             "ADF and KPSS",
-            "ADF tests a unit-root null; KPSS tests level stationarity. Both include a constant; ADF selects lags by AIC and KPSS uses automatic bandwidth. Tests use an uninterrupted run of at least 30 observations; indicators/low-variation series may be excluded. Where KPSS reports a bound, the exact p-value is unknown."
+            "Constant in both tests, ADF lags chosen by AIC and automatic KPSS bandwidth",
+            "At least 30 consecutive observations. Indicators and low-variation series may be excluded. KPSS bounds do not give exact p-values."
           ],
           [
-            "Residual ACF / Ljung–Box",
-            "Use the longest uninterrupted residual run (Ljung & Box, 1978). The Ljung–Box lag count is the smaller of 10 and one fifth of that run, rounded down. Tests require at least 30 observations and positive degrees of freedom after subtracting included outcome lags. Both baseline residual tests use 10 lags."
+            "Residual ACF and Ljung–Box (Ljung & Box, 1978)",
+            "Longest uninterrupted residual run of n observations, with min(10,⌊n/5⌋) Ljung–Box lags",
+            "n≥30 and positive degrees of freedom after deducting outcome lags"
           ],
           [
             "Breusch–Pagan",
-            "The studentised Breusch–Pagan implementation (Breusch & Pagan, 1979; Koenker, 1981) checks constant conditional variance. LM and F-form p-values are conventional, not HAC-robust."
+            "Studentised test (Breusch & Pagan, 1979; Koenker, 1981)",
+            "Conventional p-values for LM and F tests without HAC adjustment"
           ],
           [
-            "RESET-type check",
-            "Squared and cubed standardised fitted values enter a joint HAC Wald χ²(2) check (Ramsey, 1969). The augmented model uses the baseline bandwidth and n/(n-k) covariance correction. Rank deficiency or insufficient sample can prevent computation, as in the Post-only DiD models."
+            "RESET-type check (Ramsey, 1969)",
+            "Joint HAC Wald χ²(2) test on squared and cubed standardised fitted values",
+            "Baseline bandwidth and n/(n-k) correction. Rank or sample limitations preclude some tests, including post-only DiD."
           ],
           [
             "Influence and collinearity",
-            "Cook distances and leverage prompt source tracing, not automatic deletion. VIF and standardised condition measures identify unstable separation of correlated regressors."
+            "Cook's distance, leverage, VIF and standardised condition measures",
+            "Influential observations trigger source checks without automatic exclusion."
           ]
         ]
       }
     ],
-    "notes": [
-      "Note. Breusch–Pagan and RESET use the full fitted weekly sample. For weekly TTF changes across 147 consecutive weeks, ADF gives p<0.0001, and the bounded KPSS p-value is at least 0.10. For daily TTF returns, the constant-only tests cover just 78 consecutive sessions and give ADF p<0.0001 and KPSS p=0.0772 (Dickey & Fuller, 1979; Kwiatkowski et al., 1991). The two tests can give conflicting evidence for individual physical series."
-    ]
+    "notes": []
   }
 }

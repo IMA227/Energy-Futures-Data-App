@@ -42,7 +42,35 @@ test("saved notebook sample definitions remain distinct from final model diagnos
   assert.ok(diagnostics.every(r => r.kind.startsWith("Saved notebook EDA") && r.note.includes("Table 7.2")));
   assert.match(get("nb-jkm-9-2").note, /1,760 provider-row returns.*1,695 thesis-eligible returns/);
   assert.match(get("nb-ttf-11-1").note, /148.*147/);
-  assert.match(get("nb-wind-9-0").note, /348.*365.*93/);
+  const wind = release.filter(r => r.id.startsWith("nb-wind-"));
+  assert.equal(wind.length, 18);
+  for (const { id, note } of wind) {
+    for (const count of [348, 365, 93, 147])
+      assert.match(note, new RegExp(`\\b${count}\\b`), id);
+    assert.doesNotMatch(note, /fitted weekly model has 365/i, id);
+  }
+});
+
+test("mixed-unit releases distinguish decimal log returns, percentages, fractions and log pp", () => {
+  for (const id of ["matching", "matching-references"])
+    assert.equal(get(id).units?.estimate, "decimal log return", id);
+  const roll = get("roll-prices").units!;
+  for (const key of ["Yahoo_Close", "March_SET", "April_SET"])
+    assert.equal(roll[key], "EUR/MWh", key);
+  for (const key of ["AuditedReturn", "April_return"])
+    assert.equal(roll[key], "decimal log return", key);
+  for (const id of ["event-estimates", "short-references", "roll-returns"]) {
+    assert.equal(get(id).units?.compounded_percent, "%", id);
+    assert.match(get(id).note, /compounded abnormal gain/i, id);
+  }
+  for (const id of ["calibration", "generation-calibration"]) {
+    const units = get(id).units!;
+    assert.equal(units.coverage_pct, "% of observed returns", id);
+    for (const key of ["interval_score", "mean_width", "miss_penalty"])
+      assert.equal(units[key], "log percentage points", id + " " + key);
+  }
+  assert.equal(get("interval-generation").units?.coverage, "fraction of observed returns");
+  assert.equal(get("influence-summary").unit, "log pp per model increment");
 });
 
 test("Figure G.1 aligns the two distinct sources and screens each complete week", () => {

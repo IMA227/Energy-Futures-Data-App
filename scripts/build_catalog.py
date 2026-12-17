@@ -1,7 +1,7 @@
 """Build a source inventory and a separate, content-addressed analytical release.
 
-Run against the author's final PDF/TeX and verified notebook outputs. Only
-metadata and purely descriptive tables belong in Git. No models are fitted.
+Use the final PDF for numbering and location, with matching TeX for cells.
+No models are fitted.
 """
 import argparse
 import csv
@@ -38,12 +38,12 @@ FIGURES = {
     "G.2": ("mean-forecasting", "annual-all", "mean_scores.csv", "out-of-sample R²"),
 }
 TABLE_GROUPS = {
-    "eda": "2.1 4.1 4.2 4.3 4.4 4.5 A.1 A.2 A.3 A.4 A.5 A.6 A.7",
+    "eda": "2.1 4.1 4.2 4.3 4.4 4.5 A.1 A.2 A.3 A.4 A.5 A.6 A.7 G.1",
     "event-study": "3.1 6.1 6.5 6.6 8.1",
     "benchmarks": "5.1 6.2 6.3 6.4", "did": "D.3",
-    "ols": "7.1 7.4 7.5 B.1 B.2 E.1 E.2 E.3 E.4 G.1",
-    "robustness": "5.2 6.7 7.2 7.3 C.2 C.3 D.1 D.2 D.4 E.5",
-    "mean-forecasting": "7.6 C.1 F.3 F.4 G.2",
+    "ols": "7.1 7.4 7.5 B.1 B.2 E.1 E.2 E.3 E.4 G.2",
+    "robustness": "5.2 6.7 7.2 7.3 C.2 C.3 D.1 D.2 D.4 D.5 E.5 E.6",
+    "mean-forecasting": "7.6 C.1 F.3 F.4 G.3",
     "quantile-forecasting": "7.7 7.8 F.1 F.2",
 }
 TEXT_TABLES = set("2.1 3.1 4.1 5.1 5.2 A.3 A.4 A.6 A.7 C.1 C.2 notation".split())
@@ -75,6 +75,7 @@ def text(s):
     s = re.sub(r"\\textsuperscript\{([0-9+-]+)\}", lambda m:m[1].translate(super_map), s)
     s = re.sub(r"\\(?:par|strut)\b", " ", s)
     s = s.replace(r"\rightarrow", "→").replace(r"\textless", "<").replace(r"\textgreater", ">")
+    s = s.replace(r"\min", "min").replace(r"\lfloor ", "⌊").replace(r"\rfloor", "⌋")
     s = re.sub(r"% WORD-BLOCK[^\n]*", "", s)
     s = re.sub(r"\\(?:newline|linebreak)(?:\{\})?|\\\\", " ", s)
     s = re.sub(r"\\(?:hyperlink|hypertarget|href)\{[^{}]*\}", "", s)
@@ -88,7 +89,7 @@ def text(s):
     # Protect literal set delimiters while removing TeX grouping braces.
     s=s.replace(r"\{","\ufff0").replace(r"\}","\ufff1")
     s=s.replace("$","").replace("{","").replace("}","").replace(r"\(","").replace(r"\)","")
-    s=s.replace("\ufff0","{").replace("\ufff1","}").replace("R^2","R²")
+    s=s.replace("\ufff0","{").replace("\ufff1","}").replace("R^2","R²").replace("χ^2","χ²")
     return " ".join(s.split()).strip()
 
 def split_cells(s):
@@ -144,7 +145,10 @@ def parse_panel(block):
     if not sep or not rows:
         return None
     heading=None
-    if len(rows)==1 and len(rows[0])>1 and len(set(rows[0]))==1 and r"\midrule" in body:
+    if len(rows)>1 and len(rows[0])>1 and len(set(rows[0]))==1:
+        # A heading spanning all columns belongs in the panel selector.
+        heading=rows.pop(0)[0]
+    elif len(rows)==1 and len(rows[0])>1 and len(set(rows[0]))==1 and r"\midrule" in body:
         heading=rows[0][0]
         header,_,body=body.partition(r"\midrule")
         rows=[expand_cells(r) for r in split_cells(header) if any(c.strip() for c in r)]
@@ -186,15 +190,13 @@ def release(path, key, obj):
         raise ValueError(f"Existing release failed integrity check: {name}")
     return {"file":name,"sha256":sha,"bytes":len(data)}
 
-# Non-exhibit cross-references in the final PDF. The supplied .aux predates
-# the last manuscript and lacks the final elastic-net equation label.
+# Non-exhibit cross-references checked in the PDF. The .aux predates it.
 PUBLISHED_REFS = {
     "ref_yahoo_TTF": "n.d.-e", "ref_yahoo_NG": "n.d.-d",
     "ref_nbp_dataset": "n.d.-d", "ref_yahoo_JKM": "n.d.-c",
     "ref_yahoo_BZ": "n.d.-a", "ref_yahoo_CL": "n.d.-b",
-    "ref_cme_span_2022": "2022a", "sec:pre-event-bootstrap": "5.7.2",
-    "sec:weekly-adjustment-method": "5.6", "app:supporting-data": "A",
-    "eq:elastic-net-objective": "21",
+    "sec:pre-event-bootstrap": "5.7.2",
+    "eq:ttf-compounded-event-gain": "20",
 }
 REFS={}
 
@@ -239,22 +241,55 @@ def labelled_panels(no, blocks, caption):
         elif not out and len(group) == 1 and " — Panel A" in caption:
             group[0]["heading"] = caption.split(" — ", 1)[1]
         for panel in group:
-            out.append({**panel, "notes": notes})
+            out.append({**panel, "notes": notes.copy()})
 
-    if no in {"6.3","G.2"}:
-        # These single printed tabulars change their statistical headings
-        # mid-table. Each block needs its own real columns in UI and exports.
-        original, = out
+    # Some printed tables change column definitions within one tabular.
+    # Split at the new header while retaining later tabulars (e.g. G.3).
+    splits = {
+        "6.3": ("Common-sample market", "H3 contrast", "Common-sample market components"),
+        "A.3": ("Period", "Selected outlets", "Joint coverage"),
+        "G.1": ("Correlation", "Conflict news shares", "Correlations between sources"),
+        "G.3": ("Central 80% prediction intervals", "Mean forecasts", "Central 80% prediction intervals"),
+    }
+    if no in splits:
+        second_label, first_heading, second_heading = splits[no]
+        original = out[0]
         rows = original["rows"]
-        second_label = "Common-sample market" if no == "6.3" else "Central 80% prediction intervals"
         cut = next(i for i,row in enumerate(rows) if row[0] == second_label)
-        first_heading = "H3 contrast" if no == "6.3" else "Mean forecasts"
-        second_heading = "Common-sample market components" if no == "6.3" else second_label
-        header_at = cut if no == "6.3" else cut+1
-        out = [
-            {**original, "heading": first_heading, "columns":[x.removeprefix("Mean forecasts · ") for x in original["columns"]], "rows":rows[:cut]},
+        header_at = cut+1 if no == "G.3" else cut
+        out[:1] = [
+            {**original, "heading": first_heading, "rows":rows[:cut]},
             {"heading":second_heading, "columns":rows[header_at], "rows":rows[header_at+1:], "notes":original["notes"]},
         ]
+    elif no == "A.5":
+        out[0]["heading"] = "Physical data and coverage"
+        out[1]["heading"] = "Forecast origins affected"
+    elif no == "D.5":
+        # The final line of panel A spans three cells and is a comparison
+        # between the preceding rows, not another daily return.
+        change = out[0]["rows"].pop()
+        assert len(set(change[:-1])) == 1 and change[0].startswith("Change in the 28 February")
+        out[0]["notes"].append(f"{change[0]}: {change[-1]}.")
+    elif no in {"E.1","E.3"}:
+        panel, = out
+        rows = []
+        for row in panel["rows"]:
+            if len(set(row)) == 1:
+                panel["notes"].append(row[0] + ".")
+            else:
+                rows.append(row)
+        panel["rows"] = rows
+    elif no == "F.1":
+        # The typeset table uses a blank method cell to mean the same
+        # method as above. Make each row self-contained after sorting.
+        rows = out[0]["rows"]
+        for i, row in enumerate(rows):
+            if i and not row[0]:
+                row[0] = rows[i-1][0]
+    elif no == "F.2":
+        for panel, letter, title in zip(out, "AB", ("Annual coverage and interval scores", "Pooled calibration")):
+            panel["heading"] = f"Panel {letter}. {title}"
+            panel["columns"] = [c.removeprefix(f"Panel {letter} · ") for c in panel["columns"]]
     elif no == "4.5":
         panel, = out
         rows = []
@@ -352,7 +387,7 @@ def compile_catalog(tex_file,pdf_file,release_dir):
             else: entry["blob"]=release(release_dir,slug,payload)
         coverage.append(entry)
     save(META/"coverage.json",coverage);save(META/"context.json",contexts)
-    save(META/"manuscript.json",{"title":"The Russian Invasion of Ukraine and European Energy Futures Prices: Event-Study Evidence from Gas and Oil Markets, 2018–2024","sha256":digest(pdf_file.read_bytes()),"texSha256":digest(tex_file.read_bytes()),"pages":len(pages),"numberedFigures":counts["figure"],"numberedTables":counts["table"],"additionalTables":["Abbreviations and notation"],"nonAnalyticalGraphics":["University logo on title page","Author declaration"],"verifiedOn":"2026-12-08"})
+    save(META/"manuscript.json",{"title":"The Russian Invasion of Ukraine and European Energy Futures Prices: Event-Study Evidence from Gas and Oil Markets, 2018–2024","sha256":digest(pdf_file.read_bytes()),"texSha256":digest(tex_file.read_bytes()),"pages":len(pages),"numberedFigures":counts["figure"],"numberedTables":counts["table"],"additionalTables":["Abbreviations and notation"],"nonAnalyticalGraphics":["University logo on title page","Author declaration"],"verifiedOn":"2026-12-17"})
     print(dict(counts),"and notation",sum(e.get("panels",0) for e in coverage),"table panels")
 
 if __name__=="__main__":

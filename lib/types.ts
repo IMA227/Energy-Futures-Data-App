@@ -63,7 +63,45 @@ export type Result = {
   blob: BlobRef;
 };
 export const prettify = (s: string) => labels[s] ?? s.replaceAll("_", " ");
+
+/** Use the release-specific scale. The same field can have different units across outputs. */
+export function columnTitle(frame: Frame, key: string): string {
+  const name = key === "compounded_percent" && frame.id === "roll-returns"
+    ? "Compounded abnormal gain (TTF) or relative gain (pairs)"
+    : prettify(key);
+  const unit = frame.units?.[key];
+  if (!unit || name.includes("(log pp)") || name.includes("(log pp/session)")) return name;
+  const short = unit
+    .replace("log percentage points", "log pp")
+    .replace(" of observed returns", "");
+  if (name.toLowerCase().endsWith(short.toLowerCase())) return name;
+  return `${name} (${short})`;
+}
+
 const labels: Record<string, string> = {
+  compounded_percent: "Compounded abnormal gain",
+  historical_mean_log_pp: "Historical mean",
+  historical_differential_mean_log_pp: "Historical mean gap",
+  normal_mean: "Reference mean",
+  Yahoo_Close: "Yahoo close",
+  March_SET: "March settlement",
+  April_SET: "April settlement",
+  Yahoo_minus_matching_SET: "Yahoo close minus matching settlement",
+  April_return: "April contract return",
+  direct_CBR: "Direct gap",
+  centred_CBR: "Centred gap",
+  common_direct_CBR: "Common-sample direct gap",
+  nominal_coverage: "Nominal coverage",
+  miss_rate_pct: "Miss rate",
+  miss_penalty: "Miss penalty",
+  mean_miss_distance: "Mean miss distance",
+  improvement_pct: "Improvement",
+  relative_reduction_pct: "Relative reduction",
+  min_estimate: "Minimum estimate",
+  max_estimate: "Maximum estimate",
+  min_CI_low: "Minimum lower limit",
+  max_CI_high: "Maximum upper limit",
+  coefficient_log_pp: "Coefficient (log pp)",
   prediction: "Issued forecast",
   historical_mean: "Historical mean",
   residual_RMSE: "Residual RMSE (log pp)",

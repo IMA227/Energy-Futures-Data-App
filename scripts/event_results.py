@@ -5,6 +5,8 @@ from collections import defaultdict
 LOG = "log percentage points"
 PAIRS = ("TTF_HenryHub", "TTF_NBP", "TTF_JKM", "Brent_WTI")
 WINDOWS = {"pre_30": (-30, -1), "around_7": (-7, 7), "post_7": (0, 7), "post_30": (0, 30)}
+GAIN_NOTE = ("The compounded abnormal gain (%) equals 100 × (exp(CAR / 100) − 1) for a CAR in log percentage points. "
+             "It adjusts for the normal return. The observed price change uses the two closing prices directly.")
 
 
 def inference_rows(records, estimate="estimate_log_pp"):
@@ -38,6 +40,11 @@ def inferred_units(estimate="estimate_log_pp"):
             "p_two_sided": "probability"}
 
 
+def car_units():
+    return {**inferred_units("CAR_log_pp"), "compounded_percent": "%",
+            "Bootstrap null lower limit (log pp)": LOG, "Bootstrap null upper limit (log pp)": LOG}
+
+
 def event_estimates(add, rows, base, nb):
     event = base / "03_Event_Study"
     bench = base / "04_Benchmark_Comparisons"
@@ -46,14 +53,13 @@ def event_estimates(add, rows, base, nb):
     add("event-estimates", "Event windows and market-level CARs", "event-study", car_file,
         "market", "CAR_log_pp", LOG, ["estimation", "window"], chart="bar",
         default={"estimation": "main", "window": "post_7"}, source_rows=cars,
-        units=inferred_units("CAR_log_pp"),
-        note="CARs, HAC standard errors, confidence limits and bootstrap null limits are in log percentage points. Compounded price changes are ordinary percentages.")
+        units=car_units(), note=GAIN_NOTE)
     short = sorted((r for r in cars if r["market"] == "TTF" and r["window"] == "post_7"
                     and r["estimation"] in {"short_180", "short_120"}), key=lambda r:r["estimation_start_event_time"])
     add("short-references", "Shorter TTF estimation windows", "robustness", car_file,
         "estimation", ["CAR_log_pp", "CI_low_log_pp", "CI_high_log_pp"], LOG,
-        source_rows=short, units=inferred_units("CAR_log_pp"), chart="bar", kind="Reported sensitivity analysis",
-        note="Table D.2, panel A. Both shorter references end at source session −31. The primary event covers sessions 0 to +7; the reported Bartlett HAC bandwidth is three.")
+        source_rows=short, units=car_units(), chart="bar", kind="Reported sensitivity analysis",
+        note="Table D.2, panel A. Both references end at session −31. The event covers sessions 0 to +7 with a three-session HAC bandwidth. " + GAIN_NOTE)
     add("pair-estimates", "Pairwise direct and centred estimates", "benchmarks", pair_file, "pair",
         "log_pp", LOG, ["estimation", "window", "measure"], chart="bar",
         source_rows=inference_rows(rows(pair_file), "log_pp"), units=inferred_units("log_pp"),
@@ -92,8 +98,9 @@ def event_estimates(add, rows, base, nb):
     add("roll-returns","Single-roll and fixed-April sensitivities","robustness",roll,"metric",
         ["estimate_log_pp","CI_low_log_pp","CI_high_log_pp"],LOG,["Contract treatment","HAC_bandwidth_sessions"],
         series="Treatment and bandwidth", default={"HAC_bandwidth_sessions":"3"},source_rows=contracts,
-        units=inferred_units(),chart="bar",kind="Reported sensitivity analysis",
-        note="Table 6.7 reports three-session Bartlett HAC intervals. Contract treatments alter the price series; other bandwidths change the reported uncertainty.")
+        units={**inferred_units(), "compounded_percent": "%"},chart="bar",kind="Reported sensitivity analysis",
+        note="Table 6.7 uses three-session Bartlett HAC intervals. For H1, the compounded abnormal gain adjusts the TTF return "
+             "for its historical mean (Table D.5). For each market pair, compounding the centred gap gives a relative gain.")
 
 
 def event_figures(add, rows, base, hist):

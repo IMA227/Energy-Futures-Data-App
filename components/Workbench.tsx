@@ -29,11 +29,13 @@ export default function Workbench({
   figures,
   requested,
   initialHypothesis,
+  initialPanel,
 }: {
   tab: string;
   items: Item[];
   figures: Coverage[];
   requested?: string;
+  initialPanel: number;
   initialHypothesis: "H1" | "H2";
 }) {
   const valid = new Set([
@@ -54,17 +56,22 @@ export default function Workbench({
       canonical(requested && valid.has(requested) ? requested : preferred[tab]),
     ),
     [sub, setSub] = useState(0),
-    [panel, setPanel] = useState(0),
+    [panel, setPanel] = useState(initialPanel),
     [notebook, setNotebook] = useState("");
+  function updateUrl(id: string, panelIndex = 0) {
+    const u = new URL(window.location.href);
+    u.searchParams.set("result", id);
+    if (panelIndex) u.searchParams.set("panel", String(panelIndex + 1));
+    else u.searchParams.delete("panel");
+    history.replaceState(null, "", u);
+  }
   function choose(id: string) {
     id = canonical(id);
     setSelected(id);
     setNotebook("");
     setSub(0);
     setPanel(0);
-    const u = new URL(window.location.href);
-    u.searchParams.set("result", id);
-    history.replaceState(null, "", u);
+    updateUrl(id);
   }
   const entry = figures.find((x) => x.id === selected),
     routes =
@@ -150,6 +157,7 @@ export default function Workbench({
                 .filter((i) => i.kind === k)
                 .map((i) => (
                   <option key={i.id} value={i.id}>
+                    {i.number !== "notation" && (k === "figure" ? "Figure " : "Table ") + i.number + " · "}
                     {i.caption.split(" — Panel A")[0]}
                   </option>
                 ))}
@@ -177,7 +185,11 @@ export default function Workbench({
           Table panel
           <select
             value={panel}
-            onChange={(e) => setPanel(Number(e.target.value))}
+            onChange={(e) => {
+              const next = Number(e.target.value);
+              setPanel(next);
+              updateUrl(selected, next);
+            }}
           >
             {Array.from({ length: entry.panels! }, (_, i) => (
               <option value={i} key={i}>

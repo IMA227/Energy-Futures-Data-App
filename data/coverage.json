@@ -52,7 +52,7 @@
     "units": "EUR/MWh",
     "origin": {
       "latexLabel": "fig:2-1",
-      "pdfPage": 16
+      "pdfPage": 17
     },
     "assets": [
       "thesis_image16.png"
@@ -134,7 +134,7 @@
     "units": "conceptual",
     "origin": {
       "latexLabel": "fig:3-1",
-      "pdfPage": 25
+      "pdfPage": 26
     },
     "assets": [
       "thesis_image1.png"
@@ -173,7 +173,7 @@
     "units": "As labelled in the original columns and notes",
     "origin": {
       "latexLabel": "tab:3-4",
-      "pdfPage": 25
+      "pdfPage": 27
     },
     "assets": [],
     "route": "/analysis/event-study?result=table-3-1",
@@ -215,7 +215,7 @@
     "units": "As labelled in the original columns and notes",
     "origin": {
       "latexLabel": "tab:4-1",
-      "pdfPage": 27
+      "pdfPage": 29
     },
     "assets": [],
     "route": "/analysis/eda?result=table-4-1",
@@ -257,7 +257,7 @@
     "units": "As labelled in the original columns and notes",
     "origin": {
       "latexLabel": "tab:4-2",
-      "pdfPage": 29
+      "pdfPage": 31
     },
     "assets": [],
     "route": "/analysis/eda?result=table-4-2",
@@ -304,7 +304,7 @@
     "units": "As labelled in the original columns and notes",
     "origin": {
       "latexLabel": "tab:4-4",
-      "pdfPage": 31
+      "pdfPage": 33
     },
     "assets": [],
     "route": "/analysis/eda?result=table-4-3",
@@ -351,7 +351,7 @@
     "units": "10 January 2022 = 100",
     "origin": {
       "latexLabel": "fig:4-1",
-      "pdfPage": 31
+      "pdfPage": 34
     },
     "assets": [
       "thesis_image2.png"
@@ -393,7 +393,7 @@
     "units": "log percentage points",
     "origin": {
       "latexLabel": "fig:4-2",
-      "pdfPage": 32
+      "pdfPage": 34
     },
     "assets": [
       "thesis_image3.png",
@@ -437,7 +437,7 @@
     "units": "As labelled in the original columns and notes",
     "origin": {
       "latexLabel": "tab:4-5",
-      "pdfPage": 33
+      "pdfPage": 35
     },
     "assets": [],
     "route": "/analysis/eda?result=table-4-4",
@@ -484,7 +484,7 @@
     "units": "%, GWh/day",
     "origin": {
       "latexLabel": "fig:4-3",
-      "pdfPage": 33
+      "pdfPage": 36
     },
     "assets": [
       "thesis_image9.png"
@@ -538,7 +538,7 @@
     "units": "degree-days, GWh/day",
     "origin": {
       "latexLabel": "fig:4-4",
-      "pdfPage": 34
+      "pdfPage": 36
     },
     "assets": [
       "thesis_image17.png"
@@ -594,7 +594,7 @@
     "units": "As labelled in the original columns and notes",
     "origin": {
       "latexLabel": "tab:4-6",
-      "pdfPage": 35
+      "pdfPage": 38
     },
     "assets": [],
     "route": "/analysis/eda?result=table-4-5",
@@ -607,9 +607,9 @@
     ],
     "panels": 1,
     "blob": {
-      "file": "table-4-5-8e6f22d7869857c8.json.gz",
-      "sha256": "8e6f22d7869857c8891b2f2fd5124cc80f9848708c91d92bf89e9cf3b6d13036",
-      "bytes": 2759
+      "file": "table-4-5-a44fec89effb5cc6.json.gz",
+      "sha256": "a44fec89effb5cc62551972eee43b0bda0904650e1616d822415b9b245442571",
+      "bytes": 2743
     },
     "component": "FramePanel",
     "purpose": "Sample flow and exclusion reasons",
@@ -641,7 +641,7 @@
     "units": "% of eligible URL-days",
     "origin": {
       "latexLabel": "fig:4-5",
-      "pdfPage": 36
+      "pdfPage": 39
     },
     "assets": [
       "all_media_daily_weekly.png"
@@ -687,7 +687,7 @@
     "units": "source sessions",
     "origin": {
       "latexLabel": "fig:5-1",
-      "pdfPage": 39
+      "pdfPage": 41
     },
     "assets": [
       "thesis_image11.png"
@@ -730,7 +730,7 @@
     "units": "As labelled in the original columns and notes",
     "origin": {
       "latexLabel": "tab:5-2",
-      "pdfPage": 43
+      "pdfPage": 44
     },
     "assets": [],
     "route": "/analysis/benchmarks?result=table-5-1",
@@ -772,7 +772,7 @@
     "units": "As labelled in the original columns and notes",
     "origin": {
       "latexLabel": "tab:5-4",
-      "pdfPage": 49
+      "pdfPage": 50
     },
     "assets": [],
     "route": "/analysis/robustness?result=table-5-2",
@@ -814,7 +814,7 @@
     "units": "As labelled in the original columns and notes",
     "origin": {
       "latexLabel": "tab:6-1",
-      "pdfPage": 54
+      "pdfPage": 55
     },
     "assets": [],
     "route": "/analysis/event-study?result=table-6-1",
@@ -861,7 +861,7 @@
     "units": "log percentage points",
     "origin": {
       "latexLabel": "fig:6-1",
-      "pdfPage": 55
+      "pdfPage": 56
     },
     "assets": [
       "thesis_image25.png"
@@ -913,7 +913,7 @@
     "units": "As labelled in the original columns and notes",
     "origin": {
       "latexLabel": "tab:6-2",
-      "pdfPage": 56
+      "pdfPage": 57
     },
     "assets": [],
     "route": "/analysis/benchmarks?result=table-6-2",
@@ -926,8 +926,8 @@
     ],
     "panels": 1,
     "blob": {
-      "file": "table-6-2-cd716d5e5e5a25c3.json.gz",
-      "sha256": "cd716d5e5e5a25c3230e2efeefe1adc7bf781cab600c14f085fae7700fc4f099",
+      "file": "table-6-2-12956526a142c5c5.json.gz",
+      "sha256": "12956526a142c5c52c04af6d1e657de55726bbf47956558c406316de1e910777",
       "bytes": 760
     },
     "component": "FramePanel",
@@ -960,7 +960,7 @@
     "units": "log percentage points",
     "origin": {
       "latexLabel": "fig:6-2",
-      "pdfPage": 56
+      "pdfPage": 57
     },
     "assets": [
       "thesis_image13.png"
@@ -1013,7 +1013,7 @@
     "units": "log percentage points",
     "origin": {
       "latexLabel": "fig:6-3",
-      "pdfPage": 57
+      "pdfPage": 58
     },
     "assets": [
       "thesis_image14.png"
@@ -1069,7 +1069,7 @@
     "units": "As labelled in the original columns and notes",
     "origin": {
       "latexLabel": "tab:6-3",
-      "pdfPage": 57
+      "pdfPage": 58
     },
     "assets": [],
     "route": "/analysis/benchmarks?result=table-6-3",
@@ -1117,7 +1117,7 @@
     "units": "As labelled in the original columns and notes",
     "origin": {
       "latexLabel": "tab:6-4",
-      "pdfPage": 59
+      "pdfPage": 60
     },
     "assets": [],
     "route": "/analysis/benchmarks?result=table-6-4",
@@ -1130,8 +1130,8 @@
     ],
     "panels": 1,
     "blob": {
-      "file": "table-6-4-56b1740b498ab4ad.json.gz",
-      "sha256": "56b1740b498ab4ad339c2472572b364a5e939b7158797a93a11b7eba6a46d116",
+      "file": "table-6-4-2fbb72154ebc1654.json.gz",
+      "sha256": "2fbb72154ebc165485c67d3d7ab0fb3485529f67be0d9a28230289acc19e43e5",
       "bytes": 600
     },
     "component": "FramePanel",
@@ -1164,7 +1164,7 @@
     "units": "log percentage points",
     "origin": {
       "latexLabel": "fig:6-4",
-      "pdfPage": 59
+      "pdfPage": 60
     },
     "assets": [
       "thesis_image15.png"
@@ -1267,7 +1267,7 @@
     "units": "As labelled in the original columns and notes",
     "origin": {
       "latexLabel": "tab:6-7",
-      "pdfPage": 61
+      "pdfPage": 62
     },
     "assets": [],
     "route": "/analysis/event-study?result=table-6-6",
@@ -1314,7 +1314,7 @@
     "units": "log percentage points",
     "origin": {
       "latexLabel": "fig:6-6",
-      "pdfPage": 62
+      "pdfPage": 63
     },
     "assets": [
       "thesis_image19.png"
@@ -1407,7 +1407,7 @@
     "units": "As labelled in the original columns and notes",
     "origin": {
       "latexLabel": "tab:6-11",
-      "pdfPage": 65
+      "pdfPage": 66
     },
     "assets": [],
     "route": "/analysis/robustness?result=table-6-7",
@@ -1929,9 +1929,9 @@
     ],
     "panels": 1,
     "blob": {
-      "file": "table-8-1-c52107d4a08eef77.json.gz",
-      "sha256": "c52107d4a08eef77f36cf81c71714aae796678f82e4e7d540ccd5c8587ba246e",
-      "bytes": 913
+      "file": "table-8-1-2db1c673d90576dc.json.gz",
+      "sha256": "2db1c673d90576dc7ce193f2d68a7bdef3eead7b1d128c69b48e25c66aed50d4",
+      "bytes": 1169
     },
     "component": "FramePanel",
     "purpose": "Summary of findings for H1–H5",
@@ -1976,9 +1976,9 @@
     ],
     "panels": 1,
     "blob": {
-      "file": "table-a-1-3a49b241ec2c41cc.json.gz",
-      "sha256": "3a49b241ec2c41cc579e3cf27817e846d7669f0172d652b50e4731b5ecf31382",
-      "bytes": 549
+      "file": "table-a-1-85ab5b7555ab9ec0.json.gz",
+      "sha256": "85ab5b7555ab9ec043e2a0036f5fca697bb597335402ff9701516afea5e81423",
+      "bytes": 437
     },
     "component": "FramePanel",
     "purpose": "Annual mean futures quotations in native units",
@@ -2010,7 +2010,7 @@
     "units": "As labelled in the original columns and notes",
     "origin": {
       "latexLabel": "tab:A-2",
-      "pdfPage": 99
+      "pdfPage": 98
     },
     "assets": [],
     "route": "/analysis/eda?result=table-a-2",
@@ -2023,9 +2023,9 @@
     ],
     "panels": 1,
     "blob": {
-      "file": "table-a-2-d5aa43285de26939.json.gz",
-      "sha256": "d5aa43285de2693977e9dab4e5e00b22c79dac45faf3b2ec1118548a2242e21e",
-      "bytes": 673
+      "file": "table-a-2-3749b26522ed2def.json.gz",
+      "sha256": "3749b26522ed2def431a5e8669fc26ac5743c243e8ff55dad3edc419aea3c380",
+      "bytes": 569
     },
     "component": "FramePanel",
     "purpose": "Fixed population weights for the HDD aggregate",
@@ -2057,7 +2057,7 @@
     "units": "As labelled in the original columns and notes",
     "origin": {
       "latexLabel": "tab:4-7",
-      "pdfPage": 100
+      "pdfPage": 99
     },
     "assets": [],
     "route": "/analysis/eda?result=table-a-3",
@@ -2066,9 +2066,10 @@
       "xlsx"
     ],
     "panelTitles": [
-      "Panel A"
+      "Selected outlets",
+      "Joint coverage"
     ],
-    "panels": 1,
+    "panels": 2,
     "component": "FramePanel",
     "purpose": "Selected newspaper sources",
     "viewIds": [
@@ -2092,14 +2093,14 @@
     "id": "table-a-4",
     "kind": "table",
     "number": "A.4",
-    "caption": "Policy chronology: announcement, legal timing and economic purpose",
+    "caption": "Policy chronology and original provisions",
     "tab": "eda",
     "view": "table",
     "source": "Manuscript table transcription",
     "units": "As labelled in the original columns and notes",
     "origin": {
       "latexLabel": "tab:2-2",
-      "pdfPage": 100
+      "pdfPage": 99
     },
     "assets": [],
     "route": "/analysis/eda?result=table-a-4",
@@ -2112,7 +2113,7 @@
     ],
     "panels": 1,
     "component": "FramePanel",
-    "purpose": "Policy chronology: announcement, legal timing and economic purpose",
+    "purpose": "Policy chronology and original provisions",
     "viewIds": [
       "table-a-4"
     ],
@@ -2141,7 +2142,7 @@
     "units": "As labelled in the original columns and notes",
     "origin": {
       "latexLabel": "tab:physical-source-coverage",
-      "pdfPage": 101
+      "pdfPage": 100
     },
     "assets": [],
     "route": "/analysis/eda?result=table-a-5",
@@ -2150,13 +2151,14 @@
       "xlsx"
     ],
     "panelTitles": [
-      "Panel A"
+      "Physical data and coverage",
+      "Forecast origins affected"
     ],
-    "panels": 1,
+    "panels": 2,
     "blob": {
-      "file": "table-a-5-3b4e1c25952fe60e.json.gz",
-      "sha256": "3b4e1c25952fe60e40e2ef5921f9047a9a7e11c921deae0166c6a6266816845b",
-      "bytes": 1832
+      "file": "table-a-5-7736128598b35fcb.json.gz",
+      "sha256": "7736128598b35fcb2afab1ad8ed24d282923514d57cf93da3c37eab1136a4dd5",
+      "bytes": 1045
     },
     "component": "FramePanel",
     "purpose": "Physical data sources and daily coverage (see Table 4.1 for futures)",
@@ -2188,7 +2190,7 @@
     "units": "As labelled in the original columns and notes",
     "origin": {
       "latexLabel": "tab:4-3",
-      "pdfPage": 102
+      "pdfPage": 100
     },
     "assets": [],
     "route": "/analysis/eda?result=table-a-6",
@@ -2230,7 +2232,7 @@
     "units": "As labelled in the original columns and notes",
     "origin": {
       "latexLabel": "tab:3-2",
-      "pdfPage": 103
+      "pdfPage": 101
     },
     "assets": [],
     "route": "/analysis/eda?result=table-a-7",
@@ -2272,7 +2274,7 @@
     "units": "As labelled in the original columns and notes",
     "origin": {
       "latexLabel": "tab:B-1",
-      "pdfPage": 104
+      "pdfPage": 101
     },
     "assets": [],
     "route": "/analysis/ols?result=table-b-1",
@@ -2285,9 +2287,9 @@
     ],
     "panels": 1,
     "blob": {
-      "file": "table-b-1-03cc8134b777e30a.json.gz",
-      "sha256": "03cc8134b777e30a655954910a555bda3a2f7c19933a3fff91e88a507c467911",
-      "bytes": 673
+      "file": "table-b-1-3b56509ccc7d4b52.json.gz",
+      "sha256": "3b56509ccc7d4b52885dfe4e592f6d401d63382cd87489b48cd7f58cc9d2685a",
+      "bytes": 170
     },
     "component": "FramePanel",
     "purpose": "Reconciliation of planned weekly observations",
@@ -2312,14 +2314,14 @@
     "id": "table-b-2",
     "kind": "table",
     "number": "B.2",
-    "caption": "Mean lagged physical controls across the 147 baseline weeks.",
+    "caption": "Mean physical controls in the week preceding each of the 147 baseline weeks",
     "tab": "ols",
     "view": "table",
     "source": "Manuscript table transcription",
     "units": "As labelled in the original columns and notes",
     "origin": {
       "latexLabel": "tab:B-2",
-      "pdfPage": 104
+      "pdfPage": 101
     },
     "assets": [],
     "route": "/analysis/ols?result=table-b-2",
@@ -2332,12 +2334,12 @@
     ],
     "panels": 1,
     "blob": {
-      "file": "table-b-2-2864db783dcee968.json.gz",
-      "sha256": "2864db783dcee9684b91f1ae9a9f87cc904b5cead7284ffa00b488ebff3acdfc",
-      "bytes": 410
+      "file": "table-b-2-651843649d9e2aa5.json.gz",
+      "sha256": "651843649d9e2aa538ada1314952f90e34843b99c9fd233e9382c91fdd233a5d",
+      "bytes": 380
     },
     "component": "FramePanel",
-    "purpose": "Mean lagged physical controls across the 147 baseline weeks.",
+    "purpose": "Mean physical controls in the week preceding each of the 147 baseline weeks",
     "viewIds": [
       "table-b-2"
     ],
@@ -2366,7 +2368,7 @@
     "units": "As labelled in the original columns and notes",
     "origin": {
       "latexLabel": "tab:5-6",
-      "pdfPage": 106
+      "pdfPage": 102
     },
     "assets": [],
     "route": "/analysis/mean-forecasting?result=table-c-1",
@@ -2401,14 +2403,14 @@
     "id": "table-c-2",
     "kind": "table",
     "number": "C.2",
-    "caption": "Diagnostic questions and limits",
+    "caption": "Diagnostic specifications and limits",
     "tab": "robustness",
     "view": "table",
     "source": "Manuscript table transcription",
     "units": "As labelled in the original columns and notes",
     "origin": {
       "latexLabel": "tab:5-5",
-      "pdfPage": 107
+      "pdfPage": 103
     },
     "assets": [],
     "route": "/analysis/robustness?result=table-c-2",
@@ -2421,7 +2423,7 @@
     ],
     "panels": 1,
     "component": "FramePanel",
-    "purpose": "Diagnostic questions and limits",
+    "purpose": "Diagnostic specifications and limits",
     "viewIds": [
       "table-c-2"
     ],
@@ -2450,7 +2452,7 @@
     "units": "As labelled in the original columns and notes",
     "origin": {
       "latexLabel": "tab:news-level-stationarity",
-      "pdfPage": 107
+      "pdfPage": 103
     },
     "assets": [],
     "route": "/analysis/robustness?result=table-c-3",
@@ -2497,7 +2499,7 @@
     "units": "As labelled in the original columns and notes",
     "origin": {
       "latexLabel": "tab:historical-event-ranks",
-      "pdfPage": 108
+      "pdfPage": 104
     },
     "assets": [],
     "route": "/analysis/robustness?result=table-d-1",
@@ -2510,9 +2512,9 @@
     ],
     "panels": 1,
     "blob": {
-      "file": "table-d-1-776dfb2df2ec70c1.json.gz",
-      "sha256": "776dfb2df2ec70c10b36dc603bc5a79725e7375c95b6a5a2108e7a2cbb79a6b2",
-      "bytes": 1044
+      "file": "table-d-1-e69865185c1626c4.json.gz",
+      "sha256": "e69865185c1626c48d0032391aa69419efd0e033b0fc5bdb808003a575e025dd",
+      "bytes": 400
     },
     "component": "FramePanel",
     "purpose": "Historical eight-session windows reaching the absolute event statistic",
@@ -2544,7 +2546,7 @@
     "units": "As labelled in the original columns and notes",
     "origin": {
       "latexLabel": "tab:D-1",
-      "pdfPage": 108
+      "pdfPage": 104
     },
     "assets": [],
     "route": "/analysis/robustness?result=table-d-2",
@@ -2561,9 +2563,9 @@
     ],
     "panels": 5,
     "blob": {
-      "file": "table-d-2-9ae324a0bafc9065.json.gz",
-      "sha256": "9ae324a0bafc906540570d6a1c8be82ceffd3d40aad68592320cde73b5932273",
-      "bytes": 5249
+      "file": "table-d-2-f47f4a0f7cd86c20.json.gz",
+      "sha256": "f47f4a0f7cd86c20591644c9a2cb90779e7093a3c4e1d532c427fc9ea9675854",
+      "bytes": 4035
     },
     "component": "FramePanel",
     "purpose": "Primary-window sensitivity comparisons",
@@ -2595,7 +2597,7 @@
     "units": "As labelled in the original columns and notes",
     "origin": {
       "latexLabel": "tab:6-8",
-      "pdfPage": 111
+      "pdfPage": 107
     },
     "assets": [],
     "route": "/analysis/did?result=table-d-3",
@@ -2609,9 +2611,9 @@
     ],
     "panels": 2,
     "blob": {
-      "file": "table-d-3-b7447a60426dab9a.json.gz",
-      "sha256": "b7447a60426dab9af12a9840e2692120ba018f4306f380d77824d8d644cd9667",
-      "bytes": 1283
+      "file": "table-d-3-8259a339b2759537.json.gz",
+      "sha256": "8259a339b2759537c5a562955e7e2271978473af41225eb651943478036dc737",
+      "bytes": 990
     },
     "component": "FramePanel",
     "purpose": "Supporting DiD results and pre-period diagnostics — Panel A",
@@ -2643,7 +2645,7 @@
     "units": "daily log percentage points",
     "origin": {
       "latexLabel": "fig:6-5",
-      "pdfPage": 112
+      "pdfPage": 107
     },
     "assets": [
       "thesis_image18.png"
@@ -2703,7 +2705,7 @@
     "units": "EUR/MWh",
     "origin": {
       "latexLabel": "tab:6-10",
-      "pdfPage": 112
+      "pdfPage": 108
     },
     "assets": [],
     "route": "/analysis/robustness?result=table-d-4",
@@ -2716,9 +2718,9 @@
     ],
     "panels": 1,
     "blob": {
-      "file": "table-d-4-da0ff608292b3360.json.gz",
-      "sha256": "da0ff608292b3360d5b3910ba39b7f1e475cff07b606f149cda97a10057126d6",
-      "bytes": 938
+      "file": "table-d-4-3901c077f0a2bc75.json.gz",
+      "sha256": "3901c077f0a2bc75168099d3e67ba4a5f1a76d0c43d4fdba04e6005b4441da4a",
+      "bytes": 698
     },
     "component": "FramePanel",
     "purpose": "Recovered TTF contract prices and the event-period Yahoo join",
@@ -2740,17 +2742,65 @@
     ]
   },
   {
+    "id": "table-d-5",
+    "kind": "table",
+    "number": "D.5",
+    "caption": "TTF returns and compounded abnormal gains by contract treatment",
+    "tab": "robustness",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:ttf-contract-gains",
+      "pdfPage": 108
+    },
+    "assets": [],
+    "route": "/analysis/robustness?result=table-d-5",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A. Daily returns around the contract switch",
+      "Panel B. Eight-session results using unrounded returns"
+    ],
+    "panels": 2,
+    "blob": {
+      "file": "table-d-5-e3037f5a09cdf0ca.json.gz",
+      "sha256": "e3037f5a09cdf0caa1095a1f0e89fac53875dcb614f5e10f85e33e51955ea28b",
+      "bytes": 831
+    },
+    "component": "FramePanel",
+    "purpose": "TTF returns and compounded abnormal gains by contract treatment",
+    "viewIds": [
+      "table-d-5"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-d-5",
+        "source": "tab:ttf-contract-gains"
+      }
+    ]
+  },
+  {
     "id": "table-e-1",
     "kind": "table",
     "number": "E.1",
-    "caption": "Complete selected weekly baseline",
+    "caption": "Complete weekly baseline estimates in decimal log units",
     "tab": "ols",
     "view": "table",
     "source": "Manuscript table transcription",
     "units": "As labelled in the original columns and notes",
     "origin": {
       "latexLabel": "tab:E-1",
-      "pdfPage": 113
+      "pdfPage": 109
     },
     "assets": [],
     "route": "/analysis/ols?result=table-e-1",
@@ -2763,12 +2813,12 @@
     ],
     "panels": 1,
     "blob": {
-      "file": "table-e-1-65e50837a264df25.json.gz",
-      "sha256": "65e50837a264df25dce2cde7fc40f59715e5e2c16802c22c085ad2814d73b357",
-      "bytes": 1984
+      "file": "table-e-1-deb07517771ba1b9.json.gz",
+      "sha256": "deb07517771ba1b952a8ff5b5cafe75c2c297ebe12bd9e3083c7fe54ecf12078",
+      "bytes": 1508
     },
     "component": "FramePanel",
-    "purpose": "Complete selected weekly baseline",
+    "purpose": "Complete weekly baseline estimates in decimal log units",
     "viewIds": [
       "table-e-1"
     ],
@@ -2790,14 +2840,14 @@
     "id": "table-e-2",
     "kind": "table",
     "number": "E.2",
-    "caption": "H5 and cumulative physical lag coefficients",
+    "caption": "H5 and cumulative physical lag coefficients in log percentage points",
     "tab": "ols",
     "view": "table",
     "source": "Manuscript table transcription",
     "units": "As labelled in the original columns and notes",
     "origin": {
       "latexLabel": "tab:E-2",
-      "pdfPage": 114
+      "pdfPage": 109
     },
     "assets": [],
     "route": "/analysis/ols?result=table-e-2",
@@ -2810,12 +2860,12 @@
     ],
     "panels": 1,
     "blob": {
-      "file": "table-e-2-583bbfd312d730fa.json.gz",
-      "sha256": "583bbfd312d730faeaffdcc514bcfbed1f592f38ab3ad5dd3fd61f1aeb38a1eb",
-      "bytes": 974
+      "file": "table-e-2-b08bef2504344722.json.gz",
+      "sha256": "b08bef2504344722d36d766f2328882f1b16ae7edaac4cdbbefd5d7ec88d16d0",
+      "bytes": 849
     },
     "component": "FramePanel",
-    "purpose": "H5 and cumulative physical lag coefficients",
+    "purpose": "H5 and cumulative physical lag coefficients in log percentage points",
     "viewIds": [
       "table-e-2"
     ],
@@ -2837,14 +2887,14 @@
     "id": "table-e-3",
     "kind": "table",
     "number": "E.3",
-    "caption": "Complete selected daily baseline",
+    "caption": "Complete daily baseline estimates in decimal log units",
     "tab": "ols",
     "view": "table",
     "source": "Manuscript table transcription",
     "units": "As labelled in the original columns and notes",
     "origin": {
       "latexLabel": "tab:E-3",
-      "pdfPage": 114
+      "pdfPage": 110
     },
     "assets": [],
     "route": "/analysis/ols?result=table-e-3",
@@ -2857,12 +2907,12 @@
     ],
     "panels": 1,
     "blob": {
-      "file": "table-e-3-f5e3d757c76cfe41.json.gz",
-      "sha256": "f5e3d757c76cfe4188e19b12a335a074b53bffa0da1d4e70576e673cbdc2bc12",
-      "bytes": 2024
+      "file": "table-e-3-b65f92ef60e0c3a0.json.gz",
+      "sha256": "b65f92ef60e0c3a01cb34d57aa61cf3830779e864a7e718d58be327631610207",
+      "bytes": 1583
     },
     "component": "FramePanel",
-    "purpose": "Complete selected daily baseline",
+    "purpose": "Complete daily baseline estimates in decimal log units",
     "viewIds": [
       "table-e-3"
     ],
@@ -2891,7 +2941,7 @@
     "units": "As labelled in the original columns and notes",
     "origin": {
       "latexLabel": "tab:physical-supplement",
-      "pdfPage": 115
+      "pdfPage": 111
     },
     "assets": [],
     "route": "/analysis/ols?result=table-e-4",
@@ -2904,9 +2954,9 @@
     ],
     "panels": 1,
     "blob": {
-      "file": "table-e-4-51dedd908e378e42.json.gz",
-      "sha256": "51dedd908e378e42e9d29a42d7df03a1128ef0a420d768edfc1d107fc47519db",
-      "bytes": 2240
+      "file": "table-e-4-ba4ef8544373e1f0.json.gz",
+      "sha256": "ba4ef8544373e1f0378a975e49ceb04d9b62627ea10dab0944118d9a83c371ca",
+      "bytes": 1306
     },
     "component": "FramePanel",
     "purpose": "Supplementary physical-model specifications and fitted comparison",
@@ -2938,7 +2988,7 @@
     "units": "As labelled in the original columns and notes",
     "origin": {
       "latexLabel": "tab:news-information-criteria",
-      "pdfPage": 115
+      "pdfPage": 111
     },
     "assets": [],
     "route": "/analysis/robustness?result=table-e-5",
@@ -2951,9 +3001,9 @@
     ],
     "panels": 1,
     "blob": {
-      "file": "table-e-5-6b31d70ee10fb3af.json.gz",
-      "sha256": "6b31d70ee10fb3afd5d5f5df09fa0f361b563ed542f5ddd99f5ceec08440c2f4",
-      "bytes": 618
+      "file": "table-e-5-27ca91056180328a.json.gz",
+      "sha256": "27ca91056180328a6c86f160997c5ba668467528647ea0927bdaa87f4155fa62",
+      "bytes": 363
     },
     "component": "FramePanel",
     "purpose": "Information criteria for the daily and weekly news-regression specifications",
@@ -2985,7 +3035,7 @@
     "units": "decimal log returns, correlations",
     "origin": {
       "latexLabel": "fig:7-2",
-      "pdfPage": 116
+      "pdfPage": 112
     },
     "assets": [
       "thesis_image21.png"
@@ -3027,20 +3077,20 @@
     ]
   },
   {
-    "id": "table-f-1",
+    "id": "table-e-6",
     "kind": "table",
-    "number": "F.1",
-    "caption": "Pinball loss by forecast quantile",
-    "tab": "quantile-forecasting",
+    "number": "E.6",
+    "caption": "Sensitivity of weekly estimates to omitted weeks and quarters",
+    "tab": "robustness",
     "view": "table",
     "source": "Manuscript table transcription",
     "units": "As labelled in the original columns and notes",
     "origin": {
-      "latexLabel": "tab:F-1",
-      "pdfPage": 117
+      "latexLabel": "tab:weekly-influence",
+      "pdfPage": 112
     },
     "assets": [],
-    "route": "/analysis/quantile-forecasting?result=table-f-1",
+    "route": "/analysis/robustness?result=table-e-6",
     "exports": [
       "csv",
       "xlsx"
@@ -3050,12 +3100,60 @@
     ],
     "panels": 1,
     "blob": {
-      "file": "table-f-1-867e24ac0a23d78d.json.gz",
-      "sha256": "867e24ac0a23d78d1059172100dc16d4462c1adb6656665ddafaaaf0a2d6b804",
-      "bytes": 762
+      "file": "table-e-6-05dd6e20b2bd1fed.json.gz",
+      "sha256": "05dd6e20b2bd1fedcecc0bf0909cfce6dac8f14e4c45dffc564a4b1b30b74be2",
+      "bytes": 534
     },
     "component": "FramePanel",
-    "purpose": "Pinball loss by forecast quantile",
+    "purpose": "Sensitivity of weekly estimates to omitted weeks and quarters",
+    "viewIds": [
+      "table-e-6"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-e-6",
+        "source": "tab:weekly-influence"
+      }
+    ]
+  },
+  {
+    "id": "table-f-1",
+    "kind": "table",
+    "number": "F.1",
+    "caption": "Pinball losses and paired interval-score improvements on 898 dates",
+    "tab": "quantile-forecasting",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:F-1",
+      "pdfPage": 113
+    },
+    "assets": [],
+    "route": "/analysis/quantile-forecasting?result=table-f-1",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A. Pinball loss by forecast quantile",
+      "Panel B. All-media quantile forest score reductions (56-day HAC intervals)"
+    ],
+    "panels": 2,
+    "blob": {
+      "file": "table-f-1-0d048dd766e69423.json.gz",
+      "sha256": "0d048dd766e6942374b3b83963fa6e0b11039bd58b760983d3e1713534608356",
+      "bytes": 961
+    },
+    "component": "FramePanel",
+    "purpose": "Pinball losses and paired interval-score improvements on 898 dates",
     "viewIds": [
       "table-f-1"
     ],
@@ -3084,7 +3182,7 @@
     "units": "As labelled in the original columns and notes",
     "origin": {
       "latexLabel": "tab:F-2",
-      "pdfPage": 118
+      "pdfPage": 114
     },
     "assets": [],
     "route": "/analysis/quantile-forecasting?result=table-f-2",
@@ -3093,14 +3191,14 @@
       "xlsx"
     ],
     "panelTitles": [
-      "Panel A",
-      "Panel B"
+      "Panel A. Annual coverage and interval scores",
+      "Panel B. Pooled calibration"
     ],
     "panels": 2,
     "blob": {
-      "file": "table-f-2-0e96f5cdf459f464.json.gz",
-      "sha256": "0e96f5cdf459f464b05682550cee9b9c831d3bfb1beb952d26192b57f88f82e2",
-      "bytes": 1924
+      "file": "table-f-2-da6e2df7b1d6ed25.json.gz",
+      "sha256": "da6e2df7b1d6ed2524491cfac4915f19cb5b7cbf65f08d2cfea5426efe9eaea1",
+      "bytes": 1176
     },
     "component": "FramePanel",
     "purpose": "Annual coverage (%) and interval scores (log pp), and pooled calibration",
@@ -3132,7 +3230,7 @@
     "units": "As labelled in the original columns and notes",
     "origin": {
       "latexLabel": "tab:annual-mean-selected",
-      "pdfPage": 118
+      "pdfPage": 114
     },
     "assets": [],
     "route": "/analysis/mean-forecasting?result=table-f-3",
@@ -3179,7 +3277,7 @@
     "units": "As labelled in the original columns and notes",
     "origin": {
       "latexLabel": "tab:forecast-generation-omission",
-      "pdfPage": 119
+      "pdfPage": 115
     },
     "assets": [],
     "route": "/analysis/mean-forecasting?result=table-f-4",
@@ -3188,14 +3286,16 @@
       "xlsx"
     ],
     "panelTitles": [
-      "Panel A",
-      "Panel B"
+      "Mean forecasts",
+      "Central 80% prediction intervals",
+      "Paired interval-score improvements for the all-media quantile forest",
+      "All-media quantile forest with and without generation (80% nominal coverage)"
     ],
-    "panels": 2,
+    "panels": 4,
     "blob": {
-      "file": "table-f-4-d69231d20291c730.json.gz",
-      "sha256": "d69231d20291c7309ed8849f0e86af111334a48ab8a2691565af04230d6d1012",
-      "bytes": 1730
+      "file": "table-f-4-b02b30b44d362592.json.gz",
+      "sha256": "b02b30b44d3625920f792cef73e314fa490d7cafe96a2b1910228f330f72e2d7",
+      "bytes": 1847
     },
     "component": "FramePanel",
     "purpose": "Forecast performance without wind and B11 hydropower",
@@ -3227,7 +3327,7 @@
     "units": "% of eligible URL-days",
     "origin": {
       "latexLabel": "fig:news-source-comparison",
-      "pdfPage": 120
+      "pdfPage": 116
     },
     "assets": [
       "thesis_image26.png"
@@ -3282,33 +3382,33 @@
     "id": "table-g-1",
     "kind": "table",
     "number": "G.1",
-    "caption": "Newspaper-panel and Le Monde regression sensitivity",
-    "tab": "ols",
+    "caption": "Conflict news shares and correlations between sources",
+    "tab": "eda",
     "view": "table",
     "source": "Manuscript table transcription",
     "units": "As labelled in the original columns and notes",
     "origin": {
-      "latexLabel": "tab:panel-reg",
-      "pdfPage": 121
+      "latexLabel": "tab:news-source-statistics",
+      "pdfPage": 116
     },
     "assets": [],
-    "route": "/analysis/ols?result=table-g-1",
+    "route": "/analysis/eda?result=table-g-1",
     "exports": [
       "csv",
       "xlsx"
     ],
     "panelTitles": [
-      "Panel A. Newspaper-panel regressions",
-      "Panel B. Continuous coverage in Le Monde"
+      "Conflict news shares",
+      "Correlations between sources"
     ],
     "panels": 2,
     "blob": {
-      "file": "table-g-1-0bdd541ce78d628d.json.gz",
-      "sha256": "0bdd541ce78d628d6fc22b96c958887e3e729c26cf4a79d09abe0c3ac327148a",
-      "bytes": 2762
+      "file": "table-g-1-6e836b72a1ce9fc0.json.gz",
+      "sha256": "6e836b72a1ce9fc029bedb01aa4c554412f9265b6790fe9d865b4684b2b3d160",
+      "bytes": 522
     },
     "component": "FramePanel",
-    "purpose": "Newspaper-panel and Le Monde regression sensitivity",
+    "purpose": "Conflict news shares and correlations between sources",
     "viewIds": [
       "table-g-1"
     ],
@@ -3322,7 +3422,7 @@
     "provenance": [
       {
         "id": "table-g-1",
-        "source": "tab:panel-reg"
+        "source": "tab:news-source-statistics"
       }
     ]
   },
@@ -3330,33 +3430,33 @@
     "id": "table-g-2",
     "kind": "table",
     "number": "G.2",
-    "caption": "Baseline forecast performance with newspaper-panel news on 898 common dates",
-    "tab": "mean-forecasting",
+    "caption": "Newspaper-panel and Le Monde regression sensitivity",
+    "tab": "ols",
     "view": "table",
     "source": "Manuscript table transcription",
     "units": "As labelled in the original columns and notes",
     "origin": {
-      "latexLabel": "tab:panel-forecasts",
-      "pdfPage": 123
+      "latexLabel": "tab:panel-reg",
+      "pdfPage": 117
     },
     "assets": [],
-    "route": "/analysis/mean-forecasting?result=table-g-2",
+    "route": "/analysis/ols?result=table-g-2",
     "exports": [
       "csv",
       "xlsx"
     ],
     "panelTitles": [
-      "Mean forecasts",
-      "Central 80% prediction intervals"
+      "Panel A. Newspaper-panel regressions",
+      "Panel B. Continuous coverage in Le Monde"
     ],
     "panels": 2,
     "blob": {
-      "file": "table-g-2-69a30c5dc4eee5c6.json.gz",
-      "sha256": "69a30c5dc4eee5c677e191e2a00b2104031d3638c683f3f0632dcd10775f3773",
-      "bytes": 705
+      "file": "table-g-2-2317bb1c75f396e0.json.gz",
+      "sha256": "2317bb1c75f396e049559a102856ad17c3753c0da4a6d592f066ad711f83f8fe",
+      "bytes": 2452
     },
     "component": "FramePanel",
-    "purpose": "Baseline forecast performance with newspaper-panel news on 898 common dates",
+    "purpose": "Newspaper-panel and Le Monde regression sensitivity",
     "viewIds": [
       "table-g-2"
     ],
@@ -3370,6 +3470,55 @@
     "provenance": [
       {
         "id": "table-g-2",
+        "source": "tab:panel-reg"
+      }
+    ]
+  },
+  {
+    "id": "table-g-3",
+    "kind": "table",
+    "number": "G.3",
+    "caption": "Newspaper-panel forecasts and quantile crossings on 898 common dates",
+    "tab": "mean-forecasting",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:panel-forecasts",
+      "pdfPage": 118
+    },
+    "assets": [],
+    "route": "/analysis/mean-forecasting?result=table-g-3",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Mean forecasts",
+      "Central 80% prediction intervals",
+      "Crossed quantile triplets before reordering for scoring"
+    ],
+    "panels": 3,
+    "blob": {
+      "file": "table-g-3-970e6a83726dc5a2.json.gz",
+      "sha256": "970e6a83726dc5a271acc02bb4a100ef29909e1d26a6b8b2af369ebbb31e430a",
+      "bytes": 843
+    },
+    "component": "FramePanel",
+    "purpose": "Newspaper-panel forecasts and quantile crossings on 898 common dates",
+    "viewIds": [
+      "table-g-3"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-g-3",
         "source": "tab:panel-forecasts"
       }
     ]
@@ -3385,7 +3534,7 @@
     "units": "out-of-sample R²",
     "origin": {
       "latexLabel": "fig:panel-annual-r2",
-      "pdfPage": 123
+      "pdfPage": 118
     },
     "assets": [
       "thesis_image27.png"

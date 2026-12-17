@@ -74,12 +74,13 @@ export async function outputFrame(
     /^[-+]?\d{1,3}(,\d{3})+(?:\.\d+)?$|^[-+]?\d+(?:\.\d+)?$/.test(s)
       ? Number(s.replaceAll(",", ""))
       : s || null;
+  const title = t.number === "notation" ? obj.title : `Table ${t.number} · ${obj.title}`;
   return {
     columns: labels,
     rows: section.rows.map((r) => r.map(number)),
     title: obj.panels.length > 1
-      ? obj.title + " — " + (section.heading ?? t.panelTitles?.[panel] ?? "Panel " + String.fromCharCode(65 + panel))
-      : obj.title,
+      ? title + " — " + (section.heading ?? t.panelTitles?.[panel] ?? "Panel " + String.fromCharCode(65 + panel))
+      : title,
     unit: t.units,
     source:
       "Final manuscript · " +

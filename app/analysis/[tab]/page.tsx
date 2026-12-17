@@ -4,6 +4,17 @@ import { tabs, HYPOTHESES } from "@/lib/research";
 import { coverage, results } from "@/lib/results";
 import Scenario from "@/components/Scenarios";
 import Workbench from "@/components/Workbench";
+const related: Record<string, [string, number, string][]> = {
+  "event-study": [["D.5", 2, "Compare compounded gains by contract"]],
+  benchmarks: [["8.1", 1, "Review the evidence for H1–H5"]],
+  ols: [["E.6", 1, "Check the effect of omitting weeks or quarters"]],
+  "mean-forecasting": [["A.5", 2, "Check generation data at forecast origins"]],
+  "quantile-forecasting": [
+    ["F.4", 3, "Compare score improvements without generation inputs"],
+    ["F.4", 4, "Compare pooled and 2022 coverage"],
+    ["G.3", 3, "Inspect crossings before reordering"],
+  ],
+};
 export const generateStaticParams = () => tabs.map((t) => ({ tab: t.id }));
 export async function generateMetadata({
   params,
@@ -18,13 +29,16 @@ export default async function Analysis({
   searchParams,
 }: {
   params: Promise<{ tab: string }>;
-  searchParams: Promise<{ result?: string; hypothesis?: string }>;
+  searchParams: Promise<{ result?: string; hypothesis?: string; panel?: string }>;
 }) {
   const { tab } = await params;
   const info = tabs.find((t) => t.id === tab);
   if (!info) notFound();
   const sp = await searchParams;
   const figures = coverage.filter((x) => x.tab === tab);
+  const panelCount = figures.find((x) => x.id === sp.result)?.panels ?? 0;
+  const panel = Number(sp.panel);
+  const initialPanel = Number.isInteger(panel) && panel > 0 && panel <= panelCount ? panel - 1 : 0;
   const items = results
     .filter((x) => x.tab === tab && x.id !== "headlines")
     .map((x) => ({
@@ -87,7 +101,8 @@ export default async function Analysis({
           <span className="eyebrow">Evidence</span>
           <h2>Explore the results</h2>
           <Workbench
-            key={[tab, sp.result, sp.hypothesis].join("/")}
+            key={[tab, sp.result, sp.hypothesis, initialPanel].join("/")}
+            initialPanel={initialPanel}
             initialHypothesis={sp.hypothesis === "H2" ? "H2" : "H1"}
             requested={sp.result}
             tab={tab}
@@ -98,6 +113,17 @@ export default async function Analysis({
         <section className="stage interpretation">
           <span className="eyebrow">Interpretation</span>
           <p>{info.interpretation}</p>
+          {related[tab]?.map(([number, index, label]) => {
+            const table = coverage.find((x) => x.kind === "table" && x.number === number);
+            if (!table) return null;
+            return (
+              <p key={label}>
+                <Link href={table.route + (index > 1 ? "&panel=" + index : "") + "#results"}>
+                  {label} (Table {number}) →
+                </Link>
+              </p>
+            );
+          })}
           {(tab === "event-study" || tab === "benchmarks") && (
             <Link href={`/analysis/robustness?result=inference-comparison&hypothesis=${tab === "event-study" ? "H1" : "H2"}#results`}>
               Compare HAC and Welch–Satterthwaite intervals for {tab === "event-study" ? "H1" : "H2"} →

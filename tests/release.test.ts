@@ -52,22 +52,23 @@ test("every registered output is checksum-pinned, rectangular and uses available
 test("all manuscript exhibits have a verified route, source and underlying panel", () => {
   const m = read("manuscript.json"),
     views = read("figure-views.json");
-  assert.equal(m.pages, 123);
+  assert.equal(m.pages, 118);
   assert.equal(
     m.sha256,
-    "cd9a546e9da2481c89371803bb46616c97487fd5877f1965cc6eeede31225acc",
+    "27c962cbd38a9fbfee0449e3317d47a54ee3e1a89407efbfb244ca5ba092b744",
   );
-  assert.equal(coverage.filter((c) => c.kind === "figure").length, 20);
+  assert.equal(m.numberedFigures, 20);
+  assert.equal(m.numberedTables, 55);
+  assert.equal(coverage.filter((c) => c.kind === "figure").length, m.numberedFigures);
   assert.equal(
     coverage.filter((c) => c.kind === "table" && c.number !== "notation")
       .length,
-    52,
+    m.numberedTables,
   );
-  assert.equal(coverage.length, 73);
-  assert.equal(
-    coverage.reduce((n, c) => n + (c.panels ?? 0), 0),
-    65,
-  );
+  assert.equal(coverage.length, 76);
+  assert.equal(new Set(coverage.map(c => c.id)).size, coverage.length);
+  assert.equal(new Set(coverage.map(c => c.origin.latexLabel)).size, coverage.length);
+  let panels = 0, rows = 0;
   const ids = new Set([
     "method",
     "news-comparison-daily",
@@ -77,7 +78,7 @@ test("all manuscript exhibits have a verified route, source and underlying panel
   ]);
   for (const c of coverage) {
     assert.ok(c.origin.pdfPage && c.origin.pdfPage <= m.pages);
-    assert.match(c.route, /^\/analysis\//);
+    assert.equal(c.route, `/analysis/${c.tab}?result=${c.id}`);
     if (c.kind === "figure") {
       assert.ok(
         views[c.view].every((id: string) => ids.has(id)),
@@ -85,14 +86,19 @@ test("all manuscript exhibits have a verified route, source and underlying panel
       );
       continue;
     }
-    const t = contexts[c.id] ?? payload(c.blob!);
+    const t = table(c.number);
     assert.equal(t.panels.length, c.panels, c.id);
+    assert.equal(t.panels.length, c.panelTitles?.length, c.id);
     for (const p of t.panels) {
+      panels++;
+      rows += p.rows.length;
       assert.ok(p.rows.length > 0 && p.columns.length > 1);
       assert.ok(p.rows.every((r: Cell[]) => r.length === p.columns.length));
       assert.doesNotMatch(JSON.stringify(p), /\\\\[a-zA-Z]+/);
     }
   }
+  assert.equal(panels, 76);
+  assert.equal(rows, 454);
 });
 type PrintedTable = {
   title: string;
@@ -104,7 +110,28 @@ function table(number: string): PrintedTable {
   assert.ok(entry, number);
   return contexts[entry.id] ?? payload(entry.blob!);
 }
+test("the December manuscript maps new and renumbered exhibits to their source labels", () => {
+  for (const [id, label, page, tab] of [
+    ["table-d-5", "tab:ttf-contract-gains", 108, "robustness"],
+    ["table-e-6", "tab:weekly-influence", 112, "robustness"],
+    ["figure-g-1", "fig:news-source-comparison", 116, "eda"],
+    ["table-g-1", "tab:news-source-statistics", 116, "eda"],
+    ["table-g-2", "tab:panel-reg", 117, "ols"],
+    ["table-g-3", "tab:panel-forecasts", 118, "mean-forecasting"],
+    ["figure-g-2", "fig:panel-annual-r2", 118, "mean-forecasting"],
+  ] as const) {
+    const entry = coverage.find(c => c.id === id);
+    assert.ok(entry, id);
+    assert.equal(entry.tab, tab, id);
+    assert.deepEqual(entry.origin, { latexLabel: label, pdfPage: page }, id);
+  }
+});
 test("statistical blocks retain their published headings, values and observation identities", () => {
+  for (const n of ["6.2", "6.4"]) {
+    const { columns } = table(n).panels[0];
+    assert.match(columns[2], /^Direct gap/);
+    assert.match(columns[3], /^Centred gap/);
+  }
   const [contrast, markets] = table("6.3").panels;
   assert.equal(contrast.columns[2], "95% projection interval");
   assert.equal(contrast.rows[0][2], "[-153.05, -12.79]");
@@ -112,7 +139,7 @@ test("statistical blocks retain their published headings, values and observation
   assert.deepEqual(markets.rows.map((r) => [r[0], r[2]]), [
     ["TTF", "0.843"], ["Henry Hub", "0.151"], ["NBP", "0.829"],
   ]);
-  const [point, distribution] = table("G.2").panels;
+  const [point, distribution, crossings] = table("G.3").panels;
   assert.deepEqual(point.columns, ["Method", "RMSE", "MAE", "Out-of-sample R²"]);
   assert.equal(point.rows.length, 3);
   assert.deepEqual(distribution.columns, ["Method", "Coverage (%)", "Mean width", "Interval score"]);
@@ -120,7 +147,13 @@ test("statistical blocks retain their published headings, values and observation
     ["Linear quantile regression", "75.50", "12.9197", "22.0703"],
     ["Quantile regression forest", "74.72", "11.8302", "22.1850"],
   ]);
-  const [fits] = table("G.1").panels;
+  assert.deepEqual(crossings.rows, [
+    ["None", "898", "4", "0"],
+    ["Newspaper panel", "898", "2", "0"],
+    ["All media", "898", "2", "0"],
+    ["Total", "2,694", "8", "0"],
+  ]);
+  const [fits] = table("G.2").panels;
   assert.deepEqual(fits.rows[0].filter((_, i) => i === 2 || i === 4), ["0.0734", "0.2423"]);
   assert.deepEqual(fits.rows.slice(-6)[0], ["Observations", "1,649", "", "147", ""]);
   assert.ok(fits.rows.slice(-6).every((r) => r[2] === "" && r[4] === ""));
@@ -136,6 +169,7 @@ test("statistical blocks retain their published headings, values and observation
   assert.equal(flow.panels[0].rows.length, 15);
   assert.equal(new Set(flow.panels[0].rows.map((r) => r[0])).size, 4);
   assert.match(flow.notes.join(" "), /match both endpoints/);
+  assert.match(flow.notes.join(" "), /Section 5\.9\.1/);
 });
 test("panel-specific inference, measurement units, citations and PDF locations survive transcription", () => {
   const [fit, hac] = table("7.3").panels;
@@ -144,26 +178,102 @@ test("panel-specific inference, measurement units, citations and PDF locations s
   assert.match(hac.heading!, /bandwidth sensitivity/);
   assert.match(hac.notes!.join(" "), /Only the bandwidth varies/);
   const robust = table("D.2").panels;
-  assert.match(robust[0].notes!.join(" "), /Section 5\.7\.2/);
-  assert.doesNotMatch(robust[0].notes!.join(" "), /All rows use three-session/);
-  assert.match(robust[1].notes!.join(" "), /All rows use three-session/);
+  assert.deepEqual(robust.map(p => p.rows.length), [12, 22, 6, 8, 2]);
   const welch = robust[4];
   assert.match(welch.heading!, /Unequal-variance sensitivity/);
   assert.deepEqual(welch.columns, ["Hypothesis","Ref. n","Event n","Estimate","SE","df","95% interval","p"]);
   assert.deepEqual(welch.rows.map(r => [r[3], r[4], r[7]]), [["87.49","66.50","0.2296"],["83.26","63.35","0.2300"]]);
-  assert.match(welch.notes!.join(" "), /estimated t degrees of freedom/);
   assert.match(table("D.3").panels[1].heading!, /Linear trends/);
-  assert.match(table("D.4").notes.join(" "), /EUR\/MWh.*CME SPAN.*unrounded Yahoo/);
+  assert.match(table("8.1").notes.join(" "), /confidence intervals for H1 and H2.*projection intervals for H3 and H4.*exclude zero.*three and five.*include zero.*zero and one/);
   assert.match(table("2.1").notes.join(" "), /Rogge \(2024\).*Geyer-Klingeberg and Rathgeber \(2021\)/);
   assert.match(table("4.1").panels[0].rows[0][0], /n\.d\.-e/);
   const settings = table("C.1");
-  assert.match(settings.notes.join(" "), /Equation \(21\)\. Appendix A/);
+  assert.doesNotMatch(JSON.stringify(settings), /Equation \(21\)/);
   assert.match(settings.panels[0].rows.flat().join(" "), /\{0\.1, 0\.5, 0\.9, 1\.0\}/);
   assert.match(table("6.1").notes.join(" "), /Section 5\.7\.2/);
-  assert.match(table("E.4").notes.join(" "), /Section 5\.6/);
-  assert.equal(coverage.find((c) => c.id === "table-a-6")?.origin.pdfPage, 102);
+  assert.match(table("E.4").notes.join(" "), /break date of 24 February 2022.*on or after 7 March.*2018–2021 means/);
+  assert.equal(coverage.find((c) => c.id === "table-a-6")?.origin.pdfPage, 100);
   for (const c of coverage.filter((c) => c.kind === "table"))
     assert.doesNotMatch(JSON.stringify(table(c.number)), /ref_yahoo_|app:supporting-data|eq:elastic|sec:|Table Table|enlargethispage/);
+});
+test("source coverage distinguishes outlet days, affected forecasts and news shares", () => {
+  const [outlets, joint] = table("A.3").panels;
+  assert.equal(outlets.rows.length, 6);
+  assert.deepEqual(joint.rows, [
+    ["2018–2024", "All 12 outlets on 398 days"],
+    ["2022", "Eight outlets on 357 days and seven on the remaining eight days"],
+  ]);
+  const [, origins] = table("A.5").panels;
+  assert.match(origins.columns[0], /898/);
+  assert.deepEqual(origins.rows, [
+    ["Interpolation", "4", "3", "2", "5"],
+    ["Adjustment for incomplete coverage", "574", "0", "0", "574"],
+  ]);
+  assert.match(table("A.7").panels[0].rows.at(-1)![3], /3\.819 CNY\/m³ does not imply a 381\.9% return/);
+  const [shares, correlations] = table("G.1").panels;
+  assert.deepEqual(shares.rows, [
+    ["Newspaper panel", "3,513,346", "53,134", "1.5123", "27.7607"],
+    ["All media", "959,716,007", "13,002,709", "1.3548", "14.5017"],
+  ]);
+  assert.deepEqual(correlations.rows, [["Between sources", "0.9779", "0.5476", "0.9929", "0.9221"]]);
+});
+test("D.5 reconciles compounded abnormal gains with the three contract treatments", () => {
+  const [daily, gains] = table("D.5").panels;
+  assert.equal(daily.rows.length, 4);
+  assert.match(daily.notes!.join(" "), /\+1\.3595/);
+  assert.match(gains.columns[2], /Compounded abnormal gain \(%\)/);
+  assert.match(gains.rows[0][0], /Equation \(20\)/);
+  const prices = records("roll-prices");
+  const change = prices.find(r => r.Date === "2022-02-28")!;
+  assert.equal((100 * (Number(change.April_return) - Number(change.AuditedReturn))).toFixed(4), "1.3595");
+  const observed = 100 * (Number(prices.at(-1)!.Yahoo_Close) / Number(prices[0].Yahoo_Close) - 1);
+  assert.equal(observed.toFixed(2), "155.60");
+  assert.equal(table("6.6").panels[0].rows[2][2], observed.toFixed(2));
+  const estimates = records("roll-returns").filter(r => r.metric === "H1 TTF" && r.HAC_bandwidth_sessions === 3);
+  assert.deepEqual(gains.rows.map(r => r.slice(1)), [
+    ["87.49", "139.86"], ["88.85", "143.14"], ["88.12", "141.39"],
+  ]);
+  for (const [i, treatment] of ["Original Yahoo", "Single-roll replacement", "Fixed April event"].entries()) {
+    const r = estimates.find(r => r["Contract treatment"] === treatment)!;
+    const car = Number(r.estimate_log_pp), gain = 100 * Math.expm1(car / 100);
+    assert.deepEqual(gains.rows[i].slice(1), [car.toFixed(2), gain.toFixed(2)]);
+    assert.equal(Number(r.compounded_percent).toFixed(2), gain.toFixed(2));
+  }
+});
+test("E.1 and E.3 use decimal logarithms while E.6 reports omitted-sample estimates in log pp", () => {
+  for (const [n, count] of [["E.1", 18], ["E.3", 19]] as const) {
+    const t = table(n);
+    assert.match(t.title, /decimal log units/);
+    assert.equal(t.panels[0].rows.length, count);
+    assert.match(JSON.stringify(t), /relative to January/);
+  }
+  const [influence] = table("E.6").panels;
+  assert.deepEqual(influence.rows[0], ["HDD range (log pp)", "-0.2569 to -0.1974", "-0.3192 to -0.1870"]);
+  const hdd = records("influence-summary").filter(r => r.term === "HDD_L1");
+  for (const [i, kind] of ["leave_one_week", "leave_one_quarter"].entries()) {
+    const r = hdd.find(r => r.kind === kind)!;
+    assert.ok(influence.columns[i + 1].includes(`${r.refits} checks`));
+    const range = [r.min_estimate, r.max_estimate].map(x => Number(x).toFixed(4));
+    assert.equal(influence.rows[0][i + 1], range.join(" to "));
+  }
+});
+test("paired forecast comparisons retain 56-day intervals and generation sensitivity", () => {
+  const [loss, paired] = table("F.1").panels;
+  assert.equal(loss.rows.length, 7);
+  assert.match(paired.heading!, /56-day HAC/);
+  assert.deepEqual(paired.rows, [
+    ["Historical quantiles", "[0.9347, 2.3345]"],
+    ["Forest without news", "[0.1804, 0.7527]"],
+  ]);
+  const [, , improvement, generation] = table("F.4").panels;
+  assert.deepEqual(improvement.rows, [
+    ["Historical quantiles", "2.0039", "8.47", "[0.9811, 3.0268]", "[1.0879, 2.9199]"],
+    ["Forest without news", "0.5874", "2.64", "[0.1068, 1.0681]", "[0.1552, 1.0197]"],
+  ]);
+  assert.deepEqual(generation.rows, [
+    ["Wind and B11", "22.0107", "74.94", "68.06"],
+    ["Neither", "21.6414", "75.84", "67.13"],
+  ]);
 });
 test("raw source URLs and the saved EDA validation retain their release fingerprints", () => {
   const sources = read("sources.json");

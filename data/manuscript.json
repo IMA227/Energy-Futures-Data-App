@@ -1,10 +1,10 @@
 {
   "title": "The Russian Invasion of Ukraine and European Energy Futures Prices: Event-Study Evidence from Gas and Oil Markets, 2018–2024",
-  "sha256": "cd9a546e9da2481c89371803bb46616c97487fd5877f1965cc6eeede31225acc",
-  "texSha256": "f11c7243ca584896d1c443be801fbaa70efedb64eb94c9f355fa7079502b78ea",
-  "pages": 123,
+  "sha256": "27c962cbd38a9fbfee0449e3317d47a54ee3e1a89407efbfb244ca5ba092b744",
+  "texSha256": "d06a68260b2675ee26de1c7511c32a5a09e67ebf867383d8882088f7ea522af5",
+  "pages": 118,
   "numberedFigures": 20,
-  "numberedTables": 52,
+  "numberedTables": 55,
   "additionalTables": [
     "Abbreviations and notation"
   ],
@@ -12,5 +12,5 @@
     "University logo on title page",
     "Author declaration"
   ],
-  "verifiedOn": "2026-12-08"
+  "verifiedOn": "2026-12-17"
 }

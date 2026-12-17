@@ -1,4 +1,4 @@
-import type { Frame, Row, Cell } from "./types";
+import { columnTitle, type Frame, type Row, type Cell } from "./types";
 const iso = /^\d{4}-\d{2}-\d{2}$/;
 function save(blob: Blob, name: string) {
   const url = URL.createObjectURL(blob);
@@ -55,6 +55,10 @@ export async function createDownload(
     metadata["Field units"] = Object.entries(fieldUnits)
       .map(([k, u]) => k + " = " + u)
       .join(" | ");
+  if (frame.units && new Set(Object.values(fieldUnits)).size > 1)
+    metadata.Unit = "See field units";
+  if (frame.columns.includes("compounded_percent"))
+    metadata.compounded_percent = columnTitle(frame, "compounded_percent");
   if (frame.sha256) metadata["SHA-256"] = frame.sha256;
   if (frame.verifiedOn) metadata["Verification date"] = frame.verifiedOn;
   if (format === "csv") {

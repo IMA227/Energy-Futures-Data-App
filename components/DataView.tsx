@@ -14,7 +14,7 @@ import { exportRows } from "@/lib/export";
 import { chartRange, inChartRange } from "@/lib/chart-presentation";
 import HorizonControls from "./HorizonControls";
 import { accuracyMeasures, forecastView, rawQuantiles } from "@/lib/forecast-view";
-import { prettify, type Frame, type Cell } from "@/lib/types";
+import { columnTitle, prettify, type Frame, type Cell } from "@/lib/types";
 const Plot = dynamic(() => import("./Plot"), {
   ssr: false,
   loading: () => (
@@ -477,7 +477,7 @@ export default function DataView({
                           setPage(0);
                         }}
                       >
-                        {prettify(name)}{" "}
+                        {columnTitle(frame, name)}{" "}
                         {sort.key === i ? (sort.sign === 1 ? "↑" : "↓") : "↕"}
                       </button>
                     </th>
@@ -528,7 +528,7 @@ export default function DataView({
         </>
       )}
       <div className="caption">
-        {frame.unit && <strong>{frame.unit}. </strong>}
+        {frame.unit && !(frame.units && (mode === "table" || frame.note)) && <strong>{frame.unit}. </strong>}
         {frame.note}
         {filters.model && ds.includes("Specification detail") && (
           <span> {filtered[0]?.[ds.indexOf("Specification detail")]}</span>

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { gunzipSync } from "node:zlib";
+import { strFromU8, unzipSync } from "fflate";
 import { chartData, visibleObservations } from "../lib/chart-data";
 import { createDownload } from "../lib/export";
 import {
@@ -9,7 +10,7 @@ import {
   forecastView,
   rawQuantiles,
 } from "../lib/forecast-view";
-import type { Cell, Frame, Result, Row } from "../lib/types";
+import { columnTitle, type Cell, type Frame, type Result, type Row } from "../lib/types";
 
 const release: Result[] = JSON.parse(readFileSync("data/results.json", "utf8"));
 function frame(id: string): Frame {
@@ -199,4 +200,20 @@ test("field-specific export units take precedence and describe only exported col
   ).blob.text();
   assert.match(csv, /RMSE = decimal log return/);
   assert.doesNotMatch(csv, /MAE = /);
+});
+
+test("calibration tables and downloads distinguish observed coverage from scores", async () => {
+  const f = frame("calibration");
+  assert.match(columnTitle(f, "coverage_pct"), /\(%\)$/);
+  assert.match(columnTitle(f, "interval_score"), /\(log pp\)$/);
+  const observations = f.rows.slice(0, 1);
+  const csv = await createDownload("csv", f, observations, "First row");
+  const book = await createDownload("xlsx", f, observations, "First row");
+  const files = unzipSync(new Uint8Array(await book.blob.arrayBuffer()));
+  const metadata = strFromU8(files["xl/sharedStrings.xml"] ?? files["xl/worksheets/sheet2.xml"]);
+  for (const text of [await csv.blob.text(), metadata]) {
+    assert.match(text, /coverage_pct = % of observed returns/);
+    assert.match(text, /interval_score = log percentage points/);
+    assert.match(text, /mean_width = log percentage points/);
+  }
 });
