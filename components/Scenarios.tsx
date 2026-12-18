@@ -1,4 +1,5 @@
 "use client";
+import ChartChoices from "./ChartChoices";
 import ForecastStages from "./ForecastStages";
 import { useMemo, useRef, useState } from "react";
 import { intervalScore, didChange } from "@/lib/analytics";
@@ -363,16 +364,27 @@ const dailyTerms: Record<string, string> = {
   Hydro1000: "1,000 GWh/day of B11 hydropower",
   NewsAllMediaShare: "1 percentage point of all-media news attention",
 };
+const regressionChoices = [
+  ["weekly", "Weekly adjustment"],
+  ["daily", "Daily fundamentals"],
+  ["news", "Daily + news"],
+] as const;
+const hypothesisChoices = [
+  ["hac-h1", "H1 · TTF CAR"],
+  ["hac-h2", "H2 · TTF–Henry Hub"],
+] as const;
 function Fitted({
   hac,
-  specification = "weekly",
+  specification,
   onResetSpecification,
 }: {
   hac: boolean;
-  specification?: string;
-  onResetSpecification?: () => void;
+  specification: string;
+  onResetSpecification: () => void;
 }) {
   const weekly = specification === "weekly";
+  const news = specification === "news";
+  const h2 = specification === "hac-h2";
   const terms = weekly ? physicalTerms : dailyTerms;
   const model = weekly
     ? "weekly_main"
@@ -381,7 +393,7 @@ function Fitted({
       : "DAll";
   const { frame, error, retry } = useFrame(
     hac
-      ? "hac-h1"
+      ? specification
       : weekly
         ? "weekly-coefs"
         : specification === "daily"
@@ -390,15 +402,15 @@ function Fitted({
   );
   const [factor, setFactor] = useState(""),
     [delta, setDelta] = useState(1),
-    [band, setBand] = useState(3),
+    [band, setBand] = useState("3"),
     [ref, setRef] = useState("main");
   const view = useRef<DataViewHandle>(null);
   const resetInputs = () => {
     setFactor("");
     setDelta(1);
-    setBand(3);
+    setBand("3");
     setRef("main");
-    onResetSpecification?.();
+    onResetSpecification();
   };
   if (!frame) return <Notice error={error} retry={retry} />;
   const col = (s: string) => frame.columns.indexOf(s);
@@ -409,26 +421,28 @@ function Fitted({
   );
   if (!base.length)
     return <Notice error="The specified verified model is unavailable." />;
-  const term = factor || String(base[0][col("term")]);
+  const term = hac ? "" : factor || (news ? "NewsAllMediaShare" : String(base[0][col("term")]));
   const r = hac
-    ? base.find((r) => r[col("HAC_bandwidth_sessions")] === band)
+    ? base.find((r) => String(r[col("HAC_bandwidth_sessions")]) === band)
     : base.find((r) => r[col("term")] === term);
   if (!r) return <Notice error="The selected specification is unavailable." />;
   const est = Number(r[col(hac ? "estimate_log_pp" : "coefficient")]),
     lo = Number(r[col("CI_low_log_pp")]),
     hi = Number(r[col("CI_high_log_pp")]);
   const note = hac
-    ? "Reported interval for the same eight-session CAR, using the selected reference and session bandwidth."
+    ? (h2 ? "TTF CAR minus Henry Hub CAR over eight matched sessions." : "Eight-session TTF CAR.") +
+      " Changing the bandwidth keeps the estimate fixed for this reference."
     : weekly
-      ? "Conditional change in the following week’s TTF return, in log percentage points, holding the other regressors and month effect fixed. This is an explanatory model, with the physical predictor lagged one week."
-      : "Conditional change in the daily TTF log return, holding the remaining regressors and month effect fixed. Same-day news may include reporting after the market close.";
+      ? "Conditional change in the following week’s TTF return, holding the other regressors and month effect fixed. The physical predictor is lagged one week."
+      : "Conditional change in the daily TTF log return, holding the other regressors and month effect fixed." +
+        (news ? " Same-day all-media news may include reporting after the market close." : "");
   const form: Frame = {
     ...frame,
     title: hac
-      ? "Reported HAC interval"
+      ? h2 ? "H2 · Matched TTF–Henry Hub HAC interval" : "H1 · TTF CAR HAC interval"
       : weekly
         ? "Weekly predictor scenario"
-        : "Daily predictor scenario",
+        : news ? "Daily predictor scenario with all-media news" : "Daily predictor scenario",
     unit: "log percentage points",
     kind: hac
       ? "Reported sensitivity analysis"
@@ -438,8 +452,8 @@ function Fitted({
     source:
       frame.source +
       (hac
-        ? " · bandwidth " + band + " · " + ref
-        : " · " + model + " · " + term + " · change = " + delta),
+        ? " · " + specification + " · bandwidth " + band + " · " + ref
+        : " · " + model + " · " + term + " · " + terms[term] + " · change = " + delta),
     columns: hac
       ? frame.columns
       : ["Input change (model increments)", "Implied change (log pp)"],
@@ -465,10 +479,10 @@ function Fitted({
             ? "How much does the bandwidth matter?"
             : weekly
               ? "Change one lagged physical predictor"
-              : "Change one daily predictor"}
+              : news ? "Daily fundamentals and all-media news" : "Change one daily predictor"}
         </h3>
         {hac ? (
-          <div className="controls">
+          <>
             <label>
               Estimation reference
               <select value={ref} onChange={(e) => setRef(e.target.value)}>
@@ -481,22 +495,17 @@ function Fitted({
                 ))}
               </select>
             </label>
-            <label>
-              HAC bandwidth
-              <select
-                value={band}
-                onChange={(e) => setBand(Number(e.target.value))}
-              >
-                {base
-                  .map((r) => Number(r[col("HAC_bandwidth_sessions")]))
-                  .map((b) => (
-                    <option key={b} value={b}>
-                      {b} sessions
-                    </option>
-                  ))}
-              </select>
-            </label>
-          </div>
+            <ChartChoices
+              label="HAC bandwidth"
+              controls="fitted-figure"
+              value={band}
+              onChange={setBand}
+              options={base.map(row => {
+                const count = String(row[col("HAC_bandwidth_sessions")]);
+                return [count, count + (count === "1" ? " session" : " sessions")];
+              })}
+            />
+          </>
         ) : (
           <>
             <label>
@@ -547,10 +556,10 @@ function Fitted({
           className="text-button"
           onClick={() => view.current?.resetView()}
         >
-          Reset scenario ↺
+          {hac ? "Reset view" : "Reset scenario"} ↺
         </button>
       </div>
-      <details className="method-figure" open>
+      <details className="method-figure" id="fitted-figure" key={[specification, ref, band, term].join("/")} open>
         <summary>{hac ? "Interval chart and data" : "Scenario chart and data"}</summary>
         <DataView ref={view} frame={form} onReset={resetInputs} compact hideTitle />
       </details>
@@ -558,7 +567,9 @@ function Fitted({
   );
 }
 export default function Scenario({ tab }: { tab: string }) {
-  const [specification, select] = useState("weekly");
+  const hac = tab === "robustness";
+  const initial = hac ? "hac-h1" : "weekly";
+  const [specification, select] = useState<string>(initial);
   if (tab === "event-study" || tab === "mean-forecasting" || tab === "quantile-forecasting")
     return (
       <>
@@ -569,30 +580,25 @@ export default function Scenario({ tab }: { tab: string }) {
         </details>
       </>
     );
-  if (tab === "ols")
+  if (tab === "ols" || hac)
     return (
       <>
-        <label>
-          Regression illustration
-          <select
-            value={specification}
-            onChange={(e) => select(e.target.value)}
-          >
-            <option value="weekly">Weekly physical adjustment</option>
-            <option value="daily">Daily fundamentals</option>
-            <option value="news">
-              Daily physical conditions and all-media news
-            </option>
-          </select>
-        </label>
-        <Fitted
-          key={specification}
-          hac={false}
-          specification={specification}
-          onResetSpecification={() => select("weekly")}
+        <ChartChoices
+          label={hac ? "Hypothesis" : "Regression illustration"}
+          options={hac ? hypothesisChoices : regressionChoices}
+          value={specification}
+          controls="fitted-chart"
+          onChange={select}
         />
+        <div id="fitted-chart">
+          <Fitted
+            key={hac ? "hac" : specification}
+            hac={hac}
+            specification={specification}
+            onResetSpecification={() => select(initial)}
+          />
+        </div>
       </>
     );
-  if (tab === "robustness") return <Fitted hac />;
   return <Educational key={tab} tab={tab} />;
 }

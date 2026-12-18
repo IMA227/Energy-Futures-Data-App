@@ -5,6 +5,9 @@ import { marketFrame, summaryFrame } from "@/lib/analytics";
 import { useFrame } from "./useFrame";
 import { Notice } from "./FramePanel";
 import DataView from "./DataView";
+import ChartChoices from "./ChartChoices";
+
+const priceChoices = representations.map(name => [name, name] as const);
 export default function Exploration({
   id,
   hero = false,
@@ -67,18 +70,12 @@ export default function Exploration({
   return (
     <>
       <div className={hero ? "sr-only" : "eda-slice"}>
+        {!hero && s.group === "Energy futures" && (
+          <ChartChoices label="Price or return" options={priceChoices}
+            value={rep} onChange={setRep} controls="market-observations" />
+        )}
         {!hero && (
           <div className="controls">
-            {s.group === "Energy futures" && (
-              <label>
-                Price or return
-                <select value={rep} onChange={(e) => setRep(e.target.value)}>
-                  {representations.map((n) => (
-                    <option key={n}>{n}</option>
-                  ))}
-                </select>
-              </label>
-            )}
             <label>
               Analysis
               <select value={freq} onChange={(e) => setFreq(e.target.value)}>
@@ -114,13 +111,15 @@ export default function Exploration({
           </div>
         )}
       </div>
-      <DataView
-        key={[id, rep, freq, start, end].join("-")}
-        onReset={resetSelection}
-        frame={resolved}
-        compact={hero}
-        externalDateRange={!hero}
-      />
+      <div id={hero ? undefined : "market-observations"}>
+        <DataView
+          key={[id, rep, freq, start, end].join("-")}
+          onReset={resetSelection}
+          frame={resolved}
+          compact={hero}
+          externalDateRange={!hero}
+        />
+      </div>
     </>
   );
 }

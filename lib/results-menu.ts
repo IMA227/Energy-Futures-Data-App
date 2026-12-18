@@ -1,5 +1,5 @@
 import { datasets } from "./eda";
-import type { Coverage, Result } from "./types";
+import type { Coverage, Frame, Result } from "./types";
 import { figureViews } from "./research";
 
 export type Item = Pick<Result, "id" | "title" | "group">;
@@ -96,6 +96,71 @@ const labels: Record<string, string> = {
   "figure-d-1": "Pre-event gaps and indexed prices · Figure D.1",
   "figure-6-6": "Volatility-normalised comparisons and counts · Figure 6.6",
 };
+
+export const chartChoices: Record<string, { label: string; options: [string, string][] }> = {
+  "event-study": {
+    label: "Event study",
+    options: [["event-paths", "Return paths"], ["figure-5-1", "Event calendar"]],
+  },
+  benchmarks: {
+    label: "Matched comparisons",
+    options: [
+      ["figure-6-2", "TTF–Henry Hub"], ["pair-paths", "Market paths"], ["pair-estimates", "Pair estimates"],
+      ["joint-contrasts", "All contrasts"], ["common-three", "H3 components"], ["common-four", "H4 components"],
+    ],
+  },
+  did: {
+    label: "Comparison window",
+    options: [
+      ["figure-d-1", "Pre-event"], ["did-estimates", "Short [0, +7]"],
+      ["30", "Extended [0, +30]"], ["all", "Both windows"], ["pretrend-tests", "Pretrend tests"],
+    ],
+  },
+  ols: {
+    label: "Regression results",
+    options: [["daily-coefs", "Daily coefficients"], ["weekly-coefs", "Weekly coefficients"],
+      ["news-models-coefs", "News coefficients"]],
+  },
+};
+
+export const hypothesisResults: Record<string, string> = {
+  H1: "event-estimates", H2: "joint-contrasts", H3: "joint-contrasts", H4: "joint-contrasts", H5: "figure-7-1",
+};
+
+const contrasts: Record<string, [string, string]> = {
+  H2: ["Matched TTF minus Henry Hub CAR", "Paired 95% HAC intervals use matched TTF and Henry Hub returns."],
+  H3: ["Difference in absolute CAR gaps", "The TTF–NBP gap minus the TTF–Henry Hub gap uses the same three-market sample. Limits show joint 95% projection intervals."],
+  H4: ["Difference in absolute cumulative gaps", "The Brent–WTI gap minus the TTF–Henry Hub gap uses direct returns on a common four-market sample. The joint 95% projection interval is independent of the reference period."],
+};
+
+export function evidenceSlice(parent: string, hypothesis?: string, window?: string) {
+  if (parent === "joint-contrasts" && hypothesis && Object.hasOwn(contrasts, hypothesis)) return hypothesis;
+  if (parent === "did-estimates" && (window === "30" || window === "all")) return window;
+  return "";
+}
+
+export function selectedEvidence(source: Frame, slice: string): Frame {
+  const frame = { ...source, filters: [], defaults: {} };
+  if (source.id === "did-estimates") {
+    if (slice === "all") return {
+      ...frame, chart: frame.chart && { ...frame.chart, series: "post_endpoint" },
+      note: "Endpoints +7 and +30 denote the short and extended windows. " + frame.note,
+    };
+    const endpoint = slice === "30" ? 30 : 7;
+    const col = source.columns.indexOf("post_endpoint");
+    return {
+      ...frame, title: `Change in mean daily return gap · [0, +${endpoint}]`,
+      rows: frame.rows.filter(row => Number(row[col]) === endpoint),
+    };
+  }
+  if (!slice) return frame;
+  const [title, note] = contrasts[slice];
+  const col = source.columns.indexOf("hypothesis");
+  return {
+    ...frame, title: slice + " · " + title, note,
+    rows: frame.rows.filter(row => row[col] === slice),
+  };
+}
 
 const presets: Record<string, string> = {
   "figure-2-1": "raw-ttf",

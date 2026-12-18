@@ -259,6 +259,61 @@ test("Figure 6.2 keeps original daily sessions and exposes the same endpoint fie
   assert.match(contents, /Centred cumulative difference: 83\.26 log pp/);
 });
 
+function comparisonChart({ result, columns, records }: ReturnType<typeof release>) {
+  const frame: Frame = {
+    ...result, source: result.sources[0].path, columns,
+    rows: records.map(r => columns.map(c => r[c])),
+    chart: { x: result.x!, ys: result.ys, type: result.chart === "bar" ? "bar" : "line" },
+  };
+  const plot = chartData(frame, frame.rows)!;
+  const base = {
+    xAxis: { data: plot.categories }, yAxis: { scale: true }, textStyle: { color: "#222" },
+    grid: {}, dataZoom: [], tooltip: { trigger: "axis" },
+    series: plot.series.map(s => ({ name: s.name, data: s.values })),
+  };
+  return { base, options: eventChartOptions(frame, plot, base) };
+}
+
+test("the 16 single-bandwidth HAC views share a scale that contains zero and both limits", () => {
+  const scales = new Set<string>();
+  for (const id of ["hac-h1", "hac-h2"]) {
+    const source = release(id);
+    assert.equal(source.records.length, 8);
+    for (const record of source.records) {
+      const { options } = comparisonChart({ ...source, records: [record] });
+      const { min, max } = options.xAxis as { min: number; max: number };
+      scales.add(min + "/" + max);
+      assert.ok(min < Math.min(0, Number(record.CI_low_log_pp)));
+      assert.ok(max > Math.max(0, Number(record.CI_high_log_pp)));
+    }
+    const wider = { ...source.records[0], CI_low_log_pp: -350, CI_high_log_pp: 450 };
+    const { options } = comparisonChart({ ...source, records: [wider] });
+    const axis = options.xAxis as { min: number; max: number };
+    assert.ok(axis.min < wider.CI_low_log_pp && axis.max > wider.CI_high_log_pp);
+  }
+  assert.equal(scales.size, 1);
+});
+
+test("comparison bars include zero and shorten only the axis labels", () => {
+  for (const id of ["joint-contrasts", "did-estimates"]) {
+    const source = release(id);
+    const joint = id === "joint-contrasts";
+    const records = joint ? source.records : source.records.filter(r => r.post_endpoint === 7);
+    const { base, options } = comparisonChart({ ...source, records });
+    const x = options.xAxis as { data: string[]; axisLabel: { interval: number; formatter: (v: string) => string } };
+    const y = options.yAxis as { name: string; scale: boolean };
+    assert.equal(y.scale, false);
+    assert.match(y.name, joint ? /log pp\)/ : /log pp\/session/);
+    assert.equal(x.axisLabel.interval, 0);
+    assert.deepEqual(x.data, records.map(r => r[source.result.x!]));
+    assert.deepEqual(x.data.map(x.axisLabel.formatter), joint
+      ? ["H2\nOriginal", "H3\nOriginal", "H2\nLonger", "H3\nLonger", "H4\nDirect"]
+      : ["TTF −\nHenry Hub", "TTF −\nNBP", "TTF −\nJKM", "Brent −\nWTI"]);
+    assert.deepEqual(options.series, base.series);
+    assert.deepEqual(options.tooltip, base.tooltip);
+  }
+});
+
 test("Welch sensitivity uses two-sided inference on the original samples", () => {
   const { records } = release("welch-event");
   assert.deepEqual(records.map(r => [r.hypothesis,r.reference_n,r.event_n]), [["H1",216,8],["H2",214,8]]);

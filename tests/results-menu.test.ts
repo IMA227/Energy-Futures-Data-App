@@ -2,15 +2,90 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
-import { families, resultMenu } from "../lib/results-menu";
+import { chartData, visibleObservations } from "../lib/chart-data";
+import { chartChoices, evidenceSlice, families, hypothesisResults, resultMenu, selectedEvidence } from "../lib/results-menu";
 import { tabs } from "../lib/research";
-import type { Coverage, Result } from "../lib/types";
+import type { Coverage, Frame, Result } from "../lib/types";
 
 const read = (file: string) => JSON.parse(readFileSync("data/" + file + ".json", "utf8"));
 const releases: Result[] = read("results");
 const coverage: Coverage[] = read("coverage");
 const menuFor = (id: string) => resultMenu(id,
   releases.filter(r => r.tab === id), coverage.filter(c => c.tab === id));
+
+function evidenceFrame(id: string): Frame & { id: string } {
+  const result = releases.find(r => r.id === id);
+  assert.ok(result?.x && result.chart === "bar");
+  const { columns, rows } = JSON.parse(gunzipSync(readFileSync("data/releases/" + result.blob.file)).toString());
+  return {
+    ...result, columns, rows, defaults: result.default, sha256: result.blob.sha256,
+    source: result.sources.map(s => s.path).join(" | "),
+    chart: { x: result.x, ys: result.ys, series: result.series, type: result.chart },
+  };
+}
+
+test("chart choices and hypothesis links cover each main findings menu without duplicate actions", () => {
+  for (const id of ["event-study", "benchmarks", "did", "ols"]) assert.ok(chartChoices[id], id);
+  for (const key of ["did-estimates", "30", "all"]) assert.ok(chartChoices.did.options.some(([id]) => id === key));
+  for (const { id, hypotheses } of tabs.filter(tab => chartChoices[tab.id])) {
+    const options = chartChoices[id].options;
+    const keys = options.map(([key]) => key);
+    assert.equal(new Set(keys).size, options.length, id);
+    assert.equal(new Set(options.map(([, label]) => label)).size, options.length, id);
+    const choices = keys.map(key => id === "did" && ["30", "all"].includes(key) ? "did-estimates" : key);
+    const links = hypotheses.map(h => hypothesisResults[h]);
+    const main = menuFor(id).groups[0].entries.map(item => item.id);
+    assert.deepEqual(new Set([...choices, ...links]), new Set(main), id);
+  }
+});
+
+test("H2–H4 select only their prescribed contrast rows and all restores the five estimates", () => {
+  const source = evidenceFrame("joint-contrasts");
+  const hypothesis = source.columns.indexOf("hypothesis");
+  for (const [key, count] of [["H2", 2], ["H3", 2], ["H4", 1], ["", 5]] as const) {
+    const slice = evidenceSlice(source.id, key);
+    assert.equal(slice, key);
+    const view = selectedEvidence(source, slice);
+    assert.equal(view.rows.length, count);
+    assert.deepEqual(view.rows, source.rows.filter(row => !key || row[hypothesis] === key));
+    const plot = chartData(view, view.rows)!;
+    assert.equal(plot.categories.length, count);
+    assert.deepEqual(plot.series.map(s => s.values),
+      ["estimate_log_pp", "CI_low_log_pp", "CI_high_log_pp"].map(k => view.rows.map(r => r[source.columns.indexOf(k)])));
+  }
+  assert.equal(evidenceSlice(source.id, "H1", "30"), "");
+  assert.equal(evidenceSlice("pair-estimates", "H2"), "");
+});
+
+test("DiD switches windows without losing a market pair, coefficient or interval", () => {
+  const source = evidenceFrame("did-estimates");
+  const pair = source.columns.indexOf("pair"), endpoint = source.columns.indexOf("post_endpoint");
+  assert.deepEqual(source.defaults, { post_endpoint: "7" });
+  for (const window of ["7", "30", "all"]) {
+    const slice = evidenceSlice(source.id, undefined, window);
+    assert.equal(slice, window === "7" ? "" : window);
+    const view = selectedEvidence(source, slice);
+    assert.deepEqual(view.defaults, {});
+    assert.deepEqual(view.filters, []);
+    assert.equal(view.rows.length, window === "all" ? 8 : 4);
+    assert.deepEqual(view.rows, source.rows.filter(row => window === "all" || String(row[endpoint]) === window));
+    const plot = chartData(view, view.rows)!;
+    assert.deepEqual(plot.categories, ["TTF_HenryHub", "TTF_NBP", "TTF_JKM", "Brent_WTI"]);
+    assert.equal(plot.series.length, window === "all" ? 6 : 3);
+    for (const [i, row] of view.rows.entries()) {
+      const x = plot.categories.indexOf(String(row[pair]));
+      assert.deepEqual(plot.rowKeys[i].map(key => plot.series.find(s => s.name === key)!.values[x]),
+        ["coefficient", "CI_low", "CI_high"].map(k => row[source.columns.indexOf(k)]));
+    }
+    if (window === "all") {
+      assert.equal(view.chart?.series, "post_endpoint");
+      const short = view.rows.findIndex(row => row[endpoint] === 7);
+      assert.deepEqual(visibleObservations(view, view.rows, plot, null, plot.rowKeys[short]),
+        source.rows.filter(row => row[endpoint] === 30));
+    }
+  }
+  assert.equal(evidenceSlice(source.id, "H4", "31"), "");
+});
 
 test("every exhibit, table panel, source and old result link opens in a visible category", () => {
   let figures = 0, tables = 0, panels = 0;

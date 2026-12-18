@@ -278,6 +278,10 @@ function distribution(frame: Frame, data: PlotData, base: Base) {
 
 function bandwidth(frame: Frame, data: PlotData, base: Base) {
   const compare = frame.id === "inference-comparison";
+  // The method panel passes only the selected interval. Keep zero and the
+  // estimate stationary across bandwidth changes, expanding for wider releases.
+  const single = !compare && frame.rows.length === 1;
+  const limits = single ? data.series.flatMap(s => s.values).filter((v): v is number => v !== null) : [];
   const isWelch = (q: number) => compare && data.categories[q] === "Welch";
   const series = data.series.map((s, i) => {
     const colourForRow = (q: number) =>
@@ -341,6 +345,11 @@ function bandwidth(frame: Frame, data: PlotData, base: Base) {
   return {
     xAxis: {
       ...base.yAxis,
+      ...(single ? {
+        min: Math.min(-100, 50 * Math.floor((Math.min(...limits) - 5) / 50)),
+        max: Math.max(250, 50 * Math.ceil((Math.max(...limits) + 5) / 50)),
+        nameTextStyle: { align: "center", color: base.textStyle.color, fontSize: 10 },
+      } : {}),
       name: compare ? "Estimate and 95% interval (log pp)" : "Estimate and 95% HAC interval (log pp)",
       nameLocation: "middle",
       nameGap: 28,
@@ -464,6 +473,30 @@ function referencePaths(frame: Frame, data: PlotData, base: Base) {
   return { series };
 }
 
+function comparisonBars(frame: Frame, base: Base) {
+  const joint = frame.id === "joint-contrasts";
+  const label = (value: string) => {
+    if (!joint) return prettify(value).replace("–", " −\n");
+    const [hypothesis, reference] = value.split(" · ");
+    const short = reference === "original reference" ? "Original"
+      : reference === "longer reference" ? "Longer"
+      : reference === "reference independent" ? "Direct" : reference;
+    return short ? hypothesis + "\n" + short : hypothesis;
+  };
+  return {
+    xAxis: {
+      ...base.xAxis,
+      name: joint ? "Hypothesis and reference" : "Target minus comparator",
+      nameGap: 39,
+      axisLabel: { color: base.textStyle.color, interval: 0, fontSize: 10, lineHeight: 12, formatter: label },
+    },
+    yAxis: {
+      ...base.yAxis, scale: false,
+      name: joint ? "Contrast and 95% limits (log pp)" : "Change in return gap (log pp/session)",
+    },
+  };
+}
+
 function benchmarkPaths(frame: Frame, data: PlotData, base: Base) {
   const session = frame.columns.indexOf("EventTime");
   const date = frame.columns.indexOf("Date");
@@ -506,6 +539,8 @@ export function eventChartOptions(
   option: EChartsCoreOption,
 ): EChartsCoreOption {
   const base = option as unknown as Base;
+  if (frame.id === "joint-contrasts" || frame.id === "did-estimates")
+    return { ...option, ...comparisonBars(frame, base) };
   if (frame.id === "ttf-hh-horizon" || frame.id === "ttf-hh-daily")
     return { ...option, ...benchmarkPaths(frame, data, base) };
   if (

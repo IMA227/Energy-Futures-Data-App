@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { tabs, HYPOTHESES } from "@/lib/research";
+import { tabs } from "@/lib/research";
 import { coverage, results } from "@/lib/results";
 import Scenario from "@/components/Scenarios";
 import Workbench from "@/components/Workbench";
@@ -29,7 +29,7 @@ export default async function Analysis({
   searchParams,
 }: {
   params: Promise<{ tab: string }>;
-  searchParams: Promise<{ result?: string; hypothesis?: string; panel?: string }>;
+  searchParams: Promise<{ result?: string; hypothesis?: string; panel?: string; window?: string }>;
 }) {
   const { tab } = await params;
   const info = tabs.find((t) => t.id === tab);
@@ -77,22 +77,6 @@ export default async function Analysis({
         <section className="stage question">
           <span className="eyebrow">Research question</span>
           <h2>{info.question}</h2>
-          {info.hypotheses.map((h) => (
-            <p className="hypothesis" key={h}>
-              <b>{h}</b>
-              <span>
-                {h === "H1" ? (
-                  <>
-                    TTF has a positive CAR (<i>C</i>
-                    <sub>TTF</sub> &gt; 0) over the primary event window, using
-                    its own valid estimation and event intervals.
-                  </>
-                ) : (
-                  HYPOTHESES[h]
-                )}
-              </span>
-            </p>
-          ))}
           <h3>Data and design</h3>
           <p>{info.design}</p>
         </section>
@@ -100,9 +84,10 @@ export default async function Analysis({
           <span className="eyebrow">Evidence</span>
           <h2>Explore the results</h2>
           <Workbench
-            key={[tab, sp.result, sp.hypothesis, initialPanel].join("/")}
+            key={[tab, sp.result, sp.hypothesis, sp.window, initialPanel].join("/")}
             initialPanel={initialPanel}
-            initialHypothesis={sp.hypothesis === "H2" ? "H2" : "H1"}
+            initialHypothesis={sp.hypothesis}
+            initialWindow={sp.window}
             requested={sp.result}
             tab={tab}
             items={items}

@@ -657,15 +657,61 @@ footer {
   max-width: 37ch;
   margin: 7px 0 18px;
 }
-.hypothesis {
-  padding: 11px 0;
-  border-top: 1px solid var(--line);
+.chart-choices,
+.hypotheses {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.chart-choices > span {
+  font-size: .86rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.lab-body label + .chart-choices {
+  margin-top: 12px;
+}
+.chart-choices > div {
   display: flex;
-  gap: 12px;
-  font-size: 0.95rem;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.chart-choices button {
+  flex: 1 0 auto;
+  font-size: .88rem;
+  font-weight: 600;
+  padding: 9px 11px;
+  line-height: 1.4;
+}
+.hypothesis {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  padding: 10px 12px;
+  gap: 10px;
+  text-align: left;
+  align-items: baseline;
+  font-size: .93rem;
+  line-height: 1.45;
 }
 .hypothesis b {
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--soft);
+}
+.hypothesis b, .hypothesis span:last-child {
   color: var(--accent);
+}
+.hypothesis:hover, .chart-choices button:hover,
+.hypothesis[aria-pressed="true"] {
+  background: var(--soft);
+  border-color: var(--accent);
+  text-decoration: none;
+}
+.hypothesis[aria-pressed="true"] b,
+.chart-choices button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--card);
+  border-color: var(--accent);
 }
 .question > p:last-child {
   color: var(--muted);
