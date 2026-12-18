@@ -74,7 +74,7 @@ export default function ForecastStages({ tab }: { tab: "mean-forecasting" | "qua
       </div>
       <div id="forecast-stage-chart" aria-busy={!chart && !error}>
         {chart ? (
-          <DataView key={[source, selectedMonth, variant].join("/")} frame={chart} compact onReset={reset}>
+          <DataView key={[source, selectedMonth, variant].join("/")} frame={chart} compact showInterpretation onReset={reset}>
             {validation && (
               <label>
                 Tuning month

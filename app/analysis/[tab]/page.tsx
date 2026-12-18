@@ -94,9 +94,7 @@ export default async function Analysis({
             figures={figures}
           />
         </section>
-        <section className="stage interpretation">
-          <span className="eyebrow">Interpretation</span>
-          <p>{info.interpretation}</p>
+        {related[tab] && <nav className="related-results" aria-label="Related results">
           {related[tab]?.map(([number, index, label]) => {
             const table = coverage.find((x) => x.kind === "table" && x.number === number);
             if (!table) return null;
@@ -113,7 +111,7 @@ export default async function Analysis({
               Compare HAC and Welch–Satterthwaite intervals for {tab === "event-study" ? "H1" : "H2"} →
             </Link>
           )}
-        </section>
+        </nav>}
       </article>
     </main>
   );

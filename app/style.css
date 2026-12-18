@@ -720,10 +720,18 @@ footer {
 .interpretation {
   background: var(--soft);
   border-left: 4px solid var(--accent);
-  padding: 16px 20px;
+  margin-top: 16px;
+  padding: 12px 16px;
+  overflow-wrap: anywhere;
 }
 .interpretation p {
   margin-top: 4px;
+  line-height: 1.55;
+}
+.related-results {
+  display: grid;
+  gap: 8px;
+  margin-top: 20px;
 }
 .method-lab,
 .data-card,

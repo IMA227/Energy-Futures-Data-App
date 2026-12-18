@@ -11,6 +11,7 @@ import {
 import dynamic from "next/dynamic";
 import { chartData, visibleObservations } from "@/lib/chart-data";
 import { exportRows } from "@/lib/export";
+import { interpretSelection } from "@/lib/interpretation";
 import { chartRange, inChartRange } from "@/lib/chart-presentation";
 import HorizonControls from "./HorizonControls";
 import { accuracyMeasures, forecastView, rawQuantiles } from "@/lib/forecast-view";
@@ -56,6 +57,7 @@ type Props = {
   hideTitle?: boolean;
   initial?: Record<string, string>;
   compact?: boolean;
+  showInterpretation?: boolean;
   externalDateRange?: boolean;
   children?: React.ReactNode;
 };
@@ -68,6 +70,7 @@ export default function DataView({
   hideTitle = false,
   initial,
   compact = false,
+  showInterpretation = !compact,
   externalDateRange = false,
   children,
 }: Props) {
@@ -186,8 +189,16 @@ export default function DataView({
   };
   useImperativeHandle(ref, () => ({ resetView }));
   const embedded = hideTitle && !full;
+  const visible = useMemo(
+    () => visibleObservations(frame, filtered, plot, zoom, hidden),
+    [frame, filtered, plot, zoom, hidden],
+  );
+  const interpretation = useMemo(
+    () => showInterpretation ? interpretSelection(frame, visible) : null,
+    [frame, visible, showInterpretation],
+  );
   const shown = useMemo(() => {
-    let out = visibleObservations(frame, filtered, plot, zoom, hidden);
+    let out = visible;
     if (sort.key >= 0) {
       out = [...out].sort((a, b) => {
         const x = a[sort.key],
@@ -203,7 +214,7 @@ export default function DataView({
       });
     }
     return out;
-  }, [filtered, frame, plot, hidden, zoom, sort]);
+  }, [visible, sort]);
   const visibleCols = ds
     .map((name, i) => ({ name, i }))
     .filter(
@@ -550,6 +561,12 @@ export default function DataView({
           <span> {filtered[0]?.[ds.indexOf("Specification detail")]}</span>
         )}
       </div>}
+      {interpretation && (
+        <aside className="interpretation" aria-label="Interpretation" aria-live="polite" aria-atomic="true">
+          <span className="eyebrow">Interpretation</span>
+          <p>{interpretation}</p>
+        </aside>
+      )}
     </section>
   );
 }
