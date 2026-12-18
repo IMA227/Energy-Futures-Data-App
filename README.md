@@ -4,7 +4,7 @@
 
 European gas futures rose sharply after Russia invaded Ukraine on 24 February 2022. How different was the response in the US? And does the answer change if you follow prices for six weeks instead of eight trading sessions?
 
-I built this app as a companion to my master’s thesis in Data Analytics at Justus Liebig University Giessen. The gap between Dutch and US gas returns had reversed by 7 April. I wanted readers to be able to follow that reversal day by day, choose a different benchmark and check the numbers behind each chart.
+This app was developed as a companion to a master’s thesis in Data Analytics at Justus Liebig University Giessen. By 7 April, the gap between Dutch and US gas returns had reversed. In the app, you can follow that reversal day by day, choose a different benchmark and check the numbers behind each chart.
 
 ## A comparison to try
 
@@ -16,7 +16,7 @@ Switch to **Table** to inspect the observations or download your selection as CS
 
 The study follows six gas and oil benchmarks from 2018 to 2024 alongside measures of supply, heating demand, electricity generation and news coverage.
 
-| Source | What I used |
+| Source | Data used in the study |
 | --- | --- |
 | Yahoo Finance | Futures prices for Dutch TTF and US Henry Hub gas, the Japan/Korea Marker (JKM) for liquefied natural gas (LNG), and Brent and WTI crude oil. |
 | TradingView | UK National Balancing Point (NBP) gas futures. |
@@ -28,7 +28,7 @@ The study follows six gas and oil benchmarks from 2018 to 2024 alongside measure
 
 ## How the app works
 
-I used **TypeScript**, **React** and **Next.js** for the application, **CSS** for the layout and **Apache ECharts** for the interactive graphs. **Python** scripts prepare the tables and results from the thesis and research notebooks.
+The app was built with **TypeScript**, **React** and **Next.js**. The layout is styled with **CSS**, and the interactive charts are rendered with **Apache ECharts**. **Python** scripts prepare the tables and results from the thesis and research notebooks.
 
 The app reads the original files from Azure Blob Storage. It uses `papaparse` for CSV files, `fflate` and `fast-xml-parser` to read Excel workbooks, and `write-excel-file` for Excel downloads. When you switch models, the app loads the results saved during the research.
 
@@ -59,10 +59,8 @@ npm run manifests
 
 </details>
 
-## Author and licence
-
-**Mohamed Abdelmajeed** · M.Sc. Data Analytics, Justus Liebig University Giessen
+## Thesis and licence
 
 *The Russian Invasion of Ukraine and European Energy Futures Prices: Event-Study Evidence from Gas and Oil Markets, 2018–2024*
 
-I release the original application code and scripts under the [Apache License 2.0](LICENSE). The thesis, datasets, research outputs, screenshots and university logo are outside this licence. Third-party packages retain their own licences. See the [attribution notice](NOTICE).
+The original application code and scripts are released under the [Apache License 2.0](LICENSE). The thesis, datasets, research outputs, screenshots and university logo are outside this licence. Third-party packages retain their own licences. See the [attribution notice](NOTICE).
