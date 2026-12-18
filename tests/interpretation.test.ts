@@ -120,3 +120,99 @@ test("accuracy follows the score, model, input variant and evaluation period", (
   assert.match(read(load("score-comparisons")), /paired 95%.*conditional/);
   assert.doesNotMatch(read(load("quantile-path-historicalquantiles")), /wind/);
 });
+
+test("forecast paths count target dates once and do not pool named errors across specifications", () => {
+  for (const [id, term] of [["mean-path-randomforest", "0.000"], ["quantile-path-qrf", "0.567"]]) {
+    const f = load(id);
+    assert.match(read(f, f.rows), /898 distinct target dates/);
+    assert.match(read(f, selected(f, { year: "2022" })), /216 distinct target dates/);
+    const mixed = selected(f, { generation_inputs: "Included" })
+      .filter(r => r.some(v => String(v ?? "").includes(term)));
+    const message = read(f, mixed);
+    assert.match(message, /specifications and .* distinct target dates/);
+    assert.doesNotMatch(message, /covered|absolute forecast error/);
+  }
+});
+
+test("forecast precision, ties and calibration preserve the original comparison", () => {
+  const f = load("mean-scores");
+  const metric = (key: string) => forecastView(f, key, false);
+  assert.match(read(metric("RMSE"), selected(f, { period: "All", variant: "Common" })), /6.2156/);
+  assert.match(read(metric("RMSE")), /6.2162/);
+  assert.match(read(metric("OOS_R2"), selected(f, { period: "2024", model: "ElasticNet" })), /3 specifications share.*0.0051/);
+  assert.match(read(load("calibration")), /74.94%.*3 of 4 years/);
+  const comparison = load("generation-calibration");
+  assert.match(read(comparison, selected(comparison, { model: "Historical" })), /69.6%.*3 of 4 years/);
+  assert.match(read(comparison, selected(comparison, { model: "Historical", period: "2022" })), /Historical quantiles covered 52.78%/);
+  const qr = load("quantile-path-linearqr");
+  const baseline = selected(qr, { generation_inputs: "Included" });
+  assert.match(read(forecastView(qr, "", true), baseline), /8 of 2,694.*crossed/);
+  const paths = load("mean-path-zeroreturn");
+  const sample = selected(paths);
+  const plot = chartData(paths, sample)!;
+  const hidden = plot.series.filter(s => s.measure === "prediction").map(s => s.name);
+  assert.match(read(paths, visibleObservations(paths, sample, plot, null, hidden)), /historical mean.*4.3240/i);
+});
+
+test("OLS distinguishes absolute returns, mixed models, lag slopes and rounded fit ties", () => {
+  const d = load("daily-coefs"), w = load("weekly-coefs"), fit = load("fit");
+  assert.match(read(d, selected(d, { model: "daily_absolute_returns" })), /absolute daily returns.*17.01/);
+  assert.doesNotMatch(read(d, d.rows), /17.01|conditional estimate/);
+  assert.match(read(d, selected(d, { term: "Return_lag1" })), /0.0178.*dimensionless/);
+  assert.match(read(w, selected(w, { term: "Y_L1" })), /0.0873.*dimensionless/);
+  assert.match(read(fit, selected(fit, { frequency: "daily" })), /0.0354.*0.0354/);
+  assert.match(read(fit, selected(fit, { frequency: "weekly" })), /0.1050/);
+});
+
+test("inference readings keep estimates with their own visible reference and complete limits", () => {
+  const check = load("inference-comparison"), rows = selected(check);
+  const plot = chartData(check, rows)!;
+  const partial = visibleObservations(check, rows, plot, null, [plot.series[1].name]);
+  assert.match(read(check, partial), /87.49/);
+  assert.doesNotMatch(read(check, partial), /ranged|Peak|excludes? zero/);
+  const joint = load("joint-projections"), h3 = selected(joint);
+  const chart = chartData(joint, h3)!;
+  const mixed = visibleObservations(joint, h3, chart, null, [0, 4, 5].map(i => chart.series[i].name));
+  assert.match(read(joint, mixed), /Original reference.*2 of 4/);
+  assert.doesNotMatch(read(joint, mixed), /84.02/);
+  const roll = load("roll-returns");
+  assert.match(read(roll), /9 of 12/);
+  assert.match(read(roll, selected(roll, { HAC_bandwidth_sessions: "0" })), /0 of 12/);
+});
+
+test("Table D.2 uses event-time bounds for shortened references, not start offsets as lengths", () => {
+  for (const [id, expected] of [["event-estimates", ["87.39", "88.9"]], ["pair-estimates", ["82.59", "80.13"]]] as const) {
+    const f = load(id);
+    for (const [i, start] of ["180", "120"].entries()) {
+      const sample = selected(f, { ...f.defaults, estimation: "short_" + start });
+      const message = read(f, sample);
+      assert.ok(message.includes(`[−${start}, −31]`) && message.includes(expected[i]));
+      assert.doesNotMatch(message, /(?:120|180)-session reference/);
+    }
+    const pooled = read(f, f.rows);
+    assert.match(pooled, /selected windows and references/);
+    assert.doesNotMatch(pooled, /Anticipation/);
+  }
+});
+
+test("mixed market calendars and daily versus cumulative gaps keep their own scopes", () => {
+  const f = load("event-paths"), pair = load("pair-paths");
+  const market = read(f, selected(f, { reference: "Original" }));
+  assert.match(market, /selected markets.*40.48.*TTF/);
+  assert.doesNotMatch(market, /63 eligible dates/);
+  const paths = selected(pair, { pair: "TTF_HenryHub", comparison: "Direct (reference independent)" });
+  assert.match(read(pair, paths), /Daily gaps.*−37.67 to 42.48.*Cumulative gaps.*−15.64 to 90.21/);
+});
+
+test("VIF excludes the intercept, and only repeated omission fits support stability statements", () => {
+  for (const [id, pattern] of [["daily-vif", /1.05 to 8.36/], ["weekly-vif", /1.29 to 4.45/]] as const) {
+    const f = load(id);
+    assert.match(read(f), pattern);
+    assert.doesNotMatch(read(f, selected(f, { term: "const" })), /228.68|738.97/);
+  }
+  const checks = load("influence-summary");
+  assert.match(read(checks), /6 of 6.*147 refits.*3 of 6.*12 refits/);
+  assert.doesNotMatch(read(checks, selected(checks, { kind: "baseline" })), /refits/);
+  const bins = load("historical-distribution");
+  assert.match(read(bins, selected(bins, { hypothesis: "H1", count: "0" })), /No eligible/);
+});

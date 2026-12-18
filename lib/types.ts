@@ -193,6 +193,8 @@ const labels: Record<string, string> = {
   HenryHub: "Henry Hub",
   main: "Original reference",
   long_396: "Longer reference",
+  short_180: "Reference [−180, −31]",
+  short_120: "Reference [−120, −31]",
   main_7: "Primary [0, +7]",
   pre_30: "Anticipation [−30, −1]",
   post_30: "Extended [0, +30]",

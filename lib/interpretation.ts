@@ -6,7 +6,6 @@ const fmt = (n: number) => (n && Math.abs(n) < 0.01 ? n.toPrecision(2) : decimal
 const agreement = (n: number, singular: string, plural: string) => n === 1 ? singular : plural;
 const session = (n: number) => (n > 0 ? "+" : "") + fmt(n);
 const labels: Record<string, string> = {
-  short_120: "120-session reference", short_180: "180-session reference",
   weekly_common_two_lag: "Two weekly lags", AllMedia: "All-media news",
   Historical: "Historical quantiles", OOS_R2: "out-of-sample R²",
   pinball_loss: "pinball loss", interval_score: "interval score", mean_width: "mean interval width",
@@ -57,6 +56,10 @@ function selection(frame: Frame, rows: Row[]) {
     const version = get(row, "version") ?? get(row, "generation_inputs");
     const inputs = version === "Omit_wind_hydro" || version === "Excluded" ? "without wind and B11"
       : version === "Baseline_generation" || version === "Included" ? "with wind and B11" : "";
+    if (frame.id === "calibration" || frame.id === "generation-calibration") {
+      if (get(row, "model") === "Historical") return "Historical quantiles";
+      return ["QRF", text(row, "model"), inputs].filter(Boolean).join(" · ");
+    }
     return [text(row, "model") || text(row, "Model") || text(row, "Method"),
       news === "Common" ? "" : news || text(row, "News input"), news === "Common" ? "" : inputs].filter(v => v && v !== "—").join(" · ");
   };
@@ -64,59 +67,143 @@ function selection(frame: Frame, rows: Row[]) {
 }
 type Selection = ReturnType<typeof selection>;
 
-function forecast(s: Selection, key: string): string | null {
-  const { rows, get, text, points, distinct, active, spec } = s;
-  if (s.id.includes("-path-") && active.includes("Target") && distinct("Date").length === rows.length) {
-    const valid = rows.filter(r => isNum(get(r, "Target")));
-    if (active.includes("q10") && active.includes("q90")) {
-      const paired = valid.filter(r => isNum(get(r, "q10")) && isNum(get(r, "q90")));
-      const inside = paired.filter(r => get(r, "q10")! <= get(r, "Target")! && get(r, "Target")! <= get(r, "q90")!).length;
-      if (paired.length) return `${spec(paired[0])} covered ${fmt(inside)} of ${fmt(paired.length)} visible returns (${fmt(100 * inside / paired.length)}%) within the nominal 80% prediction interval.`;
-    }
-    const prediction = active.includes("prediction") ? "prediction" : active.includes("q50") ? "q50" : "";
-    if (prediction) {
-      const paired = valid.filter(r => isNum(get(r, prediction)));
-      const total = paired.reduce((sum, r) => sum + Math.abs(Number(get(r, "Target")) - Number(get(r, prediction))), 0);
-      if (paired.length) return `${spec(paired[0])} had a mean absolute ${prediction === "q50" ? "median " : ""}forecast error of ${fmt(total / paired.length)} log pp across ${fmt(paired.length)} visible observations.`;
+// Use manuscript precision when two-decimal labels would conceal small score differences.
+const forecastNumber = (n: number) => n !== 0 && Math.abs(n) < 0.00005
+  ? fmt(n) : n.toFixed(4).replace(/^-/, "−");
+
+function forecastPath(s: Selection): string | null {
+  const { rows, get, active, spec } = s;
+  const dates = (sample: Row[]) => new Set(sample.map(r => get(r, "Date"))).size;
+  const target = rows.filter(r => isNum(get(r, "Target")));
+  const raw = ["Raw 10th percentile", "Raw median", "Raw 90th percentile"];
+  if (raw.every(k => active.includes(k))) {
+    const complete = rows.filter(r => raw.every(k => isNum(get(r, k))));
+    if (complete.length) {
+      const crossed = complete.filter(r => get(r, "Raw quantiles crossed") === "Yes").length;
+      return `${crossed} of ${fmt(complete.length)} visible raw quantile triplets crossed. The thesis uses ordered quantiles for scoring.`;
     }
   }
+  if (!target.length) return null;
+  // A text search can leave distinct dates from different models or input sets.
+  const groups = new Set(rows.map(r => JSON.stringify(["model", "variant", "generation_inputs"].map(k => get(r, k)))));
+  const n = dates(target);
+  if (groups.size > 1 || n !== target.length) {
+    return `The selection spans ${groups.size} specifications and ${fmt(n)} distinct target ${n === 1 ? "date" : "dates"}. Select one specification to assess its forecasts.`;
+  }
+  if (active.includes("q10") && active.includes("q90")) {
+    const paired = target.filter(r => isNum(get(r, "q10")) && isNum(get(r, "q90")));
+    const inside = paired.filter(r => Number(get(r, "q10")) <= Number(get(r, "Target")) &&
+      Number(get(r, "Target")) <= Number(get(r, "q90"))).length;
+    if (paired.length) return `${spec(paired[0])} covered ${fmt(inside)} of ${fmt(paired.length)} visible returns (${fmt(100 * inside / paired.length)}%) within the nominal 80% prediction interval.`;
+  }
+  const prediction = ["prediction", "q50", "historical_mean"].find(k => active.includes(k));
+  if (!prediction) return null;
+  const paired = target.filter(r => isNum(get(r, prediction)));
+  if (!paired.length) return null;
+  const total = paired.reduce((sum, r) => sum + Math.abs(Number(get(r, "Target")) - Number(get(r, prediction))), 0);
+  const model = prediction === "historical_mean" ? "The historical mean" : spec(paired[0]);
+  const measure = prediction === "q50" ? "median forecast" : "forecast";
+  return `${model} had a mean absolute ${measure} error of ${forecastNumber(total / paired.length)} log pp across ${fmt(paired.length)} visible ${paired.length === 1 ? "observation" : "observations"}.`;
+}
+
+function forecast(s: Selection, key: string): string | null {
+  const { get, text, points, spec } = s;
+  if (/^(mean|quantile)-path-/.test(s.id)) return forecastPath(s);
   if (!["coverage", "coverage_pct", "mean_width", "interval_score", "RMSE", "MAE", "OOS_R2", "pinball_loss"].includes(key)) return null;
-  const values = points(key);
+  // Both input sets carry the same benchmark. Count that result once per period.
+  const benchmarks = new Set<string>();
+  const values = points(key).filter(({ row, value }) => {
+    if (!get(row, "version") || (get(row, "variant") !== "Common" && get(row, "model") !== "Historical")) return true;
+    const identity = JSON.stringify([get(row, "model"), get(row, "period"), value]);
+    if (benchmarks.has(identity)) return false;
+    benchmarks.add(identity);
+    return true;
+  });
   if (!values.length) return null;
   const { low, high } = bounds(values);
-  const periods = distinct("period"), quantiles = distinct("tau");
+  const unique = (field: string) => [...new Set(values.map(p => text(p.row, field)).filter(Boolean))];
+  const periods = unique("period"), quantiles = unique("tau");
   const period = periods.length === 1 ? periods[0] === "All" ? "Pooled" : periods[0] : "";
   const scope = [period, quantiles.length === 1 ? "τ = " + quantiles[0] : ""].filter(Boolean).join(" · ");
   const prefix = scope ? scope + " · " : "";
   const measure = label(key);
-  const versions = distinct("version");
   const baseline = values.find(p => get(p.row, "model") === "HistoricalMean");
-  if (key === "RMSE" && period && baseline && versions.length <= 1) {
+  if (key === "RMSE" && period && baseline) {
     const fitted = values.filter(p => get(p.row, "variant") !== "Common");
     if (fitted.length) {
       const better = fitted.filter(p => p.value < baseline.value).length;
-      return `${prefix}${better} of ${fitted.length} fitted specifications had lower RMSE than the historical mean (${fmt(baseline.value)} log pp).`;
+      const inputs = new Set(fitted.map(p => get(p.row, "version"))).size > 1 ? " across both input sets" :
+        get(fitted[0].row, "version") === "Omit_wind_hydro" ? " without wind and B11" : "";
+      return `${prefix}${better} of ${fitted.length} fitted specifications${inputs} had lower RMSE than the historical mean (${forecastNumber(baseline.value)} log pp).`;
     }
   }
   if (key === "coverage" || key === "coverage_pct") {
-    const scale = key === "coverage" ? 100 : 1;
-    const below = values.filter(p => p.value * scale < 80).length;
-    if (values.length === 1) return `${prefix}${spec(low.row)} covered ${fmt(low.value * scale)}% of observed returns against a nominal 80%.`;
-    return `${prefix}Coverage ranged from ${fmt(low.value * scale)}% to ${fmt(high.value * scale)}%. It fell below the nominal 80% in ${below} of ${values.length} visible estimates.`;
+    const pct = (p: Point) => p.value * (key === "coverage" ? 100 : 1);
+    const annual = values.filter(p => text(p.row, "period") !== "All");
+    const pooled = values.filter(p => text(p.row, "period") === "All");
+    const below = (sample: Point[]) => sample.filter(p => pct(p) < 80).length;
+    if (values.length === 1) return `${prefix}${spec(low.row)} covered ${fmt(pct(low))}% of observed returns against a nominal 80%.`;
+    if (annual.length && pooled.length === 1 && new Set(values.map(p => spec(p.row))).size === 1) {
+      const range = bounds(annual);
+      if (annual.length === 1)
+        return `${spec(low.row)} · Pooled coverage was ${fmt(pct(pooled[0]))}% and coverage in ${text(annual[0].row, "period")} was ${fmt(pct(annual[0]))}%.`;
+      return `${spec(low.row)} · Pooled coverage was ${fmt(pct(pooled[0]))}%. Annual coverage ranged from ${fmt(pct(range.low))}% to ${fmt(pct(range.high))}%, below 80% in ${below(annual)} of ${annual.length} years.`;
+    }
+    const counts = (sample: Point[], unit: string) => `${below(sample)} of ${sample.length} ${unit}`;
+    const detail = [annual.length && counts(annual, "annual estimates"), pooled.length && counts(pooled, "pooled estimates")].filter(Boolean).join(" and ");
+    const range = fmt(pct(low)) === fmt(pct(high)) ? "was " + fmt(pct(low)) + "%"
+      : "ranged from " + fmt(pct(low)) + "% to " + fmt(pct(high)) + "%";
+    return `${prefix}Coverage ${range}. It fell below the nominal 80% in ${detail}.`;
   }
   const r2 = key === "OOS_R2", unit = r2 ? "" : " log pp";
   if (periods.length > 1 || quantiles.length > 1 || (key === "mean_width" && values.length > 1)) {
     const extra = r2 ? ` ${values.filter(p => p.value > 0).length} of ${values.length} estimates beat the historical mean on squared error.` : "";
-    return `${prefix}${measure} ranged from ${fmt(low.value)} to ${fmt(high.value)}${unit} across the selection.${extra}`;
+    return `${prefix}${measure} ranged from ${forecastNumber(low.value)} to ${forecastNumber(high.value)}${unit} across the selection.${extra}`;
   }
   const { row, value } = r2 ? high : low;
-  const ranked = values.length > 1 && values.filter(p => p.value === value).length === 1;
-  const rank = ranked ? r2 ? "the highest visible " : "the lowest visible " : "a reported ";
+  const score = forecastNumber(value);
+  const tied = values.filter(p => forecastNumber(p.value) === score);
+  const rank = r2 ? "highest" : "lowest";
+  if (tied.length > 1) {
+    const names = new Set(tied.map(p => spec(p.row)));
+    if (names.size > 1) return `${prefix}${names.size} specifications share the ${rank} visible ${measure} at four decimal places (${score}${unit}).`;
+  }
   const coverage = get(row, "coverage");
   const detail = key === "interval_score" && isNum(coverage)
     ? ` Its nominal 80% interval covered ${fmt(coverage * 100)}% of returns.`
     : r2 ? ` Squared error was ${value < 0 ? "higher than" : value > 0 ? "lower than" : "equal to"} the historical mean’s.` : "";
-  return `${prefix}${spec(row)} had ${rank}${measure} of ${fmt(value)}${unit}.${detail}`;
+  return `${prefix}${spec(row)} had ${values.length > 1 ? "the " + rank + " visible" : "a reported"} ${measure} of ${score}${unit}.${detail}`;
+}
+
+function fittedReading(s: Selection) {
+  const values = s.points("adjusted_R2");
+  if (!values.length) return null;
+  const models: Record<string, string> = {
+    D0: "Daily without news", DAll: "Daily with all-media news", DPanel: "Daily with panel news",
+    W0: "Weekly without news", WAll: "Weekly with all-media news", WPanel: "Weekly with panel news",
+  };
+  const names = values.map(({ row, value }) =>
+    (models[s.text(row, "model")] ?? s.text(row, "model")) + " " + value.toFixed(4));
+  if (s.distinct("frequency").length === 1) return "Adjusted R² · " + names.join(", ") + ".";
+  const { low, high } = bounds(values);
+  return `Adjusted R² ranged from ${low.value.toFixed(4)} to ${high.value.toFixed(4)} across the selected daily and weekly fits.`;
+}
+
+function slopeReading(s: Selection, row: Row) {
+  const value = s.get(row, "coefficient");
+  if (!isNum(value)) return "";
+  const term = String(s.get(row, "term"));
+  const model = String(s.get(row, "model"));
+  if (term === "Return_lag1" || term === "Y_L1")
+    return `The lagged-return slope was ${value.toFixed(4).replace("-", "−")} log pp per 1 log pp of lagged return (dimensionless).`;
+  const name = term === "Event" ? "Event [0, +7]" : term === "Event30" ? "Event [0, +30]" : s.text(row, "term");
+  const unit = term.startsWith("News") ? " per percentage point of news attention"
+    : term === "HDD_L1" ? " per degree-day of the preceding week’s HDD anomaly"
+    : term === "HDD" && s.id !== "weekly-coefs" && !model.startsWith("W") ? " per additional heating degree-day"
+    : term.startsWith("Event") ? "" : " per model increment";
+  const frequency = s.id === "news-models-coefs" ? (model.startsWith("W") ? "weekly " : "daily ") : "";
+  const outcome = model === "daily_absolute_returns" ? " for absolute daily returns" : "";
+  return `The conditional ${frequency}estimate for ${name}${outcome} is ${fmt(value)} log pp${unit}.`;
 }
 
 function intervals(s: Selection) {
@@ -128,6 +215,7 @@ function intervals(s: Selection) {
   const outside = ranges.filter(excludes);
   const limits = (r: Row) => ranges.includes(r)
     ? ` The 95% interval ${excludes(r) ? "excludes" : "includes"} zero.` : "";
+  if (id === "fit") return fittedReading(s);
   if (id === "did-estimates") {
     const values = s.points("coefficient");
     if (!values.length) return null;
@@ -144,9 +232,51 @@ function intervals(s: Selection) {
     const supported = matches.filter(p => outside.includes(p.row)).length;
     if (values.length === 1) {
       const { row, value } = values[0];
-      return `The ${text(row, "mechanism")} lag sum (${fmt(value)} log pp per model increment) ${matches.length ? "matches" : "does not match"} the predicted sign.${limits(row)}`;
+      return `The ${text(row, "mechanism")} lag sum (${fmt(value)} log pp per ${text(row, "unit") || "model increment"}) ${matches.length ? "matches" : "does not match"} the predicted sign.${limits(row)}`;
     }
     return `${distinct("model").length === 1 ? text(values[0].row, "model") + " · " : ""}${matches.length} of ${values.length} visible lag sums ${agreement(matches.length, "has", "have")} the predicted sign. ${supported} of ${values.length} ${agreement(supported, "has", "have")} a 95% interval wholly in that direction.`;
+  }
+  if (["inference-comparison", "hac-h1", "hac-h2", "joint-projections"].includes(id)) {
+    const key = id === "joint-projections" ? "contrast_log_pp" : "estimate_log_pp";
+    const name = distinct("hypothesis").join(" and ") || id.slice(-2).toUpperCase();
+    // Never combine the point for one reference with the limits for another.
+    const estimates = s.points(key).filter(p => !ranges.length || ranges.includes(p.row));
+    const numbers = [...new Set(estimates.map(p => fmt(p.value)))];
+    const kind = id === "joint-projections" ? "projection " : "";
+    const reference = (r: Row) => get(r, "reference") === "direct" ? "Direct returns" : text(r, "reference") || text(r, "estimation");
+    const refs = [...new Set((ranges.length ? ranges : rows).map(reference).filter(Boolean))];
+    const prefix = refs.length === 1 && distinct("hypothesis").length < 2 ? refs[0] + " · " : "";
+    const point = numbers.length === 1 && (!ranges.length || estimates.length === ranges.length)
+      ? `The ${name} estimate is ${numbers[0]} log pp.` : "";
+    if (!ranges.length) return point ? prefix + point : numbers.length
+      ? `The visible ${name} estimates are ${numbers.join(" and ")} log pp.` : null;
+    const method = (r: Row) => text(r, "procedure") || "HAC " + (text(r, "bandwidth") || text(r, "HAC_bandwidth_sessions"));
+    const methods = [...new Set(outside.map(method))];
+    const summary = ranges.length === 1
+      ? `The ${method(ranges[0])} 95% ${kind}interval ${outside.length ? "excludes" : "includes"} zero.`
+      : `${outside.length} of ${ranges.length} visible 95% ${kind}intervals ${agreement(outside.length, "excludes", "exclude")} zero${methods.length && methods.length < 5 && !ranges.some(r => !excludes(r) && methods.includes(method(r))) ? " (" + methods.join(", ") + ")" : ""}.`;
+    return prefix + [point, summary].filter(Boolean).join(" ");
+  }
+  if (id === "roll-returns" && ranges.length) {
+    const bands = distinct("HAC_bandwidth_sessions");
+    return (bands.length === 1 ? `HAC ${bands[0]} · ` : "") +
+      `${outside.length} of ${ranges.length} visible 95% intervals ${agreement(outside.length, "excludes", "exclude")} zero across the selected contract checks.`;
+  }
+  if (id.endsWith("-coefs")) {
+    const slopes = ranges.filter(r => get(r, "term") !== "const");
+    const coefs = rows.filter(r => get(r, "term") !== "const" && isNum(get(r, "coefficient")));
+    const models = distinct("model");
+    const n = slopes.filter(excludes).length;
+    const count = slopes.length ? `${n} of ${slopes.length} visible 95% intervals for non-constant terms ${agreement(n, "excludes", "exclude")} zero.` : "";
+    if (models.length > 1)
+      return [`The selection covers ${models.length} model specifications.`, count].filter(Boolean).join(" ");
+    const detail = coefs.find(r => String(get(r, "term")).startsWith("News"))
+      ?? coefs.find(r => outside.includes(r) && !/^month/.test(text(r, "term"))) ?? coefs[0];
+    if (!detail) return count || null;
+    const example = slopeReading(s, detail);
+    if (coefs.length === 1 || String(get(detail, "term")).startsWith("News"))
+      return example + limits(detail);
+    return [count, example].filter(Boolean).join(" ");
   }
   if (!ranges.length) return null;
   if (id === "joint-contrasts") {
@@ -162,32 +292,11 @@ function intervals(s: Selection) {
     }
     return `${outside.length} of ${ranges.length} visible 95% intervals ${agreement(outside.length, "excludes", "exclude")} zero. H2 uses matched returns, while H3 and H4 use their respective common samples.`;
   }
-  if (["inference-comparison", "hac-h1", "hac-h2", "joint-projections"].includes(id)) {
-    const key = id === "joint-projections" ? "contrast_log_pp" : "estimate_log_pp";
-    const name = distinct("hypothesis").join(" and ") || id.slice(-2).toUpperCase();
-    const estimates = s.points(key);
-    const point = estimates.length && new Set(estimates.map(p => fmt(p.value))).size === 1 ? `The ${name} estimate is ${fmt(estimates[0].value)} log pp. ` : "";
-    const kind = id === "joint-projections" ? "projection " : "";
-    if (ranges.length === 1) {
-      const r = ranges[0];
-      const procedure = text(r, "procedure") || "HAC " + (text(r, "bandwidth") || text(r, "HAC_bandwidth_sessions"));
-      return point + `The ${procedure} 95% ${kind}interval ${excludes(r) ? "excludes" : "includes"} zero.`;
-    }
-    const methods = outside.map(r => text(r, "procedure") || "HAC " + (text(r, "bandwidth") || text(r, "HAC_bandwidth_sessions")));
-    return point + `${outside.length} of ${ranges.length} visible 95% ${kind}intervals ${agreement(outside.length, "excludes", "exclude")} zero${methods.length && methods.length < 5 && new Set(methods).size === methods.length ? " (" + methods.join(", ") + ")" : ""}.`;
-  }
-  if (id.endsWith("-coefs") || id === "pretrend-tests") {
+  if (id === "pretrend-tests") {
     const slopes = ranges.filter(r => get(r, "term") !== "const");
     if (!slopes.length) return null;
     const n = slopes.filter(excludes).length;
-    if (id === "pretrend-tests") return `${n} of ${slopes.length} pre-event trend intervals ${agreement(n, "excludes", "exclude")} zero. These tests cannot establish parallel trends.`;
-    const detail = slopes.find(r => String(get(r, "term")).startsWith("News"))
-      ?? slopes.find(r => excludes(r) && !/^month/.test(text(r, "term"))) ?? slopes[0];
-    const coef = get(detail, "coefficient");
-    const example = isNum(coef) ? ` The conditional estimate for ${text(detail, "term")} is ${fmt(coef)} log pp per model increment.` : "";
-    if (example && (slopes.length === 1 || (id === "news-models-coefs" && distinct("model").length === 1 && String(get(detail, "term")).startsWith("News"))))
-      return example.trim() + limits(detail);
-    return `${n} of ${slopes.length} visible 95% intervals for non-constant terms ${agreement(n, "excludes", "exclude")} zero.${example}`;
+    return `${n} of ${slopes.length} pre-event trend intervals ${agreement(n, "excludes", "exclude")} zero. These tests cannot establish parallel trends.`;
   }
   if (id === "score-comparisons" || id === "generation-interval-comparison") {
     const gain = ranges.filter(r => Number(get(r, lo)) > 0).length;
@@ -210,6 +319,18 @@ function events(s: Selection, key: string, values: Point[]) {
     const pair = id === "pair-estimates";
     const lead = values.find(p => get(p.row, pair ? "pair" : "market") === (pair ? "TTF_HenryHub" : "TTF")) ?? values[0];
     const { row, value } = lead;
+    const market = pair ? "pair" : "market";
+    const focused = values.filter(p => get(p.row, market) === get(row, market));
+    if (focused.length > 1) {
+      const byMeasure = pair ? [...new Set(focused.map(p => text(p.row, "measure")))] : ["CAR"];
+      const ranges = byMeasure.map(name => {
+        const group = pair ? focused.filter(p => text(p.row, "measure") === name) : focused;
+        const { low, high } = bounds(group);
+        const span = fmt(low.value) === fmt(high.value) ? fmt(low.value) : fmt(low.value) + " to " + fmt(high.value);
+        return name + " " + span + " log pp";
+      });
+      return `${text(row, market)} across the selected windows and references · ${ranges.join(", ")}.`;
+    }
     const context = [text(row, "window"), text(row, "estimation").toLowerCase()].join(" · ");
     const subject = pair ? text(row, "pair") + " " + text(row, "measure").toLowerCase() : text(row, "market") + " CAR";
     const n = get(row, "n_event"), nominal = get(row, "nominal_event_n");
@@ -239,6 +360,17 @@ function events(s: Selection, key: string, values: Point[]) {
       return `Across ${ar.length} eligible sessions, TTF returns exceeded the reference mean on ${ar.filter(r => Number(get(r, "AR")) > 0).length}. The abnormal returns sum to ${fmt(Math.abs(total) < 1e-10 ? 0 : total)} log pp.`;
     }
   }
+  if (id === "pair-paths" && distinct("representation").length > 1) {
+    const describe = (daily: boolean) => {
+      const name = daily ? "Daily gaps" : "Cumulative gaps from session 0";
+      const group = values.filter(p => (get(p.row, "representation") === "Daily") === daily);
+      if (!group.length) return name + " have no eligible values here.";
+      const { low, high } = bounds(group);
+      return name + (fmt(low.value) === fmt(high.value) ? " measured " + fmt(low.value)
+        : " ranged from " + fmt(low.value) + " to " + fmt(high.value)) + " log pp.";
+    };
+    return describe(true) + " " + describe(false);
+  }
   if (key === "CAR_from_event0" || (id === "pair-paths" && distinct("representation").length === 1 && text(rows[0], "representation").startsWith("Cumulative"))) {
     const last = values.reduce((a, b) => Number(get(b.row, "EventTime")) > Number(get(a.row, "EventTime")) ? b : a);
     const end = get(last.row, "EventTime");
@@ -246,11 +378,16 @@ function events(s: Selection, key: string, values: Point[]) {
     const amounts = current.map(({ row, value }) =>
       `${text(row, "market") || text(row, "pair") || "TTF"} ${fmt(value)} log pp (${text(row, "reference") || text(row, "comparison")})`);
     if (amounts.length <= 2) return `${key === "CAR_from_event0" ? "CAR" : "Cumulative gap"} from session 0 through ${session(Number(end))} · ${amounts.join(" and ")}.`;
+    const { low, high } = bounds(current);
+    return `Through session ${session(Number(end))}, ${current.length} visible ${key === "CAR_from_event0" ? "CARs" : "cumulative gaps"} from session 0 ranged from ${fmt(low.value)} to ${fmt(high.value)} log pp.`;
   }
   if (["AR", "BR", "daily_gap_log_pp"].includes(key) || (id === "pair-paths" && distinct("representation").length === 1 && text(rows[0], "representation") === "Daily")) {
     const { row, value } = values.reduce((a, b) => Math.abs(a.value) >= Math.abs(b.value) ? a : b);
     const name = key === "AR" ? "abnormal return" : "daily gap";
     const context = [text(row, "market") || text(row, "pair"), text(row, "reference") || text(row, "comparison")].filter(Boolean).join(" · ");
+    if (distinct("market").length > 1 || distinct("pair").length > 1) {
+      return `Across the selected markets, the largest ${name} in absolute terms was ${fmt(value)} log pp on ${text(row, "Date")} (${context}). Each market follows its own calendar.`;
+    }
     const dates = new Set(values.map(p => get(p.row, "Date")));
     const description = dates.size === 1 ? name : `largest ${name} in absolute terms across ${fmt(dates.size)} eligible dates`;
     return `${context ? context + " · " : ""}The ${description} was ${fmt(value)} log pp on ${text(row, "Date")}.`;
@@ -309,8 +446,13 @@ function table(s: Selection) {
   }
   if (frame.columns.includes("Statistic") && frame.columns.includes("Value")) {
     const selected = points("Value");
-    const median = selected.find(p => get(p.row, "Statistic") === "Median") ?? selected[0];
-    if (median) return `The selected sample has a reported ${text(median.row, "Statistic").toLowerCase()} of ${fmt(median.value)}${unitText(text(median.row, "Unit"))}.`;
+    const statistic = selected.find(p => get(p.row, "Statistic") === "Median") ?? selected[0];
+    if (statistic) {
+      const { row, value } = statistic;
+      const name = text(row, "Statistic");
+      if (name === "Available values" || name === "Missing values") return `${name} in the selected sample · ${fmt(value)}.`;
+      return `The selected sample has a ${name.toLowerCase()} of ${fmt(value)}${unitText(text(row, "Unit"))}.`;
+    }
   }
   if (id === "historical-counts" && rows.length <= 2) {
     return rows.map(r => `${text(r, "hypothesis")} · ${text(r, "normalised_exceedances")} of ${text(r, "normalised_n")} historical windows reached the volatility-scaled event magnitude.`).join(" ") + " These are descriptive counts.";
@@ -338,7 +480,7 @@ function table(s: Selection) {
   }
   if (id.endsWith("-specification-check") || id === "functional-form-tests") {
     const p = points("p");
-    if (p.length === 1) return `The fitted-value test gave a p-value of ${fmt(p[0].value)}.`;
+    if (p.length === 1) return `The fitted-value test gave a p-value of ${p[0].value.toFixed(4)}.`;
   }
   if (id === "diagnostics" || id === "stationarity") {
     const key = id === "diagnostics" ? "LB_p" : "ADF_p";
@@ -349,9 +491,25 @@ function table(s: Selection) {
     const flags = rows.filter(r => get(r, "large_Cooks_flag") != null);
     if (flags.length) return `Cook’s distance flagged ${flags.filter(r => get(r, "large_Cooks_flag") === "True").length} of ${flags.length} selected observations for review.`;
   }
+  if (id === "daily-vif" || id === "weekly-vif") {
+    // Tables 7.2, E.1 and E.3 exclude the fitted constant from the diagnostic.
+    const slopes = points("VIF").filter(p => get(p.row, "term") !== "const");
+    if (!slopes.length) return "The thesis excludes the intercept from the VIF comparison.";
+    const { low, high } = bounds(slopes);
+    if (slopes.length === 1) return `The VIF for ${text(high.row, "term")} was ${fmt(high.value)}.`;
+    return `Excluding the intercept, VIF ranged from ${fmt(low.value)} to ${fmt(high.value)}. The highest value was for ${text(high.row, "term")}.`;
+  }
   if (id === "influence-summary") {
-    const signed = rows.filter(r => Number(get(r, "min_estimate")) > 0 || Number(get(r, "max_estimate")) < 0);
-    return `The coefficient retained the same sign across all refits in ${signed.length} of ${rows.length} selected checks.`;
+    const checks = [["leave_one_week", "week"], ["leave_one_quarter", "quarter"]].map(([kind, unit]) => {
+      const refits = rows.filter(r => get(r, "kind") === kind && Number(get(r, "refits")) > 1);
+      if (!refits.length) return "";
+      const signed = refits.filter(r => Number(get(r, "min_estimate")) > 0 || Number(get(r, "max_estimate")) < 0);
+      return `Omitting one ${unit} at a time, ${signed.length} of ${refits.length} coefficients kept the same sign across ${text(refits[0], "refits")} refits.`;
+    }).filter(Boolean);
+    if (checks.length) return checks.join(" ");
+    const fits = points("min_estimate");
+    if (!fits.length) return null;
+    return `${fits.filter(p => p.value < 0).length} of ${fits.length} selected coefficients were negative. Each row describes a single fit.`;
   }
   if (id === "matching-references" || id === "matching" || id === "welch-event") {
     const range = id === "welch-event" ? ["ci95_low_log_pp", "ci95_high_log_pp"] : ["CI_low", "CI_high"];
@@ -384,8 +542,9 @@ function table(s: Selection) {
     if (!values.length) continue;
     const { low, high } = bounds(values);
     const name = key === "validation_loss" ? "Validation loss" : key === "training_n" ? "Training sample size" : key === "validation_n" ? "Validation sample size" : label(key);
-    return low.value === high.value ? `${name} was ${fmt(low.value)} in the selection.`
-      : `${name} ranged from ${fmt(low.value)} to ${fmt(high.value)} across the selected rows.`;
+    const format = key === "Adjusted R²" ? (n: number) => n.toFixed(4) : fmt;
+    return format(low.value) === format(high.value) ? `${name} was ${format(low.value)} in the selection.`
+      : `${name} ranged from ${format(low.value)} to ${format(high.value)} across the selected rows.`;
   }
   // Text-only reference material has no common outcome to calculate.
   const finding = frame.columns.find(c => /^(main finding|result|annual result|interpretation)$/i.test(c));
@@ -414,6 +573,7 @@ export function interpretSelection(frame: Frame, rows: Row[]): string | null {
     return distinct("hypothesis").map(h => {
       const slice = rows.filter(r => text(r, "hypothesis") === h);
       const total = (k: string) => slice.reduce((n, r) => n + Number(get(r, k)), 0);
+      if (!total("count")) return `${h} · No eligible historical windows fall in the displayed bins.`;
       return `${h} · ${total("exceeding_windows")} of ${total("count")} windows in the displayed bins reached the volatility-scaled event magnitude.`;
     }).join(" ") + " These counts are descriptive.";
   }
@@ -442,7 +602,7 @@ export function interpretSelection(frame: Frame, rows: Row[]): string | null {
     ? new Date(2000, Number(x) - 1).toLocaleString("en-GB", { month: "long" })
     : axis === "EventTime" ? "session " + x : axis === "ISOWeek" ? "week " + x : x;
   const context = [frame.chart.series && text(high.row, frame.chart.series), location].filter(Boolean).join(" · ");
-  if (low.value === high.value) return `${subject} was ${fmt(high.value)}${unit}${values.length === 1 && context ? " (" + context + ")" : " across the selection"}.`;
+  if (fmt(low.value) === fmt(high.value)) return `${subject} was ${fmt(high.value)}${unit}${values.length === 1 && context ? " (" + context + ")" : " across the selection"}.`;
   const peak = axis === "Date" && !month && !frame.chart.series ? " The peak was on " + x + "."
     : context ? " Peak · " + context + "." : "";
   return `${subject} ranged from ${fmt(low.value)} to ${fmt(high.value)}${unit} across ${fmt(values.length)} values.${peak}`;
