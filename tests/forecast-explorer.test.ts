@@ -2,9 +2,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { gunzipSync } from "node:zlib";
+import { intervalScore } from "../lib/analytics";
 import { chartData, visibleObservations } from "../lib/chart-data";
 import { evaluationFrame, forecastDisplay, forecastOptions, validationFrame } from "../lib/forecast-explorer";
-import { accuracyMeasures } from "../lib/forecast-view";
+import { accuracyMeasures, forecastView, rawQuantiles } from "../lib/forecast-view";
 import type { Frame, Result, Row } from "../lib/types";
 
 const release: Result[] = JSON.parse(readFileSync("data/results.json", "utf8"));
@@ -57,12 +58,17 @@ test("each tuning month plots the three shared validation folds once", () => {
   const source = frame("splits");
   const months = new Set(source.rows.map(r => String(r[0])));
   assert.equal(months.size, 48);
+  assert.deepEqual(new Set(frame("grid-qrf").rows.map(r => r[0])), months);
   for (const month of months) {
     const records = source.rows.filter(r => r[0] === month);
     const folds = records.filter(r => r[1] === "NoNews");
     assert.equal(records.length, 9);
     for (const r of records) assert.deepEqual(r.slice(2), folds[Number(r[2]) - 1].slice(2));
     const view = validationFrame(source, month);
+    const quantile = validationFrame(source, month, true);
+    assert.match(quantile.note, /quantile (regression )?forest|QRF/i);
+    assert.deepEqual(quantile.rows, folds);
+    assert.deepEqual(quantile.chart, view.chart);
     const plot = chartData(view, view.rows)!;
     assert.equal(view.chart?.type, "bar");
     assert.equal(view.rows.length, 3);
@@ -91,6 +97,43 @@ test("evaluation charts align observed returns, issued forecasts and historical 
       assert.deepEqual(plot.series.map(s => s.values), series.map(k => expected.map(r => r[col(k)])));
     }
   }
+});
+
+test("quantile evaluation uses the shared training calendar and preserves ordered and raw paths", () => {
+  const calendar = frame("forecast-chronology").rows.map(r => r.slice(0, 4));
+  for (const model of ["qrf", "linearqr", "historicalquantiles"]) {
+    const source = frame("quantile-path-" + model);
+    const col = (key: string) => source.columns.indexOf(key);
+    for (const variant of ["NoNews", "AllMediaNews", "PanelNews"]) {
+      const news = model === "historicalquantiles" ? "Common" : variant;
+      const view = evaluationFrame(source, variant);
+      const expected = source.rows.filter(r => r[col("variant")] === news && r[col("generation_inputs")] === "Included");
+      assert.equal(view.rows.length, calendar.length);
+      assert.deepEqual(view.rows, expected);
+      assert.deepEqual(view.rows.map(r => [r[0], r[1], r[col("training_n")], r[col("training_last")]]), calendar);
+      const plot = chartData(view, view.rows)!;
+      const measures = ["Target", "q10", "q50", "q90"];
+      assert.deepEqual(plot.categories, calendar.map(r => r[0]));
+      assert.deepEqual(plot.series.map(s => s.measure), measures);
+      assert.deepEqual(plot.series.map(s => s.values), measures.map(k => expected.map(r => r[col(k)])));
+      if (model === "linearqr") {
+        assert.deepEqual(forecastView(view, "", true).chart?.ys, ["Target", ...rawQuantiles]);
+      }
+    }
+  }
+});
+
+test("the all-media forest chart reproduces pooled interval coverage and score", () => {
+  const view = evaluationFrame(frame("quantile-path-qrf"), "AllMediaNews");
+  let hits = 0, score = 0;
+  for (const row of view.rows) {
+    const [target, lower, median, upper] = ["Target", "q10", "q50", "q90"].map(k => Number(row[view.columns.indexOf(k)]));
+    assert.ok(lower <= median && median <= upper);
+    if (lower <= target && target <= upper) hits++;
+    score += intervalScore(lower, upper, target);
+  }
+  assert.equal((100 * hits / view.rows.length).toFixed(2), "74.94");
+  assert.equal((score / view.rows.length).toFixed(4), "22.0107");
 });
 
 test("the two generation variants share the same chronological validation calendar", () => {

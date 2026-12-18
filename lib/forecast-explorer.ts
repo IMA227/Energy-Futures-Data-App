@@ -1,6 +1,6 @@
 import { prettify, type Frame } from "./types";
 
-export function validationFrame(source: Frame, month: string): Frame {
+export function validationFrame(source: Frame, month: string, quantile = false): Frame {
   const at = (key: string) => source.columns.indexOf(key);
   // The same calendar is stored once per news specification.
   const rows = source.rows.filter(r => r[at("month")] === month && r[at("variant")] === "NoNews");
@@ -21,21 +21,34 @@ export function validationFrame(source: Frame, month: string): Frame {
       x: "Fold", xTitle: "Validation fold (earlier to later)",
       ys: ["Eligible targets", "Source sessions"], type: "bar",
     },
-    note: "Each fold trains on earlier data and tests the settings on a later block. Elastic Net and Random Forest use the same folds across news specifications.",
+    note: quantile
+      ? "The quantile regression forest trains on earlier returns and tests each setting on three later blocks. It selects settings by average pinball loss across the three quantiles. All news specifications share these folds."
+      : "Each fold trains on earlier data and tests the settings on a later block. Elastic Net and Random Forest use the same folds across news specifications.",
   };
 }
 
 export function evaluationFrame(source: Frame, variant: string): Frame {
   const news = source.columns.indexOf("variant");
   const inputs = source.columns.indexOf("generation_inputs");
+  const quantile = source.id?.startsWith("quantile-path-");
+  const historical = source.id === "quantile-path-historicalquantiles";
+  const selected = historical ? "Common" : variant;
+  const design = historical
+    ? "The historical benchmark uses past returns only."
+    : `${prettify(variant)} · Wind and B11 included.`;
   return {
     ...source,
-    title: "Observed and forecast TTF returns",
-    rows: source.rows.filter(r => r[news] === variant && r[inputs] === "Included"),
+    title: quantile ? "Observed TTF returns and forecast quantiles" : "Observed and forecast TTF returns",
+    rows: source.rows.filter(r => r[news] === selected && r[inputs] === "Included"),
     filters: [],
     defaults: {},
-    chart: { x: "Date", xTitle: "Forecast target date", ys: ["Target", "prediction", "historical_mean"] },
-    note: `${prettify(variant)} · Wind and B11 included. Compare the observed next-session return (Target) with the issued forecast and the historical mean available at the time.`,
+    chart: {
+      x: "Date", xTitle: "Forecast target date",
+      ys: quantile ? ["Target", "q10", "q50", "q90"] : ["Target", "prediction", "historical_mean"],
+    },
+    note: quantile
+      ? `${design} Compare the observed return (Target) with the median. The ordered 10th and 90th percentiles bound the nominal 80% prediction interval.`
+      : `${design} Compare the observed next-session return (Target) with the issued forecast and the historical mean available at the time.`,
   };
 }
 

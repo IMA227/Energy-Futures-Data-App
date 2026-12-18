@@ -559,10 +559,10 @@ function Fitted({
 }
 export default function Scenario({ tab }: { tab: string }) {
   const [specification, select] = useState("weekly");
-  if (tab === "event-study" || tab === "mean-forecasting")
+  if (tab === "event-study" || tab === "mean-forecasting" || tab === "quantile-forecasting")
     return (
       <>
-        {tab === "event-study" ? <EventWindows /> : <ForecastStages />}
+        {tab === "event-study" ? <EventWindows /> : <ForecastStages key={tab} tab={tab} />}
         <details className="method-figure">
           <summary>Illustrative scenario · {titles[tab]}</summary>
           <Educational tab={tab} />
