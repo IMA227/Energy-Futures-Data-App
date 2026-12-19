@@ -86,6 +86,17 @@ export default function FramePanel({
         initial={initial}
       >
         {related && <p><a href={related[0]}>{related[1]} →</a></p>}
+        {id === "table-d-6" && (panel === 0 ? (
+          <p>For this check, the Bloomberg Commodity Index (BCOM) replaces historical means as the benchmark.
+            Each BCOM return covers the same dates as the gas return. The second model uses the matched
+            difference between TTF and Henry Hub returns.</p>
+        ) : (
+          <p>Over the eight sessions from 24 February to 7 March 2022, using BCOM lowered the estimated
+            TTF abnormal return (H1) from 87.49 to 73.36 log percentage points and widened the matched
+            TTF–Henry Hub gap (H2) from 83.26 to 87.18.{" "}
+            <a href="/analysis/robustness?result=inference-comparison#results">Compare the historical-mean estimates →</a>
+          </p>
+        ))}
         {id === "inference-comparison" && (
           <p>H1 compares TTF returns across the event and reference periods. H2 compares the matched TTF minus Henry Hub return differences. The unequal-variance check uses the same samples as the HAC estimates.{" "}
             <a href="https://doi.org/10.1093/biomet/34.1-2.28">Welch, B. L. (1947). The generalization of “Student’s” problem when several different population variances are involved. <i>Biometrika</i>, 34(1–2), 28–35.</a>

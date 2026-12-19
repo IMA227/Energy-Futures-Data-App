@@ -35,7 +35,7 @@ export type Coverage = {
   view: string;
   units: string;
   source: string;
-  origin: { latexLabel: string; pdfPage: number | null };
+  origin: { latexLabel: string; pdfPage: number | null; verifiedOn?: string };
   route: string;
   panels?: number;
   panelTitles?: string[];

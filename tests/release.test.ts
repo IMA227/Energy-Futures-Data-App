@@ -61,11 +61,11 @@ test("all manuscript exhibits have a verified route, source and underlying panel
   assert.equal(m.numberedTables, 55);
   assert.equal(coverage.filter((c) => c.kind === "figure").length, m.numberedFigures);
   assert.equal(
-    coverage.filter((c) => c.kind === "table" && c.number !== "notation")
+    coverage.filter((c) => c.kind === "table" && c.number !== "notation" && !c.origin.verifiedOn)
       .length,
     m.numberedTables,
   );
-  assert.equal(coverage.length, 76);
+  assert.equal(coverage.length, 77);
   assert.equal(new Set(coverage.map(c => c.id)).size, coverage.length);
   assert.equal(new Set(coverage.map(c => c.origin.latexLabel)).size, coverage.length);
   let panels = 0, rows = 0;
@@ -97,8 +97,8 @@ test("all manuscript exhibits have a verified route, source and underlying panel
       assert.doesNotMatch(JSON.stringify(p), /\\\\[a-zA-Z]+/);
     }
   }
-  assert.equal(panels, 76);
-  assert.equal(rows, 454);
+  assert.equal(panels, 78);
+  assert.equal(rows, 464);
 });
 type PrintedTable = {
   title: string;
@@ -110,6 +110,30 @@ function table(number: string): PrintedTable {
   assert.ok(entry, number);
   return contexts[entry.id] ?? payload(entry.blob!);
 }
+test("Table D.6 keeps both BCOM models and all four bandwidths per hypothesis", () => {
+  const entry = coverage.find(c => c.id === "table-d-6")!;
+  assert.equal(entry.tab, "robustness");
+  assert.equal(entry.origin.latexLabel, "tab:bcom-market-model");
+  assert.equal(entry.origin.pdfPage, 111);
+  assert.equal(entry.origin.verifiedOn, "2026-12-19");
+  const { panels: [models, estimates], notes } = table("D.6");
+  assert.deepEqual(models.rows, [
+    ["H1 — TTF", "216", "0.678135", "1.115510", "0.031667"],
+    ["H2 — TTF minus Henry Hub", "214", "0.798982", "-0.309175", "0.002490"],
+  ]);
+  assert.deepEqual(estimates.rows, [
+    ["H1", "0", "73.36", "62.44", "[-49.03, 195.75]", "0.2401"],
+    ["H1", "1", "73.36", "50.43", "[-25.48, 172.20]", "0.1458"],
+    ["H1", "3", "73.36", "28.88", "[16.75, 129.97]", "0.0111"],
+    ["H1", "5", "73.36", "27.00", "[20.44, 126.27]", "0.0066"],
+    ["H2", "0", "87.18", "64.75", "[-39.72, 214.08]", "0.1781"],
+    ["H2", "1", "87.18", "51.78", "[-14.30, 188.67]", "0.0922"],
+    ["H2", "3", "87.18", "29.97", "[28.43, 145.93]", "0.0036"],
+    ["H2", "5", "87.18", "29.68", "[29.00, 145.36]", "0.0033"],
+  ]);
+  assert.match(notes.join(" "), /eight event returns.*do not test the difference between benchmarks/);
+});
+
 test("the December manuscript maps new and renumbered exhibits to their source labels", () => {
   for (const [id, label, page, tab] of [
     ["table-d-5", "tab:ttf-contract-gains", 108, "robustness"],

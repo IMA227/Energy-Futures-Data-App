@@ -71,7 +71,7 @@ const layout: Record<string, { main: string[]; alternatives?: string[]; detail?:
   },
   robustness: {
     main: ["inference-comparison", "figure-6-5", "joint-projections", "figure-6-6", "roll-returns"],
-    alternatives: ["matching-references", "short-references", "influence-summary", "influence", "historical", "roll-prices"],
+    alternatives: ["matching-references", "short-references", "influence-summary", "influence", "historical", "roll-prices", "table-d-6"],
     detail: ["diagnostics", "figure-e-1", "stationarity", "daily-vif", "daily-influence"],
   },
   "mean-forecasting": {
@@ -85,6 +85,7 @@ const layout: Record<string, { main: string[]; alternatives?: string[]; detail?:
 };
 
 const labels: Record<string, string> = {
+  "table-d-6": "BCOM for H1 and H2 · Table D.6",
   "raw-ttf": "Dutch TTF · Figure 2.1",
   "event-paths": "Daily and cumulative abnormal returns · Figure 6.1",
   "pair-paths": "Daily and cumulative market gaps · Figures 6.3 and 6.4",

@@ -38,13 +38,20 @@ export default function Sources() {
               <a href={raw[d.file].url}>Source file ↗</a>
             </div>
           ))}
+          <div>
+            <div>
+              <Link href="/analysis/robustness?result=table-d-6#results">Bloomberg Commodity Index (BCOM)</Link>
+              <small>Investing.com · USD excess return index · Daily closing levels, 2018–2024</small>
+            </div>
+            <a href="https://masterthesisdata2026.blob.core.windows.net/thesis-data/BCOM_Bloomberg_Commodity_Index_Daily_2018_2024.csv">Source file ↗</a>
+          </div>
         </div>
       </section>
       <section>
         <h2>Research figures and tables</h2>
         <p>
           {manuscript.numberedFigures} numbered figures and{" "}
-          {manuscript.numberedTables} numbered tables, plus the notation
+          {coverage.filter(c => c.kind === "table" && c.number !== "notation").length} numbered tables, plus the notation
           glossary. Multi-panel tables retain their individual panels.
         </p>
         {tabs.map((t) => (
@@ -69,7 +76,7 @@ export default function Sources() {
         <h2>Verification</h2>
         <p>
           The {manuscript.pages}-page manuscript and the analytical release were
-          checked on {manuscript.verifiedOn}. The release contains{" "}
+          checked on {manuscript.verifiedOn}. Table D.6 comes from the 19 December 2026 revision. The release contains{" "}
           {results.length} named result collections. The SHA-256 fingerprints in
           each export identify the data used for that view.
         </p>

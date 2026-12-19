@@ -2790,6 +2790,57 @@
     ]
   },
   {
+    "id": "table-d-6",
+    "kind": "table",
+    "number": "D.6",
+    "caption": "BCOM market-model estimates and bandwidth sensitivity",
+    "tab": "robustness",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:bcom-market-model",
+      "pdfPage": 111,
+      "verifiedOn": "2026-12-19",
+      "pdfSha256": "d5668a0015e3f83b711e1774f32a641d85d52a9c323822c89e58f4f252529f07",
+      "texSha256": "b707978dbaffa9afdd2e3fb43a2db0aa77ba08d330bf22f66af8c59d8f93a7a9"
+    },
+    "assets": [],
+    "route": "/analysis/robustness?result=table-d-6",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A. Market models",
+      "Panel B. Cumulative estimates"
+    ],
+    "panels": 2,
+    "blob": {
+      "file": "table-d-6-48cad3b31f3665ae.json.gz",
+      "sha256": "48cad3b31f3665aec9530018452257ba5e8cef7658f643cc6e9327e80ccc11c7",
+      "bytes": 1352
+    },
+    "component": "FramePanel",
+    "purpose": "BCOM market-model estimates and bandwidth sensitivity",
+    "viewIds": [
+      "table-d-6"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-d-6",
+        "source": "tab:bcom-market-model"
+      }
+    ]
+  },
+  {
     "id": "table-e-1",
     "kind": "table",
     "number": "E.1",

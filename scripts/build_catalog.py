@@ -42,7 +42,7 @@ TABLE_GROUPS = {
     "event-study": "3.1 6.1 6.5 6.6 8.1",
     "benchmarks": "5.1 6.2 6.3 6.4", "did": "D.3",
     "ols": "7.1 7.4 7.5 B.1 B.2 E.1 E.2 E.3 E.4 G.2",
-    "robustness": "5.2 6.7 7.2 7.3 C.2 C.3 D.1 D.2 D.4 D.5 E.5 E.6",
+    "robustness": "5.2 6.7 7.2 7.3 C.2 C.3 D.1 D.2 D.4 D.5 D.6 E.5 E.6",
     "mean-forecasting": "7.6 C.1 F.3 F.4 G.3",
     "quantile-forecasting": "7.7 7.8 F.1 F.2",
 }
@@ -85,7 +85,7 @@ def text(s):
     s = s.replace(r"\textsuperscript{2}", "²").replace(r"\textsuperscript{3}", "³")
     for a,b in {r"\%":"%",r"\&":"&",r"\_":"_",r"\$":"$",r"\,":" ",r"\;":" ",r"\ ":" ",r"\times":"×",r"\div":"÷",r"\leq":"≤",r"\geq":"≥",r"\approx":"≈",r"\Delta":"Δ",r"\tau":"τ",r"\mu":"μ",r"\alpha":"α",r"\beta":"β",r"\chi":"χ",r"\pm":"±",r"\sum":"Σ",r"\vert":"|",r"\textendash":"–",r"\textemdash":"—",r"\S":"§","---":"—","--":"–","~":" "}.items():
         s=s.replace(a,b)
-    s=re.sub(r"\\(?:textbf|textit|emph|ensuremath|mathrm|text|mbox|operatorname|mathbf|hat|overline|textnormal|textasciitilde|protect|raggedright|RaggedRight|arraybackslash)\b","",s)
+    s=re.sub(r"\\(?:textbf|textit|emph|ensuremath|mathrm|text|mbox|operatorname|mathbf|boldsymbol|hat|overline|textnormal|textasciitilde|protect|raggedright|RaggedRight|arraybackslash)\b","",s)
     # Protect literal set delimiters while removing TeX grouping braces.
     s=s.replace(r"\{","\ufff0").replace(r"\}","\ufff1")
     s=s.replace("$","").replace("{","").replace("}","").replace(r"\(","").replace(r"\)","")
@@ -264,6 +264,11 @@ def labelled_panels(no, blocks, caption):
     elif no == "A.5":
         out[0]["heading"] = "Physical data and coverage"
         out[1]["heading"] = "Forecast origins affected"
+    elif no == "D.6":
+        for panel in out:
+            panel["heading"] = panel["heading"].replace(",", ", ")
+        for row in out[1]["rows"]:
+            row[4] = row[4].replace(",", ", ")
     elif no == "D.5":
         # The final line of panel A spans three cells and is a comparison
         # between the preceding rows, not another daily return.
@@ -373,6 +378,8 @@ def compile_catalog(tex_file,pdf_file,release_dir):
             pp=labelled_panels(no, blocks, entry["caption"])
             if not pp:raise ValueError("No readable panels in "+no)
             entry["panelTitles"]=[p.get("heading","Panel "+chr(65+i)) for i,p in enumerate(pp)]
+            if no == "D.6":
+                entry["panelTitles"] = ["Panel A. Market models", "Panel B. Cumulative estimates"]
             # Keep shared notes once and put continuation-specific notes on
             # the individual panel, including an explicitly empty note list.
             notes=pp[0]["notes"]

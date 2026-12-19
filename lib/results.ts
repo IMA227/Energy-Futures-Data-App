@@ -83,6 +83,7 @@ export async function outputFrame(
       : s || null;
   const title = t.number === "notation" ? obj.title : `Table ${t.number} · ${obj.title}`;
   return {
+    ...(id === "table-d-6" && { id }),
     columns: labels,
     rows: section.rows.map((r) => r.map(number)),
     title: obj.panels.length > 1
@@ -93,7 +94,7 @@ export async function outputFrame(
       "Final manuscript · " +
       (t.number === "notation" ? "notation" : "Table " + t.number),
     sha256: t.blob?.sha256 ?? manuscript.sha256,
-    verifiedOn: manuscript.verifiedOn,
+    verifiedOn: t.origin.verifiedOn ?? manuscript.verifiedOn,
     note: (section.notes ?? obj.notes).join(" "),
     kind: "Thesis result",
   };
