@@ -17,7 +17,11 @@
         "worksheet": "Sheet1",
         "analysis": "/analysis/eda?result=raw-brent",
         "manuscriptExhibits": [],
-        "notebook": "05_Brent_EDA.ipynb",
+        "archivedNotebook": "05_Brent_EDA.ipynb",
+        "relatedNotebooks": [
+          "02 EDAs/01 Prices and physical data.ipynb",
+          "02 EDAs/02 Markets and physical indicators.ipynb"
+        ],
         "analyticalOutputs": [
           "nb-brent-9-0",
           "nb-brent-9-1",
@@ -55,7 +59,11 @@
         "manuscriptExhibits": [
           "figure-4-3"
         ],
-        "notebook": "08_LNG_SendOut_DTRS_EDA.ipynb",
+        "archivedNotebook": "08_LNG_SendOut_DTRS_EDA.ipynb",
+        "relatedNotebooks": [
+          "02 EDAs/01 Prices and physical data.ipynb",
+          "02 EDAs/02 Markets and physical indicators.ipynb"
+        ],
         "analyticalOutputs": [
           "nb-lng-9-0",
           "nb-lng-9-1",
@@ -86,7 +94,11 @@
         "manuscriptExhibits": [
           "figure-4-3"
         ],
-        "notebook": "08_LNG_SendOut_DTRS_EDA.ipynb",
+        "archivedNotebook": "08_LNG_SendOut_DTRS_EDA.ipynb",
+        "relatedNotebooks": [
+          "02 EDAs/01 Prices and physical data.ipynb",
+          "02 EDAs/02 Markets and physical indicators.ipynb"
+        ],
         "analyticalOutputs": [
           "nb-lng-9-0",
           "nb-lng-9-1",
@@ -125,7 +137,11 @@
         "worksheet": "Regression_Ready",
         "analysis": "/analysis/eda?result=raw-hdd",
         "manuscriptExhibits": [],
-        "notebook": "09_HDD_Heating_Demand_EDA.ipynb",
+        "archivedNotebook": "09_HDD_Heating_Demand_EDA.ipynb",
+        "relatedNotebooks": [
+          "02 EDAs/01 Prices and physical data.ipynb",
+          "02 EDAs/02 Markets and physical indicators.ipynb"
+        ],
         "analyticalOutputs": [
           "nb-hdd-9-0",
           "nb-hdd-9-1",
@@ -165,7 +181,11 @@
         "worksheet": "Sheet1",
         "analysis": "/analysis/eda?result=raw-henryhub",
         "manuscriptExhibits": [],
-        "notebook": "02_Henry_Hub_EDA.ipynb",
+        "archivedNotebook": "02_Henry_Hub_EDA.ipynb",
+        "relatedNotebooks": [
+          "02 EDAs/01 Prices and physical data.ipynb",
+          "02 EDAs/02 Markets and physical indicators.ipynb"
+        ],
         "analyticalOutputs": [
           "nb-henryhub-9-0",
           "nb-henryhub-9-1",
@@ -201,7 +221,11 @@
         "worksheet": "Regression_Ready",
         "analysis": "/analysis/eda?result=raw-hydro",
         "manuscriptExhibits": [],
-        "notebook": "11_Hydro_RunOfRiver_EDA.ipynb",
+        "archivedNotebook": "11_Hydro_RunOfRiver_EDA.ipynb",
+        "relatedNotebooks": [
+          "02 EDAs/01 Prices and physical data.ipynb",
+          "02 EDAs/02 Markets and physical indicators.ipynb"
+        ],
         "analyticalOutputs": [
           "nb-hydro-9-0",
           "nb-hydro-9-1",
@@ -242,7 +266,11 @@
         "worksheet": "Sheet1",
         "analysis": "/analysis/eda?result=raw-jkm",
         "manuscriptExhibits": [],
-        "notebook": "04_JKM_EDA.ipynb",
+        "archivedNotebook": "04_JKM_EDA.ipynb",
+        "relatedNotebooks": [
+          "02 EDAs/01 Prices and physical data.ipynb",
+          "02 EDAs/02 Markets and physical indicators.ipynb"
+        ],
         "analyticalOutputs": [
           "nb-jkm-9-0",
           "nb-jkm-9-1",
@@ -278,7 +306,11 @@
         "worksheet": "NBP_Futures",
         "analysis": "/analysis/eda?result=raw-nbp",
         "manuscriptExhibits": [],
-        "notebook": "03_NBP_EDA.ipynb",
+        "archivedNotebook": "03_NBP_EDA.ipynb",
+        "relatedNotebooks": [
+          "02 EDAs/01 Prices and physical data.ipynb",
+          "02 EDAs/02 Markets and physical indicators.ipynb"
+        ],
         "analyticalOutputs": [
           "nb-nbp-9-0",
           "nb-nbp-9-1",
@@ -316,7 +348,11 @@
         "manuscriptExhibits": [
           "figure-4-4"
         ],
-        "notebook": "12_HDD_Seasonal_Anomaly_EDA.ipynb",
+        "archivedNotebook": "12_HDD_Seasonal_Anomaly_EDA.ipynb",
+        "relatedNotebooks": [
+          "02 EDAs/01 Prices and physical data.ipynb",
+          "02 EDAs/02 Markets and physical indicators.ipynb"
+        ],
         "analyticalOutputs": [
           "nb-hdd-anomaly-9-0",
           "nb-hdd-anomaly-9-1",
@@ -356,7 +392,11 @@
         "manuscriptExhibits": [
           "figure-2-1"
         ],
-        "notebook": "01_TTF_EDA.ipynb",
+        "archivedNotebook": "01_TTF_EDA.ipynb",
+        "relatedNotebooks": [
+          "02 EDAs/01 Prices and physical data.ipynb",
+          "02 EDAs/02 Markets and physical indicators.ipynb"
+        ],
         "analyticalOutputs": [
           "nb-ttf-9-0",
           "nb-ttf-9-1",
@@ -392,7 +432,11 @@
         "worksheet": "Sheet1",
         "analysis": "/analysis/eda?result=raw-wti",
         "manuscriptExhibits": [],
-        "notebook": "06_WTI_EDA.ipynb",
+        "archivedNotebook": "06_WTI_EDA.ipynb",
+        "relatedNotebooks": [
+          "02 EDAs/01 Prices and physical data.ipynb",
+          "02 EDAs/02 Markets and physical indicators.ipynb"
+        ],
         "analyticalOutputs": [
           "nb-wti-9-0",
           "nb-wti-9-1",
@@ -428,7 +472,11 @@
         "worksheet": "Regression_Ready",
         "analysis": "/analysis/eda?result=raw-wind",
         "manuscriptExhibits": [],
-        "notebook": "10_Wind_Generation_EDA.ipynb",
+        "archivedNotebook": "10_Wind_Generation_EDA.ipynb",
+        "relatedNotebooks": [
+          "02 EDAs/01 Prices and physical data.ipynb",
+          "02 EDAs/02 Markets and physical indicators.ipynb"
+        ],
         "analyticalOutputs": [
           "nb-wind-9-0",
           "nb-wind-9-1",
@@ -470,7 +518,11 @@
         "worksheet": null,
         "analysis": "/analysis/eda?result=raw-storage",
         "manuscriptExhibits": [],
-        "notebook": "07_EU_Gas_Storage_EDA.ipynb",
+        "archivedNotebook": "07_EU_Gas_Storage_EDA.ipynb",
+        "relatedNotebooks": [
+          "02 EDAs/01 Prices and physical data.ipynb",
+          "02 EDAs/02 Markets and physical indicators.ipynb"
+        ],
         "analyticalOutputs": [
           "nb-storage-9-0",
           "nb-storage-9-1",
@@ -511,7 +563,10 @@
         "manuscriptExhibits": [
           "figure-g-1"
         ],
-        "notebook": "13 GDELT EDA archive",
+        "archivedNotebook": "13_GDELT_News_EDA_Reproducibility.zip",
+        "relatedNotebooks": [
+          "02 EDAs/03 Conflict news.ipynb"
+        ],
         "analyticalOutputs": [
           "nb-news-acf-pacf",
           "nb-news-annual-shares",
@@ -559,7 +614,10 @@
           "figure-4-5",
           "figure-g-1"
         ],
-        "notebook": "13 GDELT EDA archive",
+        "archivedNotebook": "13_GDELT_News_EDA_Reproducibility.zip",
+        "relatedNotebooks": [
+          "02 EDAs/03 Conflict news.ipynb"
+        ],
         "analyticalOutputs": [
           "nb-news-acf-pacf",
           "nb-news-annual-shares",
@@ -606,7 +664,10 @@
         "manuscriptExhibits": [
           "figure-g-1"
         ],
-        "notebook": "13 GDELT EDA archive",
+        "archivedNotebook": "13_GDELT_News_EDA_Reproducibility.zip",
+        "relatedNotebooks": [
+          "02 EDAs/03 Conflict news.ipynb"
+        ],
         "analyticalOutputs": [
           "nb-news-acf-pacf",
           "nb-news-annual-shares",
@@ -654,7 +715,10 @@
           "figure-4-5",
           "figure-g-1"
         ],
-        "notebook": "13 GDELT EDA archive",
+        "archivedNotebook": "13_GDELT_News_EDA_Reproducibility.zip",
+        "relatedNotebooks": [
+          "02 EDAs/03 Conflict news.ipynb"
+        ],
         "analyticalOutputs": [
           "nb-news-acf-pacf",
           "nb-news-annual-shares",
@@ -677,6 +741,28 @@
           "nb-news-share-descriptives",
           "nb-news-stationarity-diagnostics",
           "nb-news-weekly-reconciliation"
+        ]
+      }
+    ]
+  },
+  "BCOM_Bloomberg_Commodity_Index_Daily_2018_2024.csv": {
+    "url": "https://masterthesisdata2026.blob.core.windows.net/thesis-data/BCOM_Bloomberg_Commodity_Index_Daily_2018_2024.csv",
+    "sha256": "2fd7ceb9ba52baaf69e0b15c7a0f9cd712a057b0fcc465a26ca2b20660cb3f2c",
+    "verifiedOn": "2026-12-19",
+    "observationPeriod": "2018–2024",
+    "name": "Bloomberg Commodity Index (BCOM)",
+    "provider": "Investing.com",
+    "variables": [
+      {
+        "id": "bcom",
+        "field": "Price",
+        "units": "USD excess return index points",
+        "analysis": "/analysis/robustness?result=table-d-6",
+        "manuscriptExhibits": [
+          "table-d-6"
+        ],
+        "relatedNotebooks": [
+          "07 Robustness and Statistical Inference/01 H1 and H2 robustness checks.ipynb"
         ]
       }
     ]

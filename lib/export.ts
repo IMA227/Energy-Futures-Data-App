@@ -32,6 +32,9 @@ export async function createDownload(
     Classification: frame.kind,
     Unit: frame.unit || "As labelled",
     Source: frame.source,
+    ...(frame.relatedNotebooks && {
+      "Related notebooks in Master-Thesis": frame.relatedNotebooks.join(" | "),
+    }),
     Selection: selection,
     Notes: frame.note,
   };

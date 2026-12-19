@@ -8,6 +8,7 @@ import resultFile from "@/data/results.json";
 import contextFile from "@/data/context.json";
 import manuscript from "@/data/manuscript.json";
 import training from "@/data/forecast-training.json";
+import { relatedEdaNotebooks } from "./eda";
 import type { BlobRef, Coverage, Result, Frame, Row, Cell } from "./types";
 export const coverage = coverageFile as Coverage[];
 export const results = resultFile as Result[];
@@ -44,13 +45,16 @@ export async function outputFrame(
   const r = results.find((r) => r.id === id);
   if (r) {
     const obj = await payload<{ columns: string[]; rows: Row[] }>(r.blob);
+    const archive = r.group.startsWith("Notebook · ");
+    const files = r.sources.map((s) => s.path).join(" | ");
     return {
       ...obj,
       id: r.id,
       title: r.title,
       unit: r.unit,
       units: r.units,
-      source: r.sources.map((s) => s.path).join(" | "),
+      source: archive ? "Archived EDA · " + files : files,
+      ...(archive && { relatedNotebooks: relatedEdaNotebooks(r.group.slice("Notebook · ".length)) }),
       sha256: r.blob.sha256,
       verifiedOn: r.verifiedOn,
       note: r.note,
@@ -94,7 +98,7 @@ export async function outputFrame(
       "Final manuscript · " +
       (t.number === "notation" ? "notation" : "Table " + t.number),
     sha256: t.blob?.sha256 ?? manuscript.sha256,
-    verifiedOn: t.origin.verifiedOn ?? manuscript.verifiedOn,
+    verifiedOn: manuscript.verifiedOn,
     note: (section.notes ?? obj.notes).join(" "),
     kind: "Thesis result",
   };

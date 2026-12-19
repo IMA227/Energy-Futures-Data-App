@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { datasets } from "../lib/eda";
+import { bcomFile, datasets, relatedEdaNotebooks } from "../lib/eda";
 import { newsComparisons, isNewsComparison } from "../lib/news-comparison";
 import type { Coverage, Result } from "../lib/types";
 const base = path.join(process.cwd(), "data");
@@ -26,9 +26,12 @@ const sources =
     >
   >("sources.json");
 const notebooks =
-  read<{ dataset: string; notebook: string; sha256: string }[]>(
+  read<{ dataset: string; archivedNotebook: string; sha256: string }[]>(
     "eda-notebooks.json",
   );
+save("eda-notebooks.json", notebooks.map(n => ({
+  ...n, relatedNotebooks: relatedEdaNotebooks(n.dataset),
+})));
 const purpose: Record<string, string> = {
   price: "Describe the level and timing of Dutch TTF repricing.",
   framework:
@@ -94,6 +97,9 @@ const augmented = catalog.map((c) => {
             "XLSX",
           ],
     provenance: views.map((id) => {
+      if (id === "table-d-6") {
+        return { id, source: c.origin.latexLabel, sourceFile: bcomFile, sha256: sources[bcomFile].sha256 };
+      }
       if (isNewsComparison(id)) {
         return { id, sources: newsComparisons[id].sources.map(key => {
           const file = datasets.find(d => d.id === key)!.file;
@@ -116,6 +122,20 @@ const augmented = catalog.map((c) => {
 });
 save("coverage.json", augmented);
 for (const [file, pin] of Object.entries(sources)) {
+  if (file === bcomFile) {
+    const table = catalog.find(c => c.id === "table-d-6");
+    if (!table) throw Error("Missing BCOM table");
+    Object.assign(pin, {
+      name: "Bloomberg Commodity Index (BCOM)",
+      provider: "Investing.com",
+      variables: [{
+        id: "bcom", field: "Price", units: "USD excess return index points",
+        analysis: table.route, manuscriptExhibits: [table.id],
+        relatedNotebooks: ["07 Robustness and Statistical Inference/01 H1 and H2 robustness checks.ipynb"],
+      }],
+    });
+    continue;
+  }
   const views = datasets.filter((d) => d.file === file);
   if (!views.length) throw Error("Unknown raw input " + file);
   const items = views.map((d) => {
@@ -138,7 +158,8 @@ for (const [file, pin] of Object.entries(sources)) {
       worksheet: d.sheet ?? null,
       analysis: "/analysis/eda?result=raw-" + d.id,
       manuscriptExhibits: result,
-      notebook: notebook?.notebook ?? "13 GDELT EDA archive",
+      archivedNotebook: notebook?.archivedNotebook ?? "13_GDELT_News_EDA_Reproducibility.zip",
+      relatedNotebooks: relatedEdaNotebooks(notebook?.dataset ?? "news"),
       analyticalOutputs: releases
         .filter(
           (r) => r.group === "Notebook · " + (notebook?.dataset ?? "news"),

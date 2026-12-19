@@ -90,6 +90,10 @@ def build(nb,hist,verification):
         return data
     # The published SHA values apply to the decoded complete workbook or CSV.
     manifest=json.loads((nb/"source_manifest.json").read_text(encoding="utf-8-sig"))
+    # The benchmark was added after the original notebook release.
+    bcom="BCOM_Bloomberg_Commodity_Index_Daily_2018_2024.csv"
+    if bcom not in manifest:
+        manifest[bcom]=json.loads((META/"sources.json").read_text(encoding="utf-8"))[bcom]
     inputs=json.loads((prep/"effective_input_sources.json").read_text(encoding="utf-8-sig"))["sources"]
     expected={Path(x["path"].replace("\\","/")).name:x["sha256"] for x in inputs}
     live={k:(sha,ok) for k,sha,ok in json.loads(verification.read_text(encoding="utf-8"))}
@@ -97,7 +101,7 @@ def build(nb,hist,verification):
     for name,obj in manifest.items():
         sha=expected.get(name,obj["sha256"])
         if live.get(name)!=(sha,True):raise ValueError("Unverified raw source "+name)
-        raw[name]={"url":obj["url"].split("?")[0],"sha256":sha,"verifiedOn":DATE,"observationPeriod":"2018–2024"}
+        raw[name]={"url":obj["url"].split("?")[0],"sha256":sha,"verifiedOn":obj.get("verifiedOn", DATE) if name==bcom else DATE,"observationPeriod":"2018–2024"}
     save(META/"sources.json",raw)
     # Documented closure schedule is a methodological rule, not a series of prices.
     closures=[{"market":r["Market"],"end":r["Date"],"start":r["PreviousDate"],"evidence":r["Source"]} for r in rows(nb/"calendar_closure_review.csv") if r["Approved"]=="True"]

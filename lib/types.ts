@@ -16,6 +16,7 @@ export type Frame = {
   unit: string;
   note: string;
   source: string;
+  relatedNotebooks?: string[];
   sha256?: string;
   verifiedOn?: string;
   chart?: Chart | null;
@@ -35,7 +36,7 @@ export type Coverage = {
   view: string;
   units: string;
   source: string;
-  origin: { latexLabel: string; pdfPage: number | null; verifiedOn?: string };
+  origin: { latexLabel: string; pdfPage: number | null };
   route: string;
   panels?: number;
   panelTitles?: string[];

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { coverage, results } from "@/lib/results";
-import { datasets } from "@/lib/eda";
+import { bcomFile, datasets } from "@/lib/eda";
 import sources from "@/data/sources.json";
 import manuscript from "@/data/manuscript.json";
 import { APP_REPO, STUDY_REPO, tabs } from "@/lib/research";
@@ -40,10 +40,10 @@ export default function Sources() {
           ))}
           <div>
             <div>
-              <Link href="/analysis/robustness?result=table-d-6#results">Bloomberg Commodity Index (BCOM)</Link>
-              <small>Investing.com · USD excess return index · Daily closing levels, 2018–2024</small>
+              <Link href={sources[bcomFile].variables[0].analysis + "#results"}>{sources[bcomFile].name}</Link>
+              <small>{sources[bcomFile].provider} · USD excess return index · Daily closing levels, {sources[bcomFile].observationPeriod}</small>
             </div>
-            <a href="https://masterthesisdata2026.blob.core.windows.net/thesis-data/BCOM_Bloomberg_Commodity_Index_Daily_2018_2024.csv">Source file ↗</a>
+            <a href={sources[bcomFile].url}>Source file ↗</a>
           </div>
         </div>
       </section>
@@ -75,8 +75,8 @@ export default function Sources() {
       <section>
         <h2>Verification</h2>
         <p>
-          The {manuscript.pages}-page manuscript and the analytical release were
-          checked on {manuscript.verifiedOn}. Table D.6 comes from the 19 December 2026 revision. The release contains{" "}
+          The figures and tables were checked against the {manuscript.pages}-page
+          manuscript on {manuscript.verifiedOn}. The release contains{" "}
           {results.length} named result collections. The SHA-256 fingerprints in
           each export identify the data used for that view.
         </p>

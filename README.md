@@ -20,6 +20,7 @@ The study follows six gas and oil benchmarks from 2018 to 2024 alongside measure
 | --- | --- |
 | Yahoo Finance | Futures prices for Dutch TTF and US Henry Hub gas, the Japan/Korea Marker (JKM) for liquefied natural gas (LNG), and Brent and WTI crude oil. |
 | TradingView | UK National Balancing Point (NBP) gas futures. |
+| [Investing.com](https://www.investing.com/indices/bloomberg-commodity-historical-data) | [Daily closing levels of the Bloomberg Commodity Index (BCOM)](https://masterthesisdata2026.blob.core.windows.net/thesis-data/BCOM_Bloomberg_Commodity_Index_Daily_2018_2024.csv), the USD excess return index used to check H1 and H2 in [Table D.6](https://energy-futures-data-app.vercel.app/analysis/robustness?result=table-d-6#results). |
 | CME Group and ICE | Contract specifications, including how each futures price is quoted. |
 | Gas Infrastructure Europe (GIE) | AGSI reports how full EU gas storage sites are. ALSI reports how much gas EU LNG terminals send into the network and their declared send-out capacity. |
 | Copernicus Climate Change Service | ERA5 and ERA5-Land weather data used to estimate heating needs across the EU and the UK and compare them with seasonal norms. |
@@ -31,6 +32,8 @@ The study follows six gas and oil benchmarks from 2018 to 2024 alongside measure
 The app was built with **TypeScript**, **React** and **Next.js**. The layout is styled with **CSS**, and the interactive charts are rendered with **Apache ECharts**. **Python** scripts prepare the tables and results from the thesis and research notebooks.
 
 The app reads the original files from Azure Blob Storage. It uses `papaparse` for CSV files, `fflate` and `fast-xml-parser` to read Excel workbooks, and `write-excel-file` for Excel downloads. When you switch models, the app loads the results saved during the research.
+
+The [three notebooks in 02 EDAs](https://github.com/IMA227/Master-Thesis/tree/main/02%20EDAs) group the exploratory work by topic. The first two cover prices and physical indicators, and the third covers news. Downloads of earlier exploratory tables identify the original archive and point to the related notebooks. Some of those tables use consecutive provider observations before the trading calendar checks.
 
 <details>
 <summary>Run locally and verify the data</summary>

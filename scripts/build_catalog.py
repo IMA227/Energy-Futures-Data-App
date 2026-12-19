@@ -10,6 +10,7 @@ import gzip
 import json
 import re
 from collections import Counter
+from datetime import date
 from pathlib import Path
 from pypdf import PdfReader
 
@@ -394,7 +395,7 @@ def compile_catalog(tex_file,pdf_file,release_dir):
             else: entry["blob"]=release(release_dir,slug,payload)
         coverage.append(entry)
     save(META/"coverage.json",coverage);save(META/"context.json",contexts)
-    save(META/"manuscript.json",{"title":"The Russian Invasion of Ukraine and European Energy Futures Prices: Event-Study Evidence from Gas and Oil Markets, 2018–2024","sha256":digest(pdf_file.read_bytes()),"texSha256":digest(tex_file.read_bytes()),"pages":len(pages),"numberedFigures":counts["figure"],"numberedTables":counts["table"],"additionalTables":["Abbreviations and notation"],"nonAnalyticalGraphics":["University logo on title page","Author declaration"],"verifiedOn":"2026-12-17"})
+    save(META/"manuscript.json",{"title":"The Russian Invasion of Ukraine and European Energy Futures Prices: Event-Study Evidence from Gas and Oil Markets, 2018–2024","sha256":digest(pdf_file.read_bytes()),"texSha256":digest(tex_file.read_bytes()),"pages":len(pages),"numberedFigures":counts["figure"],"numberedTables":counts["table"],"additionalTables":["Abbreviations and notation"],"nonAnalyticalGraphics":["University logo on title page","Author declaration"],"verifiedOn":date.today().isoformat()})
     print(dict(counts),"and notation",sum(e.get("panels",0) for e in coverage),"table panels")
 
 if __name__=="__main__":

@@ -146,7 +146,7 @@ def extend(nb,hist,add,raw):
             if isinstance(a,(int,float)):byyear[record["Date"][:4]].append(a)
         checkkey="Mean_Close" if i<6 else "Mean"
         agrees=bool(annual) and all(y in byyear and any(str(r.get("Index"))==y and r.get(checkkey) is not None and abs(mean(byyear[y])-float(r[checkkey]))<.00001 for r in annual) for y in [str(y) for y in range(2018,2025)])
-        audit.append({"dataset":code,"notebook":path.name,"sha256":hashlib.sha256(path.read_bytes()).hexdigest(),"annualMeansMatchFinalSeries":agrees,"declaredAnnualMeanColumn":checkkey})
+        audit.append({"dataset":code,"archivedNotebook":path.name,"sha256":hashlib.sha256(path.read_bytes()).hexdigest(),"annualMeansMatchFinalSeries":agrees,"declaredAnnualMeanColumn":checkkey})
         if not agrees:continue
         for ci,cell in enumerate(cells):
             source_lines="".join(cell["source"]).splitlines()
