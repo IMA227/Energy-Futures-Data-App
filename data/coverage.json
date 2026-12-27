@@ -2559,13 +2559,14 @@
       "Panel B. Centred matched-return comparisons",
       "Panel C. Descriptive variance comparisons",
       "Panel D. H2 covariance sensitivity on the unchanged matched sample",
-      "Panel E. Unequal-variance sensitivity under independent observations"
+      "Panel E. Unequal-variance sensitivity under independent observations",
+      "Panel F. H1 and H2 by final event session (log pp)"
     ],
-    "panels": 5,
+    "panels": 6,
     "blob": {
-      "file": "table-d-2-f47f4a0f7cd86c20.json.gz",
-      "sha256": "f47f4a0f7cd86c20591644c9a2cb90779e7093a3c4e1d532c427fc9ea9675854",
-      "bytes": 4035
+      "file": "table-d-2-81251fe159042d4c.json.gz",
+      "sha256": "81251fe159042d4cde6414f71f918f4eb104799eb94c26f8235f2d58711df317",
+      "bytes": 4902
     },
     "component": "FramePanel",
     "purpose": "Primary-window sensitivity comparisons",
@@ -3170,6 +3171,53 @@
       {
         "id": "table-e-6",
         "source": "tab:weekly-influence"
+      }
+    ]
+  },
+  {
+    "id": "table-e-7",
+    "kind": "table",
+    "number": "E.7",
+    "caption": "HDD coefficients by timing of the physical indicators on 135 common weeks",
+    "tab": "robustness",
+    "view": "table",
+    "source": "Manuscript table transcription",
+    "units": "As labelled in the original columns and notes",
+    "origin": {
+      "latexLabel": "tab:hdd-timing",
+      "pdfPage": 109
+    },
+    "assets": [],
+    "route": "/analysis/robustness?result=table-e-7",
+    "exports": [
+      "csv",
+      "xlsx"
+    ],
+    "panelTitles": [
+      "Panel A"
+    ],
+    "panels": 1,
+    "blob": {
+      "file": "table-e-7-8be9a5cd3c98309e.json.gz",
+      "sha256": "8be9a5cd3c98309ee51536799f5aba9e92a00703df1645dc2668c88015f1f129",
+      "bytes": 550
+    },
+    "component": "FramePanel",
+    "purpose": "HDD coefficients by timing of the physical indicators on 135 common weeks",
+    "viewIds": [
+      "table-e-7"
+    ],
+    "interactions": [
+      "sort",
+      "search",
+      "pagination",
+      "CSV",
+      "XLSX"
+    ],
+    "provenance": [
+      {
+        "id": "table-e-7",
+        "source": "tab:hdd-timing"
       }
     ]
   },

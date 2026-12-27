@@ -59,7 +59,7 @@ def build(nb,hist,verification):
     forecast=new/"10_Machine_Learning_Forecasts"/"full_verified_gcp_hdd28"
     unc=new/"11_Forecast_Uncertainty";gen=new/"13_Generation_Sensitivity";inf=new/"14_Targeted_Validation"
     files_digest={}
-    def add(key,title,tab,paths,x=None,ys=(),unit="",facet=(),note="",series=None,chart="line",transform=None,group=None,default=None,source_rows=None,kind="Thesis result",facet_by=None,units=None):
+    def add(key,title,tab,paths,x=None,ys=(),unit="",facet=(),note="",series=None,chart="line",transform=None,group=None,default=None,source_rows=None,kind="Thesis result",facet_by=None,units=None,verified_on=DATE):
         paths=[paths] if isinstance(paths,Path) else paths
         data=source_rows if source_rows is not None else [dict(row) for p in paths for row in rows(p)]
         if transform is not None: data=transform(data)
@@ -70,11 +70,13 @@ def build(nb,hist,verification):
             if k and k not in fields: raise ValueError(f"{key}: no {k} among {fields}")
         def ref(p):
             if p not in files_digest:files_digest[p]=digest(p.read_bytes())
+            if p.parent == META/"review-inputs":
+                return {"path":p.relative_to(META).as_posix(),"sha256":files_digest[p]}
             loc=p.relative_to(nb).as_posix() if p.is_relative_to(nb) else (p.relative_to(nb.parents[2]).as_posix() if p.is_relative_to(nb.parents[2]) else "historical/"+p.name)
             return {"path":loc,"sha256":files_digest[p]}
         payload={"columns":fields,"rows":[[row.get(k) for k in fields] for row in data]}
         results.append({"id":key,"title":title,"tab":tab,"group":group or title,"unit":unit,"x":x,"ys":ys,"series":series,"filters":facet,"default":default or {},"chart":chart,"note":note,"kind":kind,
-                        "sources":[ref(p) for p in paths],"count":len(data),"verifiedOn":DATE,"blob":release(release_dir,key,payload),
+                        "sources":[ref(p) for p in paths],"count":len(data),"verifiedOn":verified_on,"blob":release(release_dir,key,payload),
                         **({"facetBy":facet_by} if facet_by else {}), **({"units":units} if units else {})})
     def scale(keys):
         def do(data):
@@ -162,7 +164,11 @@ def build(nb,hist,verification):
         if ident=="news-models":paths=[p for p in paths if p.stem.split("_")[0] in ["D0","W0","DAll","WAll","DPanel","WPanel"] and "original" not in p.name]
         else:paths=[p for p in paths if p.name.startswith(ident+"_")]
         paths=[p for p in paths if "HAC_SE" in rows(p)[0] and "term" in rows(p)[0]]
-        add(ident+"-coefs",name+" coefficients","ols",paths,"term",["coefficient","CI_low","CI_high"],"log pp per indicated increment",["model"],chart="bar",default={"model":ident+"_main" if ident!="news-models" else "DAll"},transform=coefficient_records,note="HAC estimates and 95% limits use the increments in the table. Lagged-return slopes measure log pp per one log pp of lagged return.")
+        if ident=="weekly":
+            paths.append(META/"review-inputs"/"weekly_current_HDD_only_coefficients.csv")
+        add(ident+"-coefs",name+" coefficients","ols",paths,"term",["coefficient","CI_low","CI_high"],"log pp per indicated increment",["model"],chart="bar",default={"model":ident+"_main" if ident!="news-models" else "DAll"},transform=coefficient_records,
+            verified_on="2026-12-27" if ident=="weekly" else DATE,
+            note="HAC estimates and 95% limits use the increments in the table. Lagged-return slopes measure log pp per one log pp of lagged return.")
     add("h5","Cumulative physical lag coefficients","ols",weekly/"H5_cumulative_effects.csv","mechanism",["sum_coefficients"],"log pp per indicated increment",["model"],series="model",chart="scatter",transform=scale(["sum_coefficients","HAC_SE","CI_low","CI_high"]),default={"model":"weekly_main"},note="Points give estimated weekly return changes. Whiskers show HAC 95% confidence intervals. H5 signs beside the physical increments give the predicted directions.")
     add("fit","Daily and weekly news-model fit","ols",news/"within_frequency_fit_comparisons.csv","model","adjusted_R2","adjusted R²",["frequency"],chart="bar",transform=scale(["residual_RMSE","residual_MAE"]),note="Residual RMSE and MAE are in log percentage points. Adjusted R² is dimensionless.")
     diag=[daily/"daily_main_diagnostics.csv",weekly/"weekly_main_diagnostics.csv"]

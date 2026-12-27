@@ -43,7 +43,7 @@ TABLE_GROUPS = {
     "event-study": "3.1 6.1 6.5 6.6 8.1",
     "benchmarks": "5.1 6.2 6.3 6.4", "did": "D.3",
     "ols": "7.1 7.4 7.5 B.1 B.2 E.1 E.2 E.3 E.4 G.2",
-    "robustness": "5.2 6.7 7.2 7.3 C.2 C.3 D.1 D.2 D.4 D.5 D.6 E.5 E.6",
+    "robustness": "5.2 6.7 7.2 7.3 C.2 C.3 D.1 D.2 D.4 D.5 D.6 E.5 E.6 E.7",
     "mean-forecasting": "7.6 C.1 F.3 F.4 G.3",
     "quantile-forecasting": "7.7 7.8 F.1 F.2",
 }
@@ -227,7 +227,7 @@ def labelled_panels(no, blocks, caption):
     split_blocks = []
     for typ, block in blocks:
         if no == "D.2":
-            heads = list(re.finditer(r"\{\\small\\bfseries Panel [A-E]\.", block))
+            heads = list(re.finditer(r"\{\\small\\bfseries Panel [A-F]\.", block))
             if len(heads) > 1:
                 positions = [0, *(h.start() for h in heads[1:]), len(block)]
                 split_blocks.extend((typ, block[a:b]) for a, b in zip(positions, positions[1:]))
@@ -236,7 +236,11 @@ def labelled_panels(no, blocks, caption):
     for typ, block in split_blocks:
         group = panels(block, typ)
         notes = block_notes(block)
-        heading = re.search(r"\{\\small\\bfseries (Panel [A-E].*?)\\par\}", block, re.S)
+        if no == "D.2" and "Panel F." in block:
+            # Panel F's note is plain text in the minipage below the table.
+            note = block.split(r"\end{tabular*}")[-1].split(r"\raggedright", 1)[1]
+            notes = [text(note.split(r"\end{minipage}", 1)[0])]
+        heading = re.search(r"\{\\small\\bfseries (Panel [A-F].*?)\\par\}", block, re.S)
         if heading and len(group) == 1:
             group[0]["heading"] = text(heading[1])
         elif not out and len(group) == 1 and " — Panel A" in caption:
@@ -265,6 +269,12 @@ def labelled_panels(no, blocks, caption):
     elif no == "A.5":
         out[0]["heading"] = "Physical data and coverage"
         out[1]["heading"] = "Forecast origins affected"
+    elif no in {"D.2", "E.7"}:
+        for panel in out:
+            if no == "E.7" or panel.get("heading", "").startswith("Panel F."):
+                for row in panel["rows"]:
+                    for i in ([2] if no == "E.7" else [3, 5]):
+                        row[i] = re.sub(r",\s*", ", ", row[i])
     elif no == "D.6":
         for panel in out:
             panel["heading"] = panel["heading"].replace(",", ", ")

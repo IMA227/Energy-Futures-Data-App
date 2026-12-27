@@ -12,5 +12,15 @@
     "University logo on title page",
     "Author declaration"
   ],
-  "verifiedOn": "2026-12-19"
+  "verifiedOn": "2026-12-19",
+  "supplement": {
+    "sha256": "c1fdddec7648fabc3f6fa18416c0c2b3d3134fd4122e7f2af254b649d9657b69",
+    "texSha256": "df6be9d793571cabe6f26d25cdb352c6d956d92fe97afed77f43635d13746b47",
+    "pages": 115,
+    "verifiedOn": "2026-12-27",
+    "pdfPages": {
+      "D.2 Panel F": 102,
+      "E.7": 109
+    }
+  }
 }

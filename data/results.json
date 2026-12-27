@@ -1466,14 +1466,18 @@
       {
         "path": "Notebooks_Output_Weekly_HDD_20261205/07_Weekly_Adjustment_Model/weekly_storage_volume_gap_coefficients.csv",
         "sha256": "adce0085db767748641b50c96828b78d0f99796a05108502b41a70da65e0b752"
+      },
+      {
+        "path": "review-inputs/weekly_current_HDD_only_coefficients.csv",
+        "sha256": "1572abb4c239a4b6a07852e9630dd832e28ff273490cfd32f6788c11b73448b3"
       }
     ],
-    "count": 300,
-    "verifiedOn": "2026-12-08",
+    "count": 318,
+    "verifiedOn": "2026-12-27",
     "blob": {
-      "file": "weekly-coefs-7d248c611c178a94.json.gz",
-      "sha256": "7d248c611c178a9422cf7a803b611ab4a4287de00ecde5038b5a9e18340a9a33",
-      "bytes": 58434
+      "file": "weekly-coefs-59f60f99069b2d8e.json.gz",
+      "sha256": "59f60f99069b2d8e4ff94e16d5e724955f95c0104944ec9a6572857f1a06e5cd",
+      "bytes": 65056
     }
   },
   {

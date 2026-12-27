@@ -11,6 +11,7 @@ import training from "@/data/forecast-training.json";
 import { relatedEdaNotebooks } from "./eda";
 import type { BlobRef, Coverage, Result, Frame, Row, Cell } from "./types";
 export const coverage = coverageFile as Coverage[];
+export const revision = (manuscript as { supplement?: { pages: number; verifiedOn: string } }).supplement;
 export const results = resultFile as Result[];
 type Printed = {
   title: string;
@@ -86,8 +87,9 @@ export async function outputFrame(
       ? Number(s.replaceAll(",", ""))
       : s || null;
   const title = t.number === "notation" ? obj.title : `Table ${t.number} · ${obj.title}`;
+  const supplement = id === "table-e-7" || (id === "table-d-2" && panel === 5);
   return {
-    ...(id === "table-d-6" && { id }),
+    ...((id === "table-d-6" || supplement) && { id }),
     columns: labels,
     rows: section.rows.map((r) => r.map(number)),
     title: obj.panels.length > 1
@@ -98,7 +100,7 @@ export async function outputFrame(
       "Final manuscript · " +
       (t.number === "notation" ? "notation" : "Table " + t.number),
     sha256: t.blob?.sha256 ?? manuscript.sha256,
-    verifiedOn: manuscript.verifiedOn,
+    verifiedOn: supplement && revision ? revision.verifiedOn : manuscript.verifiedOn,
     note: (section.notes ?? obj.notes).join(" "),
     kind: "Thesis result",
   };

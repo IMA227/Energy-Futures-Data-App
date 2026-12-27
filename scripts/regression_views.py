@@ -23,6 +23,10 @@ def coefficient_records(records):
                                    if persistence else "log pp per model increment")
         if model == "weekly_common_no_seasonality":
             out["Specification detail"] = "One physical lag; month indicators omitted."
+        elif model == "weekly_current_HDD_only":
+            out["Specification detail"] = ("Only HDD enters in the current week. The other five physical indicators "
+                                           "are lagged by one week. Table E.7 uses 135 common weeks, month effects "
+                                           "and a four-week Bartlett HAC bandwidth.")
         elif model == "weekly_current_weather_generation":
             out["Specification detail"] = "Current-week HDD, wind and hydropower; other physical controls lagged."
         elif model == "weekly_main":

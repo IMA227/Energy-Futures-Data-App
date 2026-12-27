@@ -160,6 +160,7 @@ test("OLS distinguishes absolute returns, mixed models, lag slopes and rounded f
   assert.doesNotMatch(read(d, d.rows), /17.01|conditional estimate/);
   assert.match(read(d, selected(d, { term: "Return_lag1" })), /0.0178.*dimensionless/);
   assert.match(read(w, selected(w, { term: "Y_L1" })), /0.0873.*dimensionless/);
+  assert.match(read(w, selected(w, { model: "weekly_current_HDD_only", term: "HDD" })), /current week’s HDD anomaly/);
   assert.match(read(fit, selected(fit, { frequency: "daily" })), /0.0354.*0.0354/);
   assert.match(read(fit, selected(fit, { frequency: "weekly" })), /0.1050/);
 });

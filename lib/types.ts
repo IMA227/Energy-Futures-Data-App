@@ -82,6 +82,7 @@ export function columnTitle(frame: Frame, key: string): string {
 const labels: Record<string, string> = {
   daily_main: "Daily baseline · HAC 7",
   weekly_main: "Weekly baseline · one lag · HAC 4",
+  weekly_current_HDD_only: "Current-week HDD only · 135 weeks · Table E.7",
   Baseline_generation: "Wind and B11",
   Omit_wind_hydro: "Neither",
   generation_inputs: "Generation inputs",

@@ -19,7 +19,7 @@ function records(id: string): Record<string, Cell>[] {
 test("Table E.4 keeps dimensionless persistence and one copy of each coefficient", () => {
   for (const [id, count, term, expected] of [
     ["daily-coefs", 246, "Return_lag1", "0.0178"],
-    ["weekly-coefs", 300, "Y_L1", "0.0873"],
+    ["weekly-coefs", 318, "Y_L1", "0.0873"],
   ] as const) {
     const rows = records(id);
     assert.equal(rows.length, count);
@@ -34,6 +34,21 @@ test("Table E.4 keeps dimensionless persistence and one copy of each coefficient
   assert.equal(Number(fit.find(r => r.model === "W0")?.residual_RMSE).toFixed(4), "9.0668");
   assert.match(String(records("weekly-coefs").find(r => r.model === "weekly_common_no_seasonality")?.["Specification detail"]), /omitted/);
   assert.match(String(records("weekly-coefs").find(r => r.model === "weekly_current_weather_generation")?.["Specification detail"]), /Current-week/);
+});
+
+test("Table E.7 changes only HDD timing on the common weekly sample", () => {
+  const rows = records("weekly-coefs");
+  const terms = (model: string) => rows.filter(r => r.model === model).map(r => r.term);
+  const isolated = "weekly_current_HDD_only";
+  assert.deepEqual(terms(isolated), terms("weekly_robust_common_baseline").map(t => t === "HDD_L1" ? "HDD" : t));
+  assert.equal(terms(isolated).length, 18);
+  const hdd = rows.find(r => r.model === isolated && r.term === "HDD");
+  assert.ok(hdd);
+  assert.match(String(hdd["Specification detail"]), /135 common weeks/);
+  assert.deepEqual(
+    ["coefficient", "HAC_SE", "CI_low", "CI_high", "p_two_sided"].map(k => Number(hdd[k]).toFixed(4)),
+    ["0.0778", "0.0864", "-0.0915", "0.2471", "0.3680"],
+  );
 });
 
 test("saved notebook sample definitions remain distinct from final model diagnostics", () => {

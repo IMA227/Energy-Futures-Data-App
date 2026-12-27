@@ -63,9 +63,9 @@ test("all manuscript exhibits have a verified route, source and underlying panel
   assert.equal(
     coverage.filter((c) => c.kind === "table" && c.number !== "notation")
       .length,
-    m.numberedTables,
+    m.numberedTables + 1, // Table E.7 was added in the revised manuscript.
   );
-  assert.equal(coverage.length, 77);
+  assert.equal(coverage.length, 78);
   assert.equal(new Set(coverage.map(c => c.id)).size, coverage.length);
   assert.equal(new Set(coverage.map(c => c.origin.latexLabel)).size, coverage.length);
   let panels = 0, rows = 0;
@@ -97,8 +97,8 @@ test("all manuscript exhibits have a verified route, source and underlying panel
       assert.doesNotMatch(JSON.stringify(p), /\\\\[a-zA-Z]+/);
     }
   }
-  assert.equal(panels, 78);
-  assert.equal(rows, 465);
+  assert.equal(panels, 80);
+  assert.equal(rows, 474);
   const glossary = table("notation").panels[0].rows;
   const index = glossary.findIndex(row => row[0] === "BCOM");
   assert.deepEqual(glossary[index], ["BCOM", "Bloomberg Commodity Index"]);
@@ -137,10 +137,38 @@ test("Table D.6 keeps both BCOM models and all four bandwidths per hypothesis", 
   assert.match(notes.join(" "), /eight event returns.*do not test the difference between benchmarks/);
 });
 
+test("event endpoints and weekly HDD timing match Tables D.2 F and E.7", () => {
+  const panel = table("D.2").panels[5];
+  assert.match(panel.heading!, /Panel F.*H1 and H2/);
+  assert.match(panel.notes![0], /24 February 2022.*three TTF sessions/);
+  assert.deepEqual(panel.rows, [
+    ["+5", "3 March", "54.52", "[-1.99, 111.04]", "52.57", "[1.08, 104.05]"],
+    ["+6", "4 March", "71.73", "[11.05, 132.42]", "63.77", "[11.96, 115.57]"],
+    ["+7", "7 March", "87.49", "[24.68, 150.29]", "83.26", "[27.03, 139.50]"],
+    ["+8", "8 March", "80.97", "[15.32, 146.62]", "83.31", "[28.86, 137.75]"],
+    ["+9", "9 March", "48.22", "[-64.59, 161.04]", "50.62", "[-46.33, 147.56]"],
+    ["+10", "10 March", "26.47", "[-123.09, 176.03]", "26.59", "[-111.95, 165.13]"],
+  ]);
+  const timing = table("E.7");
+  assert.match(timing.title, /135 common weeks/);
+  assert.match(timing.notes[0], /one-week lag.*four calendar weeks/);
+  const weekly = records("weekly-coefs");
+  const models = ["weekly_robust_common_baseline", "weekly_current_HDD_only", "weekly_current_weather_generation"];
+  assert.equal(timing.panels[0].rows.length, models.length);
+  models.forEach((model, i) => {
+    const row = weekly.find(r => r.model === model && r.term === (i ? "HDD" : "HDD_L1"));
+    assert.ok(row);
+    const fixed = (key: string) => Number(row[key]).toFixed(4);
+    assert.deepEqual(timing.panels[0].rows[i].slice(1), [
+      fixed("coefficient"), "[" + fixed("CI_low") + ", " + fixed("CI_high") + "]", fixed("p_two_sided"),
+    ]);
+  });
+});
 test("the December manuscript maps new and renumbered exhibits to their source labels", () => {
   for (const [id, label, page, tab] of [
     ["table-d-5", "tab:ttf-contract-gains", 110, "robustness"],
     ["table-e-6", "tab:weekly-influence", 115, "robustness"],
+    ["table-e-7", "tab:hdd-timing", 109, "robustness"],
     ["figure-g-1", "fig:news-source-comparison", 119, "eda"],
     ["table-g-1", "tab:news-source-statistics", 119, "eda"],
     ["table-g-2", "tab:panel-reg", 120, "ols"],
@@ -205,7 +233,7 @@ test("panel-specific inference, measurement units, citations and PDF locations s
   assert.match(hac.heading!, /bandwidth sensitivity/);
   assert.match(hac.notes!.join(" "), /Only the bandwidth varies/);
   const robust = table("D.2").panels;
-  assert.deepEqual(robust.map(p => p.rows.length), [12, 22, 6, 8, 2]);
+  assert.deepEqual(robust.map(p => p.rows.length), [12, 22, 6, 8, 2, 6]);
   const welch = robust[4];
   assert.match(welch.heading!, /Unequal-variance sensitivity/);
   assert.deepEqual(welch.columns, ["Hypothesis","Ref. n","Event n","Estimate","SE","df","95% interval","p"]);

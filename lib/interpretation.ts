@@ -198,6 +198,7 @@ function slopeReading(s: Selection, row: Row) {
     return `The lagged-return slope was ${value.toFixed(4).replace("-", "−")} log pp per 1 log pp of lagged return (dimensionless).`;
   const name = term === "Event" ? "Event [0, +7]" : term === "Event30" ? "Event [0, +30]" : s.text(row, "term");
   const unit = term.startsWith("News") ? " per percentage point of news attention"
+    : term === "HDD" && model === "weekly_current_HDD_only" ? " per degree-day of the current week’s HDD anomaly"
     : term === "HDD_L1" ? " per degree-day of the preceding week’s HDD anomaly"
     : term === "HDD" && s.id !== "weekly-coefs" && !model.startsWith("W") ? " per additional heating degree-day"
     : term.startsWith("Event") ? "" : " per model increment";

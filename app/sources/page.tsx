@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { coverage, results } from "@/lib/results";
+import { coverage, results, revision } from "@/lib/results";
 import { bcomFile, datasets } from "@/lib/eda";
 import sources from "@/data/sources.json";
 import manuscript from "@/data/manuscript.json";
@@ -75,8 +75,11 @@ export default function Sources() {
       <section>
         <h2>Verification</h2>
         <p>
-          The figures and tables were checked against the {manuscript.pages}-page
-          manuscript on {manuscript.verifiedOn}. The release contains{" "}
+          The original figures and tables were checked against the {manuscript.pages}-page
+          manuscript on {manuscript.verifiedOn}.{" "}
+          {revision && <>Table D.2, Panel F and Table E.7 were checked against the
+            {" "}{revision.pages}-page revision on {revision.verifiedOn}.{" "}</>}
+          The release contains{" "}
           {results.length} named result collections. The SHA-256 fingerprints in
           each export identify the data used for that view.
         </p>
