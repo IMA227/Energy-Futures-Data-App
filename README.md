@@ -25,7 +25,7 @@ The study follows six gas and oil benchmarks from 2018 to 2024 alongside measure
 | Gas Infrastructure Europe (GIE) | AGSI reports how full EU gas storage sites are. ALSI reports how much gas EU LNG terminals send into the network and their declared send-out capacity. |
 | Copernicus Climate Change Service | ERA5 and ERA5-Land weather data used to estimate heating needs across the EU and the UK and compare them with seasonal norms. |
 | ENTSO-E Transparency Platform | Wind generation and hydropower from the “Run-of-river and poundage” category (B11), each tracked across 26 countries. |
-| GDELT WEB | The share of news coverage devoted to the conflict, measured across eligible web sources and separately for a panel of 12 European newspapers. |
+| GDELT WEB | The share of news coverage devoted to the conflict, measured across all eligible web sources. |
 
 ## How the app works
 
