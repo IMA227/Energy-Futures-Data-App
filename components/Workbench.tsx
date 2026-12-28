@@ -5,7 +5,6 @@ import {
   chartChoices, evidenceSlice, families, hypothesisResults, resultMenu, selectedEvidence, type Item,
 } from "@/lib/results-menu";
 import { forecastOptions } from "@/lib/forecast-explorer";
-import { isNewsComparison, newsComparisons } from "@/lib/news-comparison";
 import type { Coverage } from "@/lib/types";
 import FramePanel, { Notice } from "./FramePanel";
 import { useFrame } from "./useFrame";
@@ -82,10 +81,9 @@ export default function Workbench({
   const routes = entry?.kind === "figure" ? figureViews[entry.view] : [];
   const view = routes[panel] ?? member ?? parent;
   const raw = view.startsWith("raw-") ? view.slice(4) : "";
-  const notebook = /^(media|panel)/.test(raw) ? "news" : raw === "capacity" ? "lng" : raw;
+  const notebook = raw.startsWith("media") ? "news" : raw === "capacity" ? "lng" : raw;
   const options = forecastOptions(id);
-  const preset = id === "figure-g-2" || id === "annual-r2" ? "annual-r2"
-    : options.generation ? id : view;
+  const preset = options.generation ? id : view;
   const groupNames = [...new Set(section.entries.map(e => e.group))];
 
   function content() {
@@ -188,9 +186,7 @@ export default function Workbench({
         <label>
           Figure panel
           <select value={panel} onChange={e => choose(entry!.id, Number(e.target.value))}>
-            {routes.map((r, i) => <option key={r} value={i}>
-              {isNewsComparison(r) ? newsComparisons[r].title : menu.title(r)}
-            </option>)}
+            {routes.map((r, i) => <option key={r} value={i}>{menu.title(r)}</option>)}
           </select>
         </label>
       )}

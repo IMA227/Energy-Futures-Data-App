@@ -95,7 +95,7 @@ export default function ForecastStages({ tab }: { tab: "mean-forecasting" | "qua
                   <label>
                     News specification
                     <select value={variant} onChange={e => setVariant(e.target.value)}>
-                      {["NoNews", "AllMediaNews", "PanelNews"].map(v =>
+                      {["NoNews", "AllMediaNews"].map(v =>
                         <option key={v} value={v}>{prettify(v)}</option>)}
                     </select>
                   </label>

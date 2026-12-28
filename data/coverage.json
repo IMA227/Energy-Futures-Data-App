@@ -2047,49 +2047,6 @@
     ]
   },
   {
-    "id": "table-a-3",
-    "kind": "table",
-    "number": "A.3",
-    "caption": "Selected newspaper sources",
-    "tab": "eda",
-    "view": "table",
-    "source": "Manuscript table transcription",
-    "units": "As labelled in the original columns and notes",
-    "origin": {
-      "latexLabel": "tab:4-7",
-      "pdfPage": 101
-    },
-    "assets": [],
-    "route": "/analysis/eda?result=table-a-3",
-    "exports": [
-      "csv",
-      "xlsx"
-    ],
-    "panelTitles": [
-      "Selected outlets",
-      "Joint coverage"
-    ],
-    "panels": 2,
-    "component": "FramePanel",
-    "purpose": "Selected newspaper sources",
-    "viewIds": [
-      "table-a-3"
-    ],
-    "interactions": [
-      "sort",
-      "search",
-      "pagination",
-      "CSV",
-      "XLSX"
-    ],
-    "provenance": [
-      {
-        "id": "table-a-3",
-        "source": "tab:4-7"
-      }
-    ]
-  },
-  {
     "id": "table-a-4",
     "kind": "table",
     "number": "A.4",
@@ -3246,8 +3203,8 @@
     ],
     "panels": 2,
     "blob": {
-      "file": "table-f-1-0d048dd766e69423.json.gz",
-      "sha256": "0d048dd766e6942374b3b83963fa6e0b11039bd58b760983d3e1713534608356",
+      "file": "table-f-1-361c5f5b661b9726.json.gz",
+      "sha256": "361c5f5b661b972641e069f88bb38a4273d685729e78ff6e64289dae79cb9e13",
       "bytes": 961
     },
     "component": "FramePanel",
@@ -3341,9 +3298,9 @@
     ],
     "panels": 1,
     "blob": {
-      "file": "table-f-3-4b6226b31258e788.json.gz",
-      "sha256": "4b6226b31258e7884d48c88ff00a8a2b3bb2800fec9c37f845ee1885d12ba7ae",
-      "bytes": 424
+      "file": "table-f-3-5eb61c8594e60e4a.json.gz",
+      "sha256": "5eb61c8594e60e4add16990192480c1d4ce9f2a8e721b01c2ba0d25221439c3d",
+      "bytes": 372
     },
     "component": "FramePanel",
     "purpose": "Selected annual mean-forecast comparisons",
@@ -3391,9 +3348,9 @@
     ],
     "panels": 4,
     "blob": {
-      "file": "table-f-4-b02b30b44d362592.json.gz",
-      "sha256": "b02b30b44d3625920f792cef73e314fa490d7cafe96a2b1910228f330f72e2d7",
-      "bytes": 1847
+      "file": "table-f-4-76324cfa5a1d858e.json.gz",
+      "sha256": "76324cfa5a1d858ea056b0eed5a01f23cadd16a0795cd1e9c890f98d2f2cd876",
+      "bytes": 1667
     },
     "component": "FramePanel",
     "purpose": "Forecast performance without wind and B11 hydropower",
@@ -3411,255 +3368,6 @@
       {
         "id": "table-f-4",
         "source": "tab:forecast-generation-omission"
-      }
-    ]
-  },
-  {
-    "id": "figure-g-1",
-    "kind": "figure",
-    "number": "G.1",
-    "caption": "Conflict news indicator for the newspaper panel and all media, by day and week",
-    "tab": "eda",
-    "view": "news-sources",
-    "source": "GDELT all-media and newspaper panel",
-    "units": "% of eligible URL-days",
-    "origin": {
-      "latexLabel": "fig:news-source-comparison",
-      "pdfPage": 119
-    },
-    "assets": [
-      "thesis_image26.png"
-    ],
-    "route": "/analysis/eda?result=figure-g-1",
-    "exports": [
-      "csv",
-      "xlsx"
-    ],
-    "component": "Workbench",
-    "purpose": "Compare coverage by the broader news universe and the restricted newspaper panel.",
-    "viewIds": [
-      "news-comparison-daily",
-      "news-comparison-weekly"
-    ],
-    "interactions": [
-      "select panel or inputs where applicable",
-      "chart and table",
-      "CSV",
-      "XLSX"
-    ],
-    "provenance": [
-      {
-        "id": "news-comparison-daily",
-        "sources": [
-          {
-            "sourceFile": "daily_all_media_no_Panel_2018-01-01_2024-12-31.csv",
-            "sha256": "31bb9e99c3436de2ab023bd0a812c2207e861f9e275f99a6ca1e75358a440818"
-          },
-          {
-            "sourceFile": "daily_12Panel_2018-01-01_2024-12-31.csv",
-            "sha256": "bc68ea5119d50ded4f76f9788cc5eb22986894e9406a6ef1308ddca82236ad86"
-          }
-        ]
-      },
-      {
-        "id": "news-comparison-weekly",
-        "sources": [
-          {
-            "sourceFile": "weekly_all_media_no_Panel_2018-01-01_2024-12-31.csv",
-            "sha256": "ef169a0ad27e585890a313c06a0475f29883758601139e903f7eb7371a658f9a"
-          },
-          {
-            "sourceFile": "weekly_12Panel_2018-01-01_2024-12-31.csv",
-            "sha256": "e4f726cc3b066331e0c83dba272e5b69af34f5d55fbeee321d9be6a5c9c4a16a"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "table-g-1",
-    "kind": "table",
-    "number": "G.1",
-    "caption": "Conflict news shares and correlations between sources",
-    "tab": "eda",
-    "view": "table",
-    "source": "Manuscript table transcription",
-    "units": "As labelled in the original columns and notes",
-    "origin": {
-      "latexLabel": "tab:news-source-statistics",
-      "pdfPage": 119
-    },
-    "assets": [],
-    "route": "/analysis/eda?result=table-g-1",
-    "exports": [
-      "csv",
-      "xlsx"
-    ],
-    "panelTitles": [
-      "Conflict news shares",
-      "Correlations between sources"
-    ],
-    "panels": 2,
-    "blob": {
-      "file": "table-g-1-6e836b72a1ce9fc0.json.gz",
-      "sha256": "6e836b72a1ce9fc029bedb01aa4c554412f9265b6790fe9d865b4684b2b3d160",
-      "bytes": 522
-    },
-    "component": "FramePanel",
-    "purpose": "Conflict news shares and correlations between sources",
-    "viewIds": [
-      "table-g-1"
-    ],
-    "interactions": [
-      "sort",
-      "search",
-      "pagination",
-      "CSV",
-      "XLSX"
-    ],
-    "provenance": [
-      {
-        "id": "table-g-1",
-        "source": "tab:news-source-statistics"
-      }
-    ]
-  },
-  {
-    "id": "table-g-2",
-    "kind": "table",
-    "number": "G.2",
-    "caption": "Newspaper-panel and Le Monde regression sensitivity",
-    "tab": "ols",
-    "view": "table",
-    "source": "Manuscript table transcription",
-    "units": "As labelled in the original columns and notes",
-    "origin": {
-      "latexLabel": "tab:panel-reg",
-      "pdfPage": 120
-    },
-    "assets": [],
-    "route": "/analysis/ols?result=table-g-2",
-    "exports": [
-      "csv",
-      "xlsx"
-    ],
-    "panelTitles": [
-      "Panel A. Newspaper-panel regressions",
-      "Panel B. Continuous coverage in Le Monde"
-    ],
-    "panels": 2,
-    "blob": {
-      "file": "table-g-2-2317bb1c75f396e0.json.gz",
-      "sha256": "2317bb1c75f396e049559a102856ad17c3753c0da4a6d592f066ad711f83f8fe",
-      "bytes": 2452
-    },
-    "component": "FramePanel",
-    "purpose": "Newspaper-panel and Le Monde regression sensitivity",
-    "viewIds": [
-      "table-g-2"
-    ],
-    "interactions": [
-      "sort",
-      "search",
-      "pagination",
-      "CSV",
-      "XLSX"
-    ],
-    "provenance": [
-      {
-        "id": "table-g-2",
-        "source": "tab:panel-reg"
-      }
-    ]
-  },
-  {
-    "id": "table-g-3",
-    "kind": "table",
-    "number": "G.3",
-    "caption": "Newspaper-panel forecasts and quantile crossings on 898 common dates",
-    "tab": "mean-forecasting",
-    "view": "table",
-    "source": "Manuscript table transcription",
-    "units": "As labelled in the original columns and notes",
-    "origin": {
-      "latexLabel": "tab:panel-forecasts",
-      "pdfPage": 121
-    },
-    "assets": [],
-    "route": "/analysis/mean-forecasting?result=table-g-3",
-    "exports": [
-      "csv",
-      "xlsx"
-    ],
-    "panelTitles": [
-      "Mean forecasts",
-      "Central 80% prediction intervals",
-      "Crossed quantile triplets before reordering for scoring"
-    ],
-    "panels": 3,
-    "blob": {
-      "file": "table-g-3-970e6a83726dc5a2.json.gz",
-      "sha256": "970e6a83726dc5a271acc02bb4a100ef29909e1d26a6b8b2af369ebbb31e430a",
-      "bytes": 843
-    },
-    "component": "FramePanel",
-    "purpose": "Newspaper-panel forecasts and quantile crossings on 898 common dates",
-    "viewIds": [
-      "table-g-3"
-    ],
-    "interactions": [
-      "sort",
-      "search",
-      "pagination",
-      "CSV",
-      "XLSX"
-    ],
-    "provenance": [
-      {
-        "id": "table-g-3",
-        "source": "tab:panel-forecasts"
-      }
-    ]
-  },
-  {
-    "id": "figure-g-2",
-    "kind": "figure",
-    "number": "G.2",
-    "caption": "Annual out-of-sample R² for all three news specifications relative to the recursive historical mean",
-    "tab": "mean-forecasting",
-    "view": "annual-all",
-    "source": "mean_scores.csv",
-    "units": "out-of-sample R²",
-    "origin": {
-      "latexLabel": "fig:panel-annual-r2",
-      "pdfPage": 121
-    },
-    "assets": [
-      "thesis_image27.png"
-    ],
-    "route": "/analysis/mean-forecasting?result=figure-g-2",
-    "exports": [
-      "csv",
-      "xlsx"
-    ],
-    "component": "Workbench",
-    "purpose": "Compare annual mean-forecast accuracy across all three news specifications.",
-    "viewIds": [
-      "annual-r2"
-    ],
-    "interactions": [
-      "select panel or inputs where applicable",
-      "chart and table",
-      "CSV",
-      "XLSX"
-    ],
-    "provenance": [
-      {
-        "id": "annual-r2",
-        "release": "annual-r2-8eac05ca8de5d6f5.json.gz",
-        "sourceFiles": [
-          "Notebooks_Output_Weekly_HDD_20261205/10_Machine_Learning_Forecasts/full_verified_gcp_hdd28/mean_scores.csv"
-        ]
       }
     ]
   }

@@ -62,7 +62,8 @@ test("each tuning month plots the three shared validation folds once", () => {
   for (const month of months) {
     const records = source.rows.filter(r => r[0] === month);
     const folds = records.filter(r => r[1] === "NoNews");
-    assert.equal(records.length, 9);
+    assert.equal(records.length, 6);
+    assert.deepEqual(new Set(records.map(r => r[1])), new Set(["NoNews", "AllMediaNews"]));
     for (const r of records) assert.deepEqual(r.slice(2), folds[Number(r[2]) - 1].slice(2));
     const view = validationFrame(source, month);
     const quantile = validationFrame(source, month, true);
@@ -86,7 +87,8 @@ test("evaluation charts align observed returns, issued forecasts and historical 
   assert.equal(calendar.length, 898);
   for (const model of ["ols", "elasticnet", "randomforest"]) {
     const source = frame("mean-path-" + model);
-    for (const variant of ["NoNews", "AllMediaNews", "PanelNews"]) {
+    assert.deepEqual(new Set(source.rows.map(r => r[source.columns.indexOf("variant")])), new Set(["NoNews", "AllMediaNews"]));
+    for (const variant of ["NoNews", "AllMediaNews"]) {
       const col = (key: string) => source.columns.indexOf(key);
       const expected = source.rows.filter(r => r[col("variant")] === variant && r[col("generation_inputs")] === "Included");
       const view = evaluationFrame(source, variant);
@@ -104,7 +106,9 @@ test("quantile evaluation uses the shared training calendar and preserves ordere
   for (const model of ["qrf", "linearqr", "historicalquantiles"]) {
     const source = frame("quantile-path-" + model);
     const col = (key: string) => source.columns.indexOf(key);
-    for (const variant of ["NoNews", "AllMediaNews", "PanelNews"]) {
+    const variants = model === "historicalquantiles" ? ["Common"] : ["NoNews", "AllMediaNews"];
+    assert.deepEqual(new Set(source.rows.map(r => r[col("variant")])), new Set(variants));
+    for (const variant of ["NoNews", "AllMediaNews"]) {
       const news = model === "historicalquantiles" ? "Common" : variant;
       const view = evaluationFrame(source, variant);
       const expected = source.rows.filter(r => r[col("variant")] === news && r[col("generation_inputs")] === "Included");
@@ -138,26 +142,20 @@ test("the all-media forest chart reproduces pooled interval coverage and score",
 
 test("the two generation variants share the same chronological validation calendar", () => {
   const primary = frame("splits"), alternate = frame("generation-folds");
-  assert.equal(primary.rows.length, 432);
+  assert.equal(primary.rows.length, 48 * 2 * 3);
   assert.deepEqual(primary.columns, alternate.columns);
   assert.deepEqual(primary.rows, alternate.rows);
 });
 
-test("one annual explorer opens either figure and preserves its archive and model panels", () => {
-  const short = forecastOptions("annual-baseline"), long = forecastOptions("annual-r2");
-  assert.equal(short.initial, "baseline");
-  assert.equal(long.initial, "both");
-  const a = frame(long.source("baseline"));
-  const b = frame(short.source("both"));
-  assert.equal(a.id, "annual-baseline");
-  assert.equal(b.id, "annual-r2");
-  assert.equal(a.rows.length, 24);
-  assert.equal(b.rows.length, 36);
-  assert.deepEqual(b.rows.filter((r) => r[b.columns.indexOf("variant")] !== "PanelNews"), a.rows);
-  for (const f of [a, b]) {
-    assert.equal(f.chart?.facetBy, "model");
-    assert.deepEqual(accuracyMeasures(f), ["RMSE", "MAE", "OOS_R2"]);
-  }
+test("the annual explorer preserves the Figure 7.2 archive and model panels", () => {
+  const options = forecastOptions("annual-baseline");
+  assert.equal(options.initial, "baseline");
+  assert.equal(options.generation, false);
+  const annual = frame(options.source(options.initial));
+  assert.equal(annual.id, "annual-baseline");
+  assert.equal(annual.rows.length, 24);
+  assert.equal(annual.chart?.facetBy, "model");
+  assert.deepEqual(accuracyMeasures(annual), ["RMSE", "MAE", "OOS_R2"]);
 });
 
 test("baseline, omission and comparison views keep the reported scores and detailed diagnostics", () => {

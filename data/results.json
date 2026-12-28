@@ -1512,28 +1512,20 @@
         "sha256": "69a154b7a366ecce45f00b31def8edc7aa12b25debdbe87dad59b657578b417c"
       },
       {
-        "path": "Notebooks_Output_Weekly_HDD_20261205/09_News_Indicator_Extensions/DPanel_coefficients.csv",
-        "sha256": "0afcfa17b3de8ffa1cdb86202397f913fdfe0af4fa25cdd931d59f80324c0b20"
-      },
-      {
         "path": "Notebooks_Output_Weekly_HDD_20261205/09_News_Indicator_Extensions/W0_coefficients.csv",
         "sha256": "c8add3644bd52e25a22a3c2e59d8a6440a7621a65effe5e0e0bb0cf1a7c32fe8"
       },
       {
         "path": "Notebooks_Output_Weekly_HDD_20261205/09_News_Indicator_Extensions/WAll_coefficients.csv",
         "sha256": "2e48d9d9eec7943366c0cfde839bdd4c011206640fea23a54baa7a99d8d43911"
-      },
-      {
-        "path": "Notebooks_Output_Weekly_HDD_20261205/09_News_Indicator_Extensions/WPanel_coefficients.csv",
-        "sha256": "a13c1ec266ed6c2eaeea82d42346c74734d67df026b2924a3f90dd54c95d8367"
       }
     ],
-    "count": 115,
+    "count": 76,
     "verifiedOn": "2026-12-08",
     "blob": {
-      "file": "news-models-coefs-1f21aeb11da8c0cc.json.gz",
-      "sha256": "1f21aeb11da8c0cce830240c46d08a60f8fb5b0d4025b51550a6d19f47587373",
-      "bytes": 19076
+      "file": "news-models-coefs-8774990209aba0e1.json.gz",
+      "sha256": "8774990209aba0e17aeb9d2221a079b3d52b4ce609f585bfd028823a68fd22fd",
+      "bytes": 12554
     }
   },
   {
@@ -1594,12 +1586,12 @@
         "sha256": "68fc38455399295b193f93227442977f0705b84836322469ec7493914cf021db"
       }
     ],
-    "count": 6,
+    "count": 4,
     "verifiedOn": "2026-12-08",
     "blob": {
-      "file": "fit-3e67f37fc2d73619.json.gz",
-      "sha256": "3e67f37fc2d7361900b2d48de84bdafba9b0c36dca76c3218d31df09f853efa0",
-      "bytes": 2159
+      "file": "fit-d6f97fd0da09b055.json.gz",
+      "sha256": "d6f97fd0da09b055a310f99f3a454bef3695788c40d5ed4ad91743f32632543b",
+      "bytes": 1534
     }
   },
   {
@@ -1827,12 +1819,12 @@
         "sha256": "0b622de082bf6164988f3f0ef9cb463a9e93b7f92f5c7fac332ebf760faf73bc"
       }
     ],
-    "count": 5388,
+    "count": 3592,
     "verifiedOn": "2026-12-08",
     "blob": {
-      "file": "mean-path-elasticnet-96859c2ddc126f89.json.gz",
-      "sha256": "96859c2ddc126f896fd19e960ebe6356a490a615284cb808f5648fa5d065f9b0",
-      "bytes": 883556
+      "file": "mean-path-elasticnet-dc3eaf16333907fd.json.gz",
+      "sha256": "dc3eaf16333907fda06a5b34284a1e5ab0cd6d63717ad0180f3197b0138d79ad",
+      "bytes": 589136
     },
     "units": {
       "Target": "log percentage points",
@@ -1923,12 +1915,12 @@
         "sha256": "0b622de082bf6164988f3f0ef9cb463a9e93b7f92f5c7fac332ebf760faf73bc"
       }
     ],
-    "count": 5388,
+    "count": 3592,
     "verifiedOn": "2026-12-08",
     "blob": {
-      "file": "mean-path-ols-61290f462fa1b5d0.json.gz",
-      "sha256": "61290f462fa1b5d03ae83028648682ada63ee1218edaa11a29df199d022e8591",
-      "bytes": 844450
+      "file": "mean-path-ols-42d2c1df685f2ac7.json.gz",
+      "sha256": "42d2c1df685f2ac7c33ab110256aaf754a19e213d3f5624d93a23d271dab615d",
+      "bytes": 563070
     },
     "units": {
       "Target": "log percentage points",
@@ -1971,12 +1963,12 @@
         "sha256": "0b622de082bf6164988f3f0ef9cb463a9e93b7f92f5c7fac332ebf760faf73bc"
       }
     ],
-    "count": 5388,
+    "count": 3592,
     "verifiedOn": "2026-12-08",
     "blob": {
-      "file": "mean-path-randomforest-89f71a52f1f84b99.json.gz",
-      "sha256": "89f71a52f1f84b99de088d25719890291b097c5036b07345462aea948f37ebf9",
-      "bytes": 894268
+      "file": "mean-path-randomforest-f5168894864c9023.json.gz",
+      "sha256": "f5168894864c90237af22ce932aa5076ff18964ddc0ee526ecc1d32a1a9eb454",
+      "bytes": 596283
     },
     "units": {
       "Target": "log percentage points",
@@ -2107,7 +2099,7 @@
       "variant": "AllMediaNews"
     },
     "chart": "line",
-    "note": "In the baseline, 8 of 2,694 raw quantile triplets crossed (4 without news, 2 with newspaper-panel news, 2 with all-media news). The thesis sorts each triplet into ascending order for evaluation. Switch between the fitted quantiles and the ordered quantiles used for scoring, or select crossing dates.",
+    "note": "In the baseline, 6 of 1,796 raw quantile triplets crossed (4 without news, 2 with all-media news). The thesis sorts each triplet into ascending order for evaluation. Switch between the fitted quantiles and the ordered quantiles used for scoring, or select crossing dates.",
     "kind": "Thesis result",
     "sources": [
       {
@@ -2127,12 +2119,12 @@
         "sha256": "e1bb636858be373824dab072152c36ebf26de41e3e4016644004ebf7e609e780"
       }
     ],
-    "count": 5388,
+    "count": 3592,
     "verifiedOn": "2026-12-08",
     "blob": {
-      "file": "quantile-path-linearqr-6c925ce1ae16f378.json.gz",
-      "sha256": "6c925ce1ae16f3787dad1cf9a5ac3dd5d94a94a796299d236f407d0c0190d17f",
-      "bytes": 1301262
+      "file": "quantile-path-linearqr-5b7eba54a2516bc8.json.gz",
+      "sha256": "5b7eba54a2516bc81333183698cca05479328bcad6648916d8706168c066eca5",
+      "bytes": 867744
     },
     "units": {
       "Target": "log percentage points",
@@ -2180,12 +2172,12 @@
         "sha256": "4bb384b31fc4ce7b32d8fa8492eb6195f327b6591c4f36e4ac60f0cda06ec899"
       }
     ],
-    "count": 5388,
+    "count": 3592,
     "verifiedOn": "2026-12-08",
     "blob": {
-      "file": "quantile-path-qrf-a2ecfec6bb240bfc.json.gz",
-      "sha256": "a2ecfec6bb240bfcb40f2610699e3ef62ff71a9edde3bbfe7ab6ab511e73e543",
-      "bytes": 919067
+      "file": "quantile-path-qrf-11f240634f058fbc.json.gz",
+      "sha256": "11f240634f058fbca185318f8c46cb70d27e576498254c87e475ad3c44837469",
+      "bytes": 612909
     },
     "units": {
       "Target": "log percentage points",
@@ -2223,47 +2215,13 @@
         "sha256": "8e21f28637e15bd3977b255f77d95d70e793f4778388e76027b836288d10fa35"
       }
     ],
-    "count": 55,
+    "count": 40,
     "verifiedOn": "2026-12-08",
     "blob": {
-      "file": "mean-scores-fa2debcc77686c31.json.gz",
-      "sha256": "fa2debcc77686c313c6e4d952cad4680ad882f6eda0c2c282fdf8940a67dbee4",
-      "bytes": 6431
+      "file": "mean-scores-fd93ed54b4105765.json.gz",
+      "sha256": "fd93ed54b4105765c528b35504ef49152b592720d0672eea06892c84ec050da2",
+      "bytes": 4687
     }
-  },
-  {
-    "id": "annual-r2",
-    "title": "Annual out-of-sample R² by news specification",
-    "tab": "mean-forecasting",
-    "group": "Annual out-of-sample R² by news specification",
-    "unit": "out-of-sample R²",
-    "x": "period",
-    "ys": [
-      "OOS_R2"
-    ],
-    "series": "Specification",
-    "filters": [
-      "model",
-      "variant"
-    ],
-    "default": {},
-    "chart": "line",
-    "note": "Each model uses the same annual evaluation dates. R² is relative to the recursive historical mean; RMSE and MAE are in log percentage points.",
-    "kind": "Thesis result",
-    "sources": [
-      {
-        "path": "Notebooks_Output_Weekly_HDD_20261205/10_Machine_Learning_Forecasts/full_verified_gcp_hdd28/mean_scores.csv",
-        "sha256": "8e21f28637e15bd3977b255f77d95d70e793f4778388e76027b836288d10fa35"
-      }
-    ],
-    "count": 36,
-    "verifiedOn": "2026-12-08",
-    "blob": {
-      "file": "annual-r2-8eac05ca8de5d6f5.json.gz",
-      "sha256": "8eac05ca8de5d6f538d16acaca0eef106288c73b6ffd114dc4bf6ac15ebd5eb9",
-      "bytes": 4528
-    },
-    "facetBy": "model"
   },
   {
     "id": "tuning",
@@ -2287,12 +2245,12 @@
         "sha256": "e0037e41b320cb63ec881ad7d0b5b3ef7b11713ed4ad911bd6e359ea42e4936f"
       }
     ],
-    "count": 144,
+    "count": 96,
     "verifiedOn": "2026-12-08",
     "blob": {
-      "file": "tuning-c5f2a6584de43862.json.gz",
-      "sha256": "c5f2a6584de4386207dce8f128354ca267b1ffeb97425befda1a84f4d01ea93e",
-      "bytes": 38006
+      "file": "tuning-77948e5c457f25f1.json.gz",
+      "sha256": "77948e5c457f25f1aad3b3d9f8be10d8aa494c53d2db7f39a4332ba08ced70cc",
+      "bytes": 25362
     }
   },
   {
@@ -2315,12 +2273,12 @@
         "sha256": "8f3e19342fdc8abfb4be4e907665a95e6c3314734e9ef66aff7ea67de2b8d226"
       }
     ],
-    "count": 432,
+    "count": 288,
     "verifiedOn": "2026-12-08",
     "blob": {
-      "file": "splits-ede3e61dbbb714c5.json.gz",
-      "sha256": "ede3e61dbbb714c5b22bb3c3ebc852b770346863fdec2fe4b7deda3e2cfbda3d",
-      "bytes": 36853
+      "file": "splits-d3aad9dc98f4814a.json.gz",
+      "sha256": "d3aad9dc98f4814aa8bd29329b5219854c7bfd1b8d5fa3f5a2fcc80c1cf7a326",
+      "bytes": 24637
     }
   },
   {
@@ -2351,12 +2309,12 @@
         "sha256": "1fd694769a56928ee0110bd689b0da2c584d946d514080ea06767d76fd36c1b7"
       }
     ],
-    "count": 35,
+    "count": 25,
     "verifiedOn": "2026-12-08",
     "blob": {
-      "file": "intervals-60b2a8a94ee62bef.json.gz",
-      "sha256": "60b2a8a94ee62bef44ca528ff3e31b5dca76f1b528036cdafd4b6d26913e82d9",
-      "bytes": 4124
+      "file": "intervals-cf1de3b3a7b022dc.json.gz",
+      "sha256": "cf1de3b3a7b022dc38db248db9c6bf11fdbbd9e161c844ecff221ccf740fb41f",
+      "bytes": 3018
     },
     "units": {
       "coverage": "fraction of observed returns",
@@ -2394,12 +2352,12 @@
         "sha256": "a166f07d7b7d4d4046981765f2ef87c7996d5627ff8d2e9a812293ae199d4e31"
       }
     ],
-    "count": 105,
+    "count": 75,
     "verifiedOn": "2026-12-08",
     "blob": {
-      "file": "pinball-c71c7e286827266d.json.gz",
-      "sha256": "c71c7e286827266db8ce2f2bd2ad4b75572d2d7867d0bebdcf540c516bc6856b",
-      "bytes": 14025
+      "file": "pinball-adceca1dafc36e9e.json.gz",
+      "sha256": "adceca1dafc36e9ee8ebe56ba7b75a71225528511493157df0f55a59a751b4e2",
+      "bytes": 10167
     }
   },
   {
@@ -2524,12 +2482,12 @@
         "sha256": "46fee5c7443e810dd2d7aa525acd37d1da9067aeac679d87c565ca7cfa7a3d6c"
       }
     ],
-    "count": 110,
+    "count": 80,
     "verifiedOn": "2026-12-08",
     "blob": {
-      "file": "mean-generation-b339f0b3bbf38f8b.json.gz",
-      "sha256": "b339f0b3bbf38f8b9019d5810e8e1af93867266e55c42481ecd13a08a6272ee1",
-      "bytes": 15760
+      "file": "mean-generation-c2d2d273812878e2.json.gz",
+      "sha256": "c2d2d273812878e20d62650bb225c01fa0bc6d5eda5a210f0e61bc04aa5457d2",
+      "bytes": 11466
     },
     "units": {
       "RMSE": "log percentage points",
@@ -2567,12 +2525,12 @@
         "sha256": "46fee5c7443e810dd2d7aa525acd37d1da9067aeac679d87c565ca7cfa7a3d6c"
       }
     ],
-    "count": 70,
+    "count": 50,
     "verifiedOn": "2026-12-08",
     "blob": {
-      "file": "interval-generation-28254bfbc4ef93a8.json.gz",
-      "sha256": "28254bfbc4ef93a8e4b0b77035a6e069b9f1badc277e15f0511ca9f810652fd0",
-      "bytes": 10354
+      "file": "interval-generation-2d2701cc9d7daa7f.json.gz",
+      "sha256": "2d2701cc9d7daa7ff38e2c218c641c614e59802862fc8f8ddbcd3a3d261a00f8",
+      "bytes": 7496
     },
     "units": {
       "coverage": "fraction of observed returns",
@@ -2824,12 +2782,12 @@
         "sha256": "380cb33c639df697f4e78ed1b812b045581a2d477d5cea956022666fee51d226"
       }
     ],
-    "count": 144,
+    "count": 96,
     "verifiedOn": "2026-12-08",
     "blob": {
-      "file": "generation-tuning-5237e72bcda9f8c5.json.gz",
-      "sha256": "5237e72bcda9f8c5bc20c79815bfd1277f70ce4db530d198f6f745b35905d637",
-      "bytes": 38024
+      "file": "generation-tuning-f285cc97b1a1b52f.json.gz",
+      "sha256": "f285cc97b1a1b52f05ac71ea027822cc3ccf5acefa8f80936d057c352cf767d4",
+      "bytes": 25389
     }
   },
   {
@@ -2854,12 +2812,12 @@
         "sha256": "e5343ce07989c312f7b86acc5b445d5c84e494c810e2999ad41c60e13276617e"
       }
     ],
-    "count": 432,
+    "count": 288,
     "verifiedOn": "2026-12-08",
     "blob": {
-      "file": "generation-folds-ede3e61dbbb714c5.json.gz",
-      "sha256": "ede3e61dbbb714c5b22bb3c3ebc852b770346863fdec2fe4b7deda3e2cfbda3d",
-      "bytes": 36853
+      "file": "generation-folds-d3aad9dc98f4814a.json.gz",
+      "sha256": "d3aad9dc98f4814aa8bd29329b5219854c7bfd1b8d5fa3f5a2fcc80c1cf7a326",
+      "bytes": 24637
     }
   },
   {
@@ -3656,12 +3614,12 @@
         "sha256": "00e8868f58896c4108c3b6f2e69bd5b468c3b96da4cfb24d1808582ec25c8fb0"
       }
     ],
-    "count": 34560,
+    "count": 23040,
     "verifiedOn": "2026-12-08",
     "blob": {
-      "file": "grid-elasticnet-946a883d7c8dc9c1.json.gz",
-      "sha256": "946a883d7c8dc9c10776da503268996e94f4567261dae2c41b3b8b02883f780f",
-      "bytes": 4135589
+      "file": "grid-elasticnet-0436b1361103e1f7.json.gz",
+      "sha256": "0436b1361103e1f78eb9f7ce81d436f5c0c0914fc5175d6a87c20c1b60bbd52d",
+      "bytes": 2757078
     }
   },
   {
@@ -3687,12 +3645,12 @@
         "sha256": "00e8868f58896c4108c3b6f2e69bd5b468c3b96da4cfb24d1808582ec25c8fb0"
       }
     ],
-    "count": 1728,
+    "count": 1152,
     "verifiedOn": "2026-12-08",
     "blob": {
-      "file": "grid-qrf-43271ef9b761943d.json.gz",
-      "sha256": "43271ef9b761943d6752cc6d5e388b64f3570121eb5df8d3fbaf836bb2096833",
-      "bytes": 235481
+      "file": "grid-qrf-a37e0f759bd9a129.json.gz",
+      "sha256": "a37e0f759bd9a129a5dda2c9186e3e6b00ac8fed11050ab4f6714f10e1d17a85",
+      "bytes": 156992
     }
   },
   {
@@ -3718,12 +3676,12 @@
         "sha256": "00e8868f58896c4108c3b6f2e69bd5b468c3b96da4cfb24d1808582ec25c8fb0"
       }
     ],
-    "count": 1728,
+    "count": 1152,
     "verifiedOn": "2026-12-08",
     "blob": {
-      "file": "grid-randomforest-0ea6de976f9b94a2.json.gz",
-      "sha256": "0ea6de976f9b94a27070d3db7d46968d533a328a91c326296ea639f628015070",
-      "bytes": 236452
+      "file": "grid-randomforest-e568ff04d7906418.json.gz",
+      "sha256": "e568ff04d790641886ae0f4db4a4120f3c29df5f12430571a5c413a7942db47b",
+      "bytes": 157651
     }
   },
   {
@@ -8414,7 +8372,7 @@
     "filters": [],
     "default": {},
     "chart": "line",
-    "note": "Saved GDELT EDA output. All four archived source CSVs match the linked Azure files byte for byte.",
+    "note": "Saved GDELT EDA output. Both archived all-media CSVs match the linked Azure files byte for byte.",
     "kind": "Saved notebook EDA · news sources",
     "sources": [
       {
@@ -8422,12 +8380,12 @@
         "sha256": "c94a1df8decb98afbeb6442a8243d407b13be570616e9182f66f887012be6068"
       }
     ],
-    "count": 84,
+    "count": 42,
     "verifiedOn": "2026-12-08",
     "blob": {
-      "file": "nb-news-acf-pacf-601ec45e7e7ada4d.json.gz",
-      "sha256": "601ec45e7e7ada4d08f073876045c735f50d492156aa2f64bbd6d57dd8573fbb",
-      "bytes": 5130
+      "file": "nb-news-acf-pacf-cf59bf8f6f4e7216.json.gz",
+      "sha256": "cf59bf8f6f4e7216fa1169123e00d7c5ad038ecfd66302a10eb7badeb4b6c0db",
+      "bytes": 2658
     }
   },
   {
@@ -8442,7 +8400,7 @@
     "filters": [],
     "default": {},
     "chart": "line",
-    "note": "Saved GDELT EDA output. All four archived source CSVs match the linked Azure files byte for byte.",
+    "note": "Saved GDELT EDA output. Both archived all-media CSVs match the linked Azure files byte for byte.",
     "kind": "Saved notebook EDA · news sources",
     "sources": [
       {
@@ -8450,12 +8408,12 @@
         "sha256": "c94a1df8decb98afbeb6442a8243d407b13be570616e9182f66f887012be6068"
       }
     ],
-    "count": 14,
+    "count": 7,
     "verifiedOn": "2026-12-08",
     "blob": {
-      "file": "nb-news-annual-shares-2d106714ad94aecc.json.gz",
-      "sha256": "2d106714ad94aeccc40083a4e4ba4037f150e1261f09b3ec5054e878e0c9ae45",
-      "bytes": 1451
+      "file": "nb-news-annual-shares-202a18a5d4c4a595.json.gz",
+      "sha256": "202a18a5d4c4a595ad55c019ce0d61b4c3da5ad9eb255980f707e6b65bf54788",
+      "bytes": 834
     }
   },
   {
@@ -8470,7 +8428,7 @@
     "filters": [],
     "default": {},
     "chart": "line",
-    "note": "Saved GDELT EDA output. All four archived source CSVs match the linked Azure files byte for byte.",
+    "note": "Saved GDELT EDA output. Both archived all-media CSVs match the linked Azure files byte for byte.",
     "kind": "Saved notebook EDA · news sources",
     "sources": [
       {
@@ -8478,12 +8436,12 @@
         "sha256": "c94a1df8decb98afbeb6442a8243d407b13be570616e9182f66f887012be6068"
       }
     ],
-    "count": 6,
+    "count": 3,
     "verifiedOn": "2026-12-08",
     "blob": {
-      "file": "nb-news-archive-status-72ffe1a5d453e5dc.json.gz",
-      "sha256": "72ffe1a5d453e5dcec3b39d3467aefe2260032280269c8d5bda2a3a017a44faa",
-      "bytes": 330
+      "file": "nb-news-archive-status-9b4b124502dac2c7.json.gz",
+      "sha256": "9b4b124502dac2c79ccd589ad05e6b98099126414faad9120a51a5f1aa6ae37c",
+      "bytes": 202
     }
   },
   {
@@ -8498,7 +8456,7 @@
     "filters": [],
     "default": {},
     "chart": "line",
-    "note": "Saved GDELT EDA output. All four archived source CSVs match the linked Azure files byte for byte.",
+    "note": "Saved GDELT EDA output. Both archived all-media CSVs match the linked Azure files byte for byte.",
     "kind": "Saved notebook EDA · news sources",
     "sources": [
       {
@@ -8506,40 +8464,12 @@
         "sha256": "c94a1df8decb98afbeb6442a8243d407b13be570616e9182f66f887012be6068"
       }
     ],
-    "count": 20,
+    "count": 10,
     "verifiedOn": "2026-12-08",
     "blob": {
-      "file": "nb-news-boundary-observations-176452adfb3a06eb.json.gz",
-      "sha256": "176452adfb3a06ebd635b9917edc6a38ee1851d88893816ffa8faeac648ef78c",
-      "bytes": 1282
-    }
-  },
-  {
-    "id": "nb-news-correlations",
-    "title": "Correlations · GDELT",
-    "tab": "eda",
-    "group": "Notebook · news",
-    "unit": "",
-    "x": null,
-    "ys": [],
-    "series": null,
-    "filters": [],
-    "default": {},
-    "chart": "line",
-    "note": "Saved GDELT EDA output. All four archived source CSVs match the linked Azure files byte for byte.",
-    "kind": "Saved notebook EDA · news sources",
-    "sources": [
-      {
-        "path": "EDA/Master_Thesis_EDA_Notebooks/13_GDELT_News_EDA_Reproducibility.zip",
-        "sha256": "c94a1df8decb98afbeb6442a8243d407b13be570616e9182f66f887012be6068"
-      }
-    ],
-    "count": 40,
-    "verifiedOn": "2026-12-08",
-    "blob": {
-      "file": "nb-news-correlations-2d7902e6f33ea2f3.json.gz",
-      "sha256": "2d7902e6f33ea2f35f772046ae0f9e5706b5e1e5eabfa71b27f620c5ed9fd19f",
-      "bytes": 2951
+      "file": "nb-news-boundary-observations-46ca55cde1ea0bf5.json.gz",
+      "sha256": "46ca55cde1ea0bf58975849552c8c70f45e8db3952277562f9bb2a7f7bf0105f",
+      "bytes": 733
     }
   },
   {
@@ -8554,7 +8484,7 @@
     "filters": [],
     "default": {},
     "chart": "line",
-    "note": "Saved GDELT EDA output. All four archived source CSVs match the linked Azure files byte for byte.",
+    "note": "Saved GDELT EDA output. Both archived all-media CSVs match the linked Azure files byte for byte.",
     "kind": "Saved notebook EDA · news sources",
     "sources": [
       {
@@ -8562,12 +8492,12 @@
         "sha256": "c94a1df8decb98afbeb6442a8243d407b13be570616e9182f66f887012be6068"
       }
     ],
-    "count": 8,
+    "count": 4,
     "verifiedOn": "2026-12-08",
     "blob": {
-      "file": "nb-news-count-descriptives-254a26ec01c91d0a.json.gz",
-      "sha256": "254a26ec01c91d0a36b264d12a1fab96fa91d20d596899c6bffe78779d5b3fe8",
-      "bytes": 1752
+      "file": "nb-news-count-descriptives-723120a9fe2dcb73.json.gz",
+      "sha256": "723120a9fe2dcb732626530bcb931484e38241e621b2286c41827f6a7d273967",
+      "bytes": 1024
     }
   },
   {
@@ -8582,7 +8512,7 @@
     "filters": [],
     "default": {},
     "chart": "line",
-    "note": "Saved GDELT EDA output. All four archived source CSVs match the linked Azure files byte for byte.",
+    "note": "Saved GDELT EDA output. Both archived all-media CSVs match the linked Azure files byte for byte.",
     "kind": "Saved notebook EDA · news sources",
     "sources": [
       {
@@ -8590,12 +8520,12 @@
         "sha256": "c94a1df8decb98afbeb6442a8243d407b13be570616e9182f66f887012be6068"
       }
     ],
-    "count": 2,
+    "count": 1,
     "verifiedOn": "2026-12-08",
     "blob": {
-      "file": "nb-news-data-quality-8f635e445f9ebeda.json.gz",
-      "sha256": "8f635e445f9ebeda3aeaccb56616118b79e41b24a1e7a35b1eb670876de5b44f",
-      "bytes": 306
+      "file": "nb-news-data-quality-0394968b3729298e.json.gz",
+      "sha256": "0394968b3729298ee22a2fedfdb9420c5c5951f647332665d60332be915368bc",
+      "bytes": 249
     }
   },
   {
@@ -8610,7 +8540,7 @@
     "filters": [],
     "default": {},
     "chart": "line",
-    "note": "Saved GDELT EDA output. All four archived source CSVs match the linked Azure files byte for byte.",
+    "note": "Saved GDELT EDA output. Both archived all-media CSVs match the linked Azure files byte for byte.",
     "kind": "Saved notebook EDA · news sources",
     "sources": [
       {
@@ -8618,12 +8548,12 @@
         "sha256": "c94a1df8decb98afbeb6442a8243d407b13be570616e9182f66f887012be6068"
       }
     ],
-    "count": 6,
+    "count": 3,
     "verifiedOn": "2026-12-08",
     "blob": {
-      "file": "nb-news-event-comparison-12266bcdc97a125a.json.gz",
-      "sha256": "12266bcdc97a125ad2b6413013023d06945c99a83a744511db5e9d802b6a64bb",
-      "bytes": 807
+      "file": "nb-news-event-comparison-7d158b22676bd9cb.json.gz",
+      "sha256": "7d158b22676bd9cba15d65a730a47ff6017dce33560a2c8161c8c5b5be3663bf",
+      "bytes": 488
     }
   },
   {
@@ -8638,7 +8568,7 @@
     "filters": [],
     "default": {},
     "chart": "line",
-    "note": "Saved GDELT EDA output. All four archived source CSVs match the linked Azure files byte for byte.",
+    "note": "Saved GDELT EDA output. Both archived all-media CSVs match the linked Azure files byte for byte.",
     "kind": "Saved notebook EDA · news sources",
     "sources": [
       {
@@ -8646,12 +8576,12 @@
         "sha256": "c94a1df8decb98afbeb6442a8243d407b13be570616e9182f66f887012be6068"
       }
     ],
-    "count": 28,
+    "count": 13,
     "verifiedOn": "2026-12-08",
     "blob": {
-      "file": "nb-news-field-missingness-65183115ff800f05.json.gz",
-      "sha256": "65183115ff800f05effec9bd77d907c02aec9ff3da2e4880608d12270c805cda",
-      "bytes": 1441
+      "file": "nb-news-field-missingness-c630e167d53b4463.json.gz",
+      "sha256": "c630e167d53b4463cd8d2bf99a546970e4522d3d332e661f4fe98d4b000e0568",
+      "bytes": 730
     }
   },
   {
@@ -8666,7 +8596,7 @@
     "filters": [],
     "default": {},
     "chart": "line",
-    "note": "Saved GDELT EDA output. All four archived source CSVs match the linked Azure files byte for byte.",
+    "note": "Saved GDELT EDA output. Both archived all-media CSVs match the linked Azure files byte for byte.",
     "kind": "Saved notebook EDA · news sources",
     "sources": [
       {
@@ -8674,12 +8604,12 @@
         "sha256": "c94a1df8decb98afbeb6442a8243d407b13be570616e9182f66f887012be6068"
       }
     ],
-    "count": 2,
+    "count": 1,
     "verifiedOn": "2026-12-08",
     "blob": {
-      "file": "nb-news-final-partial-week-6a4528785bae8810.json.gz",
-      "sha256": "6a4528785bae8810f8c93960e8f2c9595a7ed8331bf41a09c14eabc30aae6671",
-      "bytes": 330
+      "file": "nb-news-final-partial-week-8f0a978aff4dbc8c.json.gz",
+      "sha256": "8f0a978aff4dbc8c8ab0fb9be3ef38149b63b69780c73024a8d302277dc1ce70",
+      "bytes": 260
     }
   },
   {
@@ -8694,7 +8624,7 @@
     "filters": [],
     "default": {},
     "chart": "line",
-    "note": "Saved GDELT EDA output. All four archived source CSVs match the linked Azure files byte for byte.",
+    "note": "Saved GDELT EDA output. Both archived all-media CSVs match the linked Azure files byte for byte.",
     "kind": "Saved notebook EDA · news sources",
     "sources": [
       {
@@ -8702,12 +8632,12 @@
         "sha256": "c94a1df8decb98afbeb6442a8243d407b13be570616e9182f66f887012be6068"
       }
     ],
-    "count": 20,
+    "count": 10,
     "verifiedOn": "2026-12-08",
     "blob": {
-      "file": "nb-news-largest-changes-0e62535dac9c4ff8.json.gz",
-      "sha256": "0e62535dac9c4ff8bdbacf4dedc5a384ef18ed993f936e5774e42d3c611db8cd",
-      "bytes": 1533
+      "file": "nb-news-largest-changes-1cb3c4d7a8b936cf.json.gz",
+      "sha256": "1cb3c4d7a8b936cf68da4ba82fa88237f8051da2b582c426e6a5f1f647cede95",
+      "bytes": 826
     }
   },
   {
@@ -8722,7 +8652,7 @@
     "filters": [],
     "default": {},
     "chart": "line",
-    "note": "Saved GDELT EDA output. All four archived source CSVs match the linked Azure files byte for byte.",
+    "note": "Saved GDELT EDA output. Both archived all-media CSVs match the linked Azure files byte for byte.",
     "kind": "Saved notebook EDA · news sources",
     "sources": [
       {
@@ -8730,12 +8660,12 @@
         "sha256": "c94a1df8decb98afbeb6442a8243d407b13be570616e9182f66f887012be6068"
       }
     ],
-    "count": 20,
+    "count": 10,
     "verifiedOn": "2026-12-08",
     "blob": {
-      "file": "nb-news-largest-shares-18cc56cecdcf5a8f.json.gz",
-      "sha256": "18cc56cecdcf5a8f8ab17515096796857cf703b6ba1a735ff2043e6175b36a90",
-      "bytes": 1388
+      "file": "nb-news-largest-shares-46d7faad1d8760b2.json.gz",
+      "sha256": "46d7faad1d8760b2b95dce609ca7c5a93319953822fb53dc1e004fa28576d231",
+      "bytes": 794
     }
   },
   {
@@ -8750,7 +8680,7 @@
     "filters": [],
     "default": {},
     "chart": "line",
-    "note": "Saved GDELT EDA output. All four archived source CSVs match the linked Azure files byte for byte.",
+    "note": "Saved GDELT EDA output. Both archived all-media CSVs match the linked Azure files byte for byte.",
     "kind": "Saved notebook EDA · news sources",
     "sources": [
       {
@@ -8758,12 +8688,12 @@
         "sha256": "c94a1df8decb98afbeb6442a8243d407b13be570616e9182f66f887012be6068"
       }
     ],
-    "count": 12,
+    "count": 6,
     "verifiedOn": "2026-12-08",
     "blob": {
-      "file": "nb-news-ljung-box-ff3a66c36813dd11.json.gz",
-      "sha256": "ff3a66c36813dd11a1ff53f86182a9b0f72326f95f09bc3509bdbef6afe2884a",
-      "bytes": 1062
+      "file": "nb-news-ljung-box-8628cc6d86d830e2.json.gz",
+      "sha256": "8628cc6d86d830e2ec7cb011888c22be9d141b51c46266272036a58f50f0e566",
+      "bytes": 581
     }
   },
   {
@@ -8778,7 +8708,7 @@
     "filters": [],
     "default": {},
     "chart": "line",
-    "note": "Saved GDELT EDA output. All four archived source CSVs match the linked Azure files byte for byte.",
+    "note": "Saved GDELT EDA output. Both archived all-media CSVs match the linked Azure files byte for byte.",
     "kind": "Saved notebook EDA · news sources",
     "sources": [
       {
@@ -8786,12 +8716,12 @@
         "sha256": "c94a1df8decb98afbeb6442a8243d407b13be570616e9182f66f887012be6068"
       }
     ],
-    "count": 168,
+    "count": 84,
     "verifiedOn": "2026-12-08",
     "blob": {
-      "file": "nb-news-monthly-shares-79d04d15e089cbdd.json.gz",
-      "sha256": "79d04d15e089cbdd239382fde66956a3f3b9bd3e8c649d60df9cbe47d542f65b",
-      "bytes": 13994
+      "file": "nb-news-monthly-shares-9b120cec2afbd80d.json.gz",
+      "sha256": "9b120cec2afbd80dcc72403cb610f398e16fb89a65cdcd15e4fc46792eb24e48",
+      "bytes": 7400
     }
   },
   {
@@ -8806,7 +8736,7 @@
     "filters": [],
     "default": {},
     "chart": "line",
-    "note": "Saved GDELT EDA output. All four archived source CSVs match the linked Azure files byte for byte.",
+    "note": "Saved GDELT EDA output. Both archived all-media CSVs match the linked Azure files byte for byte.",
     "kind": "Saved notebook EDA · news sources",
     "sources": [
       {
@@ -8814,12 +8744,12 @@
         "sha256": "c94a1df8decb98afbeb6442a8243d407b13be570616e9182f66f887012be6068"
       }
     ],
-    "count": 4,
+    "count": 2,
     "verifiedOn": "2026-12-08",
     "blob": {
-      "file": "nb-news-normality-diagnostics-6926445ba450b29b.json.gz",
-      "sha256": "6926445ba450b29b1da01ca0c21b7078123ce9c354c6f034b160b3162ef1637c",
-      "bytes": 263
+      "file": "nb-news-normality-diagnostics-f9a792d0168215f7.json.gz",
+      "sha256": "f9a792d0168215f78514df30f4a8b0f7d718d83dfe76755498a7c383c77d6bcf",
+      "bytes": 172
     }
   },
   {
@@ -8834,7 +8764,7 @@
     "filters": [],
     "default": {},
     "chart": "line",
-    "note": "Saved GDELT EDA output. All four archived source CSVs match the linked Azure files byte for byte.",
+    "note": "Saved GDELT EDA output. Both archived all-media CSVs match the linked Azure files byte for byte.",
     "kind": "Saved notebook EDA · news sources",
     "sources": [
       {
@@ -8842,40 +8772,12 @@
         "sha256": "c94a1df8decb98afbeb6442a8243d407b13be570616e9182f66f887012be6068"
       }
     ],
-    "count": 2,
+    "count": 1,
     "verifiedOn": "2026-12-08",
     "blob": {
-      "file": "nb-news-overall-pooled-shares-771ba56dcd1ca117.json.gz",
-      "sha256": "771ba56dcd1ca1177fa429ecafcd81059e7e7ff3ebdfbc9344df04f4cfa5a7d9",
-      "bytes": 324
-    }
-  },
-  {
-    "id": "nb-news-panel-annual-coverage",
-    "title": "Panel annual coverage · GDELT",
-    "tab": "eda",
-    "group": "Notebook · news",
-    "unit": "",
-    "x": null,
-    "ys": [],
-    "series": null,
-    "filters": [],
-    "default": {},
-    "chart": "line",
-    "note": "Saved GDELT EDA output. All four archived source CSVs match the linked Azure files byte for byte.",
-    "kind": "Saved notebook EDA · news sources",
-    "sources": [
-      {
-        "path": "EDA/Master_Thesis_EDA_Notebooks/13_GDELT_News_EDA_Reproducibility.zip",
-        "sha256": "c94a1df8decb98afbeb6442a8243d407b13be570616e9182f66f887012be6068"
-      }
-    ],
-    "count": 7,
-    "verifiedOn": "2026-12-08",
-    "blob": {
-      "file": "nb-news-panel-annual-coverage-e4b1f5235bdc551b.json.gz",
-      "sha256": "e4b1f5235bdc551b0ffa1d1a787197a23e64f5ccbeb5d5f843b4e01dc4a388ce",
-      "bytes": 552
+      "file": "nb-news-overall-pooled-shares-905129cf37a9e3e4.json.gz",
+      "sha256": "905129cf37a9e3e447a80f5373da5debeec71ab39d6f8dcb4f71fab6fd69baf2",
+      "bytes": 238
     }
   },
   {
@@ -8890,7 +8792,7 @@
     "filters": [],
     "default": {},
     "chart": "line",
-    "note": "Saved GDELT EDA output. All four archived source CSVs match the linked Azure files byte for byte.",
+    "note": "Saved GDELT EDA output. Both archived all-media CSVs match the linked Azure files byte for byte.",
     "kind": "Saved notebook EDA · news sources",
     "sources": [
       {
@@ -8898,12 +8800,12 @@
         "sha256": "c94a1df8decb98afbeb6442a8243d407b13be570616e9182f66f887012be6068"
       }
     ],
-    "count": 8,
+    "count": 4,
     "verifiedOn": "2026-12-08",
     "blob": {
-      "file": "nb-news-pre-post-comparison-071f772bc5ea0189.json.gz",
-      "sha256": "071f772bc5ea0189579d5c00a134d4e94c2f98bd5de363eaa12ed355cba435e5",
-      "bytes": 2686
+      "file": "nb-news-pre-post-comparison-23d9fcc33ef2642c.json.gz",
+      "sha256": "23d9fcc33ef2642ccf08a8e36f4594d0547cbffb307e0ddcbad0ad863196679c",
+      "bytes": 1487
     }
   },
   {
@@ -8918,7 +8820,7 @@
     "filters": [],
     "default": {},
     "chart": "line",
-    "note": "Saved GDELT EDA output. All four archived source CSVs match the linked Azure files byte for byte.",
+    "note": "Saved GDELT EDA output. Both archived all-media CSVs match the linked Azure files byte for byte.",
     "kind": "Saved notebook EDA · news sources",
     "sources": [
       {
@@ -8926,12 +8828,12 @@
         "sha256": "c94a1df8decb98afbeb6442a8243d407b13be570616e9182f66f887012be6068"
       }
     ],
-    "count": 8,
+    "count": 4,
     "verifiedOn": "2026-12-08",
     "blob": {
-      "file": "nb-news-share-descriptives-4949af82c18f6dd3.json.gz",
-      "sha256": "4949af82c18f6dd320987952d67f73654e01030c03116e267435b5efa1bb4f64",
-      "bytes": 2408
+      "file": "nb-news-share-descriptives-31a76725f27e8d89.json.gz",
+      "sha256": "31a76725f27e8d893304db7b4a8d482f2dc64d0cd0d98f52030683eee986f635",
+      "bytes": 1329
     }
   },
   {
@@ -8946,7 +8848,7 @@
     "filters": [],
     "default": {},
     "chart": "line",
-    "note": "Saved GDELT EDA output. All four archived source CSVs match the linked Azure files byte for byte.",
+    "note": "Saved GDELT EDA output. Both archived all-media CSVs match the linked Azure files byte for byte.",
     "kind": "Saved notebook EDA · news sources",
     "sources": [
       {
@@ -8954,12 +8856,12 @@
         "sha256": "c94a1df8decb98afbeb6442a8243d407b13be570616e9182f66f887012be6068"
       }
     ],
-    "count": 16,
+    "count": 8,
     "verifiedOn": "2026-12-08",
     "blob": {
-      "file": "nb-news-stationarity-diagnostics-d9fdb8878e9510f4.json.gz",
-      "sha256": "d9fdb8878e9510f43d9674af194ba79e4a51cd8e286db9d6dc987c36cc5481e7",
-      "bytes": 4502
+      "file": "nb-news-stationarity-diagnostics-0d2d1f0c58e87733.json.gz",
+      "sha256": "0d2d1f0c58e87733bc0ccd91b5afea7f2f9c08f53c9b7c9f4ad6239b491c572e",
+      "bytes": 2294
     }
   },
   {
@@ -8974,7 +8876,7 @@
     "filters": [],
     "default": {},
     "chart": "line",
-    "note": "Saved GDELT EDA output. All four archived source CSVs match the linked Azure files byte for byte.",
+    "note": "Saved GDELT EDA output. Both archived all-media CSVs match the linked Azure files byte for byte.",
     "kind": "Saved notebook EDA · news sources",
     "sources": [
       {
@@ -8982,12 +8884,12 @@
         "sha256": "c94a1df8decb98afbeb6442a8243d407b13be570616e9182f66f887012be6068"
       }
     ],
-    "count": 2,
+    "count": 1,
     "verifiedOn": "2026-12-08",
     "blob": {
-      "file": "nb-news-weekly-reconciliation-c45673897d9d9ccc.json.gz",
-      "sha256": "c45673897d9d9cccbf18760e8b9804272b97e941539845644b5671937d34cd66",
-      "bytes": 309
+      "file": "nb-news-weekly-reconciliation-f258ea71546557e8.json.gz",
+      "sha256": "f258ea71546557e84e8fba39d1c4bb2d68d488f1c190e9d115299a1002e6729b",
+      "bytes": 238
     }
   },
   {

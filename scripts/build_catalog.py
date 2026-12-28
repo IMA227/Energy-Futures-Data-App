@@ -35,19 +35,19 @@ FIGURES = {
     "7.2": ("mean-forecasting", "annual", "mean_scores.csv", "out-of-sample R²"),
     "D.1": ("did", "pretrend", "TTF–Henry Hub pre-event assessment", "daily log percentage points"),
     "E.1": ("robustness", "residuals", "daily and weekly baseline residuals", "decimal log returns, correlations"),
-    "G.1": ("eda", "news-sources", "GDELT all-media and newspaper panel", "% of eligible URL-days"),
-    "G.2": ("mean-forecasting", "annual-all", "mean_scores.csv", "out-of-sample R²"),
 }
 TABLE_GROUPS = {
-    "eda": "2.1 4.1 4.2 4.3 4.4 4.5 A.1 A.2 A.3 A.4 A.5 A.6 A.7 G.1",
+    "eda": "2.1 4.1 4.2 4.3 4.4 4.5 A.1 A.2 A.3 A.4 A.5 A.6 A.7",
     "event-study": "3.1 6.1 6.5 6.6 8.1",
     "benchmarks": "5.1 6.2 6.3 6.4", "did": "D.3",
-    "ols": "7.1 7.4 7.5 B.1 B.2 E.1 E.2 E.3 E.4 G.2",
+    "ols": "7.1 7.4 7.5 B.1 B.2 E.1 E.2 E.3 E.4",
     "robustness": "5.2 6.7 7.2 7.3 C.2 C.3 D.1 D.2 D.4 D.5 D.6 E.5 E.6 E.7",
-    "mean-forecasting": "7.6 C.1 F.3 F.4 G.3",
+    "mean-forecasting": "7.6 C.1 F.3 F.4",
     "quantile-forecasting": "7.7 7.8 F.1 F.2",
 }
-TEXT_TABLES = set("2.1 3.1 4.1 5.1 5.2 A.3 A.4 A.6 A.7 C.1 C.2 notation".split())
+TEXT_TABLES = set("2.1 3.1 4.1 5.1 5.2 C.1 C.2 notation".split())
+# Appendix A numbering differs between the archived and current manuscripts.
+TEXT_TABLE_LABELS = {"tab:2-2", "tab:4-3", "tab:3-2"}
 TAG = re.compile(r"\\begin\{(figure|table|longtable)\}(.*?)\\end\{\1\}", re.S)
 TOKEN = re.compile(r"^(?:[-+]?\d+\.?\d*|[-+]?\.\d+)(?:[eE][-+]?\d+)?$")
 def digest(b):
@@ -248,25 +248,15 @@ def labelled_panels(no, blocks, caption):
         for panel in group:
             out.append({**panel, "notes": notes.copy()})
 
-    # Some printed tables change column definitions within one tabular.
-    # Split at the new header while retaining later tabulars (e.g. G.3).
-    splits = {
-        "6.3": ("Common-sample market", "H3 contrast", "Common-sample market components"),
-        "A.3": ("Period", "Selected outlets", "Joint coverage"),
-        "G.1": ("Correlation", "Conflict news shares", "Correlations between sources"),
-        "G.3": ("Central 80% prediction intervals", "Mean forecasts", "Central 80% prediction intervals"),
-    }
-    if no in splits:
-        second_label, first_heading, second_heading = splits[no]
+    if no == "6.3":
         original = out[0]
         rows = original["rows"]
-        cut = next(i for i,row in enumerate(rows) if row[0] == second_label)
-        header_at = cut+1 if no == "G.3" else cut
+        cut = next(i for i,row in enumerate(rows) if row[0] == "Common-sample market")
         out[:1] = [
-            {**original, "heading": first_heading, "rows":rows[:cut]},
-            {"heading":second_heading, "columns":rows[header_at], "rows":rows[header_at+1:], "notes":original["notes"]},
+            {**original, "heading": "H3 contrast", "rows":rows[:cut]},
+            {"heading":"Common-sample market components", "columns":rows[cut], "rows":rows[cut+1:], "notes":original["notes"]},
         ]
-    elif no == "A.5":
+    elif no == REFS.get("tab:physical-source-coverage", "A.5"):
         out[0]["heading"] = "Physical data and coverage"
         out[1]["heading"] = "Forecast origins affected"
     elif no in {"D.2", "E.7"}:
@@ -372,6 +362,10 @@ def compile_catalog(tex_file,pdf_file,release_dir):
     assert all(counts[k]==len(v) for k,v in ids.items()),(counts,ids)
     contexts={}; coverage=[]
     for kind,no,caption,label,blocks in records:
+        # Keep the manuscript numbering when reading the older source inventory.
+        if label == "tab:4-7" or no.startswith("G."):
+            counts[kind]-=1
+            continue
         slug="notation" if no=="notation" else kind+"-"+no.lower().replace(".","-")
         page=caption_page(pages, kind, no, caption)
         if kind=="figure":
@@ -399,9 +393,11 @@ def compile_catalog(tex_file,pdf_file,release_dir):
                     del p["notes"]
             else:
                 notes=[]
+            if no == "F.1" and not any("cross" in note.lower() for panel in pp for note in panel.get("notes",notes)):
+                notes.append("Before reordering, the linear quantiles crossed on 4 of 898 dates without news and 2 of 898 with all-media news. The quantile forest had no crossings.")
             payload={"title":entry["caption"].split(" — Panel A")[0],"panels":pp,"notes":notes}
             entry["panels"]=len(pp)
-            if no in TEXT_TABLES: contexts[slug]=payload
+            if no in TEXT_TABLES or label in TEXT_TABLE_LABELS: contexts[slug]=payload
             else: entry["blob"]=release(release_dir,slug,payload)
         coverage.append(entry)
     save(META/"coverage.json",coverage);save(META/"context.json",contexts)

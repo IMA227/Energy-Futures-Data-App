@@ -51,61 +51,57 @@ function near(a: Cell, b: Cell) {
   );
 }
 
-test("Figures 7.2 and G.2 display annual results for every published model, at the same scale as the score table", () => {
+test("Figure 7.2 displays annual results for every published model, at the same scale as the score table", () => {
   const scores = records(frame("mean-scores"));
-  for (const [id, newsCount] of [
-    ["annual-baseline", 2],
-    ["annual-r2", 3],
-  ] as const) {
-    const annual = frame(id);
-    assert.equal(annual.chart?.facetBy, "model");
-    assert.equal(annual.defaults?.model, undefined);
-    const points = records(annual);
-    assert.equal(points.length, 4 * newsCount * 3);
-    assert.deepEqual(
-      new Set(points.map((p) => p.model)),
-      new Set(["ElasticNet", "RandomForest", "OLS"]),
+  const annual = frame("annual-baseline");
+  assert.equal(annual.chart?.facetBy, "model");
+  assert.equal(annual.defaults?.model, undefined);
+  const points = records(annual);
+  assert.deepEqual(new Set(points.map((p) => p.variant)), new Set(["NoNews", "AllMediaNews"]));
+  assert.equal(points.length, 4 * 2 * 3);
+  assert.deepEqual(
+    new Set(points.map((p) => p.model)),
+    new Set(["ElasticNet", "RandomForest", "OLS"]),
+  );
+  for (const r of points) {
+    const score = scores.find(
+      (s) =>
+        s.period === r.period &&
+        s.model === r.model &&
+        s.variant === r.variant,
     );
-    for (const r of points) {
-      const score = scores.find(
-        (s) =>
-          s.period === r.period &&
-          s.model === r.model &&
-          s.variant === r.variant,
-      );
-      assert.ok(score);
-      for (const k of ["n", "OOS_R2", "RMSE", "MAE"]) near(r[k], score[k]);
-    }
-    const chart = chartData(annual, annual.rows)!;
-    assert.deepEqual(chart.categories, ["2021", "2022", "2023", "2024"]);
-    assert.equal(chart.series.length, 3 * newsCount);
-    const hide = chart.series
-      .filter((s) => s.name.endsWith("Without news"))
-      .map((s) => s.name);
-    const shown = visibleObservations(
-      annual,
-      annual.rows,
-      chart,
-      ["2021"],
-      hide,
-    );
-    assert.equal(shown.length, 3 * (newsCount - 1));
-    assert.ok(
-      shown.every((r) => r[annual.columns.indexOf("variant")] !== "NoNews"),
-    );
-    const en = points.find(
-      (r) =>
-        r.period === 2021 &&
-        r.variant === "AllMediaNews" &&
-        r.model === "ElasticNet",
-    )!;
-    near(en.RMSE, 6.04308287);
-    near(en.MAE, 4.18567435);
+    assert.ok(score);
+    for (const k of ["n", "OOS_R2", "RMSE", "MAE"]) near(r[k], score[k]);
   }
+  const chart = chartData(annual, annual.rows)!;
+  assert.deepEqual(chart.categories, ["2021", "2022", "2023", "2024"]);
+  assert.equal(chart.series.length, 3 * 2);
+  const hide = chart.series
+    .filter((s) => s.name.endsWith("Without news"))
+    .map((s) => s.name);
+  const shown = visibleObservations(
+    annual,
+    annual.rows,
+    chart,
+    ["2021"],
+    hide,
+  );
+  assert.equal(shown.length, 3);
+  assert.ok(
+    shown.every((r) => r[annual.columns.indexOf("variant")] !== "NoNews"),
+  );
+  const en = points.find(
+    (r) =>
+      r.period === 2021 &&
+      r.variant === "AllMediaNews" &&
+      r.model === "ElasticNet",
+  )!;
+  near(en.RMSE, 6.04308287);
+  near(en.MAE, 4.18567435);
 });
 
 test("accuracy menus offer populated measures and attach the native unit to each", () => {
-  for (const id of ["annual-r2", "annual-baseline", "mean-generation"]) {
+  for (const id of ["annual-baseline", "mean-generation"]) {
     const f = frame(id);
     assert.deepEqual(accuracyMeasures(f), ["RMSE", "MAE", "OOS_R2"]);
     assert.equal(forecastView(f, "RMSE", false).unit, "log percentage points");
@@ -163,7 +159,7 @@ test("the linear quantile archive preserves raw crossings and their scored rearr
     "q90",
   ]);
   const linearRecords = records(linear);
-  assert.equal(linearRecords.length, 2 * 2694);
+  assert.equal(linearRecords.length, 2 * 2 * 898);
   const baselineCrossings: Record<string, number> = {};
   for (const r of linearRecords) {
     const raw = rawQuantiles.map((q) => Number(r[q]));
@@ -178,10 +174,9 @@ test("the linear quantile archive preserves raw crossings and their scored rearr
   }
   assert.deepEqual(baselineCrossings, {
     NoNews: 4,
-    PanelNews: 2,
     AllMediaNews: 2,
   });
-  assert.match(linear.note, /8 of 2,694/);
+  assert.match(linear.note, /6 of 1,796/);
 });
 
 test("field-specific export units take precedence and describe only exported columns", async () => {

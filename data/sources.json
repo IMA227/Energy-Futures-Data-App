@@ -543,56 +543,6 @@
       }
     ]
   },
-  "daily_12Panel_2018-01-01_2024-12-31.csv": {
-    "url": "https://masterthesisdata2026.blob.core.windows.net/thesis-data/daily_12Panel_2018-01-01_2024-12-31.csv",
-    "sha256": "bc68ea5119d50ded4f76f9788cc5eb22986894e9406a6ef1308ddca82236ad86",
-    "verifiedOn": "2026-12-08",
-    "observationPeriod": "2018–2024",
-    "name": "Newspaper panel · daily",
-    "provider": "GDELT WEB",
-    "variables": [
-      {
-        "id": "panel",
-        "name": "Newspaper panel · daily",
-        "provider": "GDELT WEB",
-        "geography": "Selected European newspaper sources",
-        "field": "conflict_news_share_pct",
-        "units": "% of eligible URL-days",
-        "worksheet": null,
-        "analysis": "/analysis/eda?result=raw-panel",
-        "manuscriptExhibits": [
-          "figure-g-1"
-        ],
-        "archivedNotebook": "13_GDELT_News_EDA_Reproducibility.zip",
-        "relatedNotebooks": [
-          "02 EDAs/03 Conflict news.ipynb"
-        ],
-        "analyticalOutputs": [
-          "nb-news-acf-pacf",
-          "nb-news-annual-shares",
-          "nb-news-archive-status",
-          "nb-news-boundary-observations",
-          "nb-news-correlations",
-          "nb-news-count-descriptives",
-          "nb-news-data-quality",
-          "nb-news-event-comparison",
-          "nb-news-field-missingness",
-          "nb-news-final-partial-week",
-          "nb-news-largest-changes",
-          "nb-news-largest-shares",
-          "nb-news-ljung-box",
-          "nb-news-monthly-shares",
-          "nb-news-normality-diagnostics",
-          "nb-news-overall-pooled-shares",
-          "nb-news-panel-annual-coverage",
-          "nb-news-pre-post-comparison",
-          "nb-news-share-descriptives",
-          "nb-news-stationarity-diagnostics",
-          "nb-news-weekly-reconciliation"
-        ]
-      }
-    ]
-  },
   "daily_all_media_no_Panel_2018-01-01_2024-12-31.csv": {
     "url": "https://masterthesisdata2026.blob.core.windows.net/thesis-data/daily_all_media_no_Panel_2018-01-01_2024-12-31.csv",
     "sha256": "31bb9e99c3436de2ab023bd0a812c2207e861f9e275f99a6ca1e75358a440818",
@@ -611,8 +561,7 @@
         "worksheet": null,
         "analysis": "/analysis/eda?result=raw-media",
         "manuscriptExhibits": [
-          "figure-4-5",
-          "figure-g-1"
+          "figure-4-5"
         ],
         "archivedNotebook": "13_GDELT_News_EDA_Reproducibility.zip",
         "relatedNotebooks": [
@@ -623,7 +572,6 @@
           "nb-news-annual-shares",
           "nb-news-archive-status",
           "nb-news-boundary-observations",
-          "nb-news-correlations",
           "nb-news-count-descriptives",
           "nb-news-data-quality",
           "nb-news-event-comparison",
@@ -635,57 +583,6 @@
           "nb-news-monthly-shares",
           "nb-news-normality-diagnostics",
           "nb-news-overall-pooled-shares",
-          "nb-news-panel-annual-coverage",
-          "nb-news-pre-post-comparison",
-          "nb-news-share-descriptives",
-          "nb-news-stationarity-diagnostics",
-          "nb-news-weekly-reconciliation"
-        ]
-      }
-    ]
-  },
-  "weekly_12Panel_2018-01-01_2024-12-31.csv": {
-    "url": "https://masterthesisdata2026.blob.core.windows.net/thesis-data/weekly_12Panel_2018-01-01_2024-12-31.csv",
-    "sha256": "e4f726cc3b066331e0c83dba272e5b69af34f5d55fbeee321d9be6a5c9c4a16a",
-    "verifiedOn": "2026-12-08",
-    "observationPeriod": "2018–2024",
-    "name": "Newspaper panel · weekly",
-    "provider": "GDELT WEB",
-    "variables": [
-      {
-        "id": "panel-week",
-        "name": "Newspaper panel · weekly",
-        "provider": "GDELT WEB",
-        "geography": "Selected European newspaper sources",
-        "field": "conflict_news_share_pct",
-        "units": "% of eligible URL-days",
-        "worksheet": null,
-        "analysis": "/analysis/eda?result=raw-panel-week",
-        "manuscriptExhibits": [
-          "figure-g-1"
-        ],
-        "archivedNotebook": "13_GDELT_News_EDA_Reproducibility.zip",
-        "relatedNotebooks": [
-          "02 EDAs/03 Conflict news.ipynb"
-        ],
-        "analyticalOutputs": [
-          "nb-news-acf-pacf",
-          "nb-news-annual-shares",
-          "nb-news-archive-status",
-          "nb-news-boundary-observations",
-          "nb-news-correlations",
-          "nb-news-count-descriptives",
-          "nb-news-data-quality",
-          "nb-news-event-comparison",
-          "nb-news-field-missingness",
-          "nb-news-final-partial-week",
-          "nb-news-largest-changes",
-          "nb-news-largest-shares",
-          "nb-news-ljung-box",
-          "nb-news-monthly-shares",
-          "nb-news-normality-diagnostics",
-          "nb-news-overall-pooled-shares",
-          "nb-news-panel-annual-coverage",
           "nb-news-pre-post-comparison",
           "nb-news-share-descriptives",
           "nb-news-stationarity-diagnostics",
@@ -712,8 +609,7 @@
         "worksheet": null,
         "analysis": "/analysis/eda?result=raw-media-week",
         "manuscriptExhibits": [
-          "figure-4-5",
-          "figure-g-1"
+          "figure-4-5"
         ],
         "archivedNotebook": "13_GDELT_News_EDA_Reproducibility.zip",
         "relatedNotebooks": [
@@ -724,7 +620,6 @@
           "nb-news-annual-shares",
           "nb-news-archive-status",
           "nb-news-boundary-observations",
-          "nb-news-correlations",
           "nb-news-count-descriptives",
           "nb-news-data-quality",
           "nb-news-event-comparison",
@@ -736,7 +631,6 @@
           "nb-news-monthly-shares",
           "nb-news-normality-diagnostics",
           "nb-news-overall-pooled-shares",
-          "nb-news-panel-annual-coverage",
           "nb-news-pre-post-comparison",
           "nb-news-share-descriptives",
           "nb-news-stationarity-diagnostics",

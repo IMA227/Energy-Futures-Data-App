@@ -186,7 +186,6 @@ const labels: Record<string, string> = {
   default: "Default",
   NoNews: "Without news",
   AllMediaNews: "All-media news",
-  PanelNews: "Newspaper-panel news",
   HistoricalMean: "Historical mean",
   ZeroReturn: "Zero return",
   RandomForest: "Random Forest",

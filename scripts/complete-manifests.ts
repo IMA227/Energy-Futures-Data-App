@@ -1,7 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
 import { bcomFile, datasets, relatedEdaNotebooks } from "../lib/eda";
-import { newsComparisons, isNewsComparison } from "../lib/news-comparison";
 import type { Coverage, Result } from "../lib/types";
 const base = path.join(process.cwd(), "data");
 function read<T>(name: string): T {
@@ -62,15 +61,10 @@ const purpose: Record<string, string> = {
   pretrend: "Examine pre-event matched return gaps and indexed price levels.",
   residuals:
     "Inspect fitted residual paths and serial dependence over contiguous runs.",
-  "news-sources":
-    "Compare coverage by the broader news universe and the restricted newspaper panel.",
-  "annual-all":
-    "Compare annual mean-forecast accuracy across all three news specifications.",
 };
 const ids = new Set([
   ...releases.map((x) => x.id),
   ...datasets.map((x) => "raw-" + x.id),
-  ...Object.keys(newsComparisons),
   "method",
 ]);
 const augmented = catalog.map((c) => {
@@ -99,12 +93,6 @@ const augmented = catalog.map((c) => {
     provenance: views.map((id) => {
       if (id === "table-d-6") {
         return { id, source: c.origin.latexLabel, sourceFile: bcomFile, sha256: sources[bcomFile].sha256 };
-      }
-      if (isNewsComparison(id)) {
-        return { id, sources: newsComparisons[id].sources.map(key => {
-          const file = datasets.find(d => d.id === key)!.file;
-          return { sourceFile: file, sha256: sources[file].sha256 };
-        }) };
       }
       const output = releases.find((r) => r.id === id);
       const spec = datasets.find((x) => "raw-" + x.id === id);
@@ -143,10 +131,7 @@ for (const [file, pin] of Object.entries(sources)) {
       (n) => n.dataset === (d.id === "capacity" ? "lng" : d.id),
     );
     const result = catalog
-      .filter(
-        (c) => c.kind === "figure" && figures[c.view]?.some(id =>
-          id === "raw-" + d.id || (isNewsComparison(id) && newsComparisons[id].sources.some(key => key === d.id))),
-      )
+      .filter((c) => c.kind === "figure" && figures[c.view]?.includes("raw-" + d.id))
       .map((c) => c.id);
     return {
       id: d.id,

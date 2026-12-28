@@ -52,7 +52,7 @@ export default function Plot({ frame, data, selection, reset, onView }: Props) {
     const titles = axisTitles(frame);
     const dim = frame.chart,
       dates = data.categories;
-    const weeklyNews = dim.x === "Date" && ["news-comparison-weekly", "raw-media-week", "raw-panel-week"].includes(frame.id ?? "");
+    const weeklyNews = dim.x === "Date" && frame.id === "raw-media-week";
     const times = weeklyNews ? dates.map(Date.parse) : [];
     const horizon = frame.id === "ttf-hh-horizon";
     const validationCounts = frame.id === "splits" && dim.type === "bar";

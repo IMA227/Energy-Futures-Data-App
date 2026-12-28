@@ -112,7 +112,7 @@ test("every exhibit, table panel, source and old result link opens in a visible 
     }
     assert.equal(menu.resolve("unknown").id, menu.groups[0].entries[0].id);
   }
-  assert.deepEqual([figures, tables, panels], [20, 58, 80]);
+  assert.deepEqual([figures, tables, panels], [18, 54, 71]);
   const alternatives = menuFor("robustness").groups.find(g => g.name === "Alternatives");
   assert.ok(alternatives?.entries.some(item => item.id === "table-d-6"));
   assert.ok(alternatives?.entries.some(item => item.id === "table-e-7"));
@@ -126,7 +126,7 @@ test("shared figures and model selectors keep standalone panel links", () => {
     ["robustness", "historical-counts", "figure-6-6", 1],
     ["robustness", "residual-acf", "figure-e-1", 1],
     ["mean-forecasting", "splits", "generation-folds", 0],
-    ["mean-forecasting", "figure-g-2", "figure-7-2", 0],
+    ["mean-forecasting", "annual-baseline", "figure-7-2", 0],
     ["quantile-forecasting", "interval-generation", "intervals", 0],
     ["event-study", "ttf-car-references", "event-paths", 0],
     ["ols", "table-b-1", "weekly-coefs", 0],

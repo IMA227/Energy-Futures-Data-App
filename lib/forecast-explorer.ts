@@ -63,13 +63,10 @@ export type Comparison = "baseline" | "omit" | "both";
 
 export function forecastOptions(id: string) {
   const pair = generationPairs.find(([base, other]) => id === base || id === other);
-  const annual = id === "annual-baseline" || id === "annual-r2";
   return {
-    annual,
     generation: !!pair,
-    initial: (id === "annual-r2" || id === pair?.[1] ? "both" : "baseline") as Comparison,
+    initial: (id === pair?.[1] ? "both" : "baseline") as Comparison,
     source(view: Comparison) {
-      if (annual) return view === "baseline" ? "annual-baseline" : "annual-r2";
       if (pair) return view === "baseline" ? pair[0] : pair[1];
       // This archive has both benchmark series on the same dates.
       if (id === "mean-path-historicalmean") return "mean-path-zeroreturn";

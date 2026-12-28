@@ -192,33 +192,24 @@ datasets.push(
     ["Hydro_RunOfRiver_Europe_GWh_Quality"],
   ),
 );
-for (const weekly of [false, true])
-  for (const panel of [false, true]) {
-    const frequency = weekly ? "weekly" : "daily";
-    datasets.push({
-      id: (panel ? "panel" : "media") + (weekly ? "-week" : ""),
-      name:
-        (panel ? "Newspaper panel" : "All-media attention") +
-        (weekly ? " · weekly" : " · daily"),
-      group: "News indicators",
-      file:
-        frequency +
-        "_" +
-        (panel ? "12Panel" : "all_media_no_Panel") +
-        "_2018-01-01_2024-12-31.csv",
-      date: weekly ? "week_start_monday" : "date",
-      field: "conflict_news_share_pct",
-      unit: "% of eligible URL-days",
-      provider: "GDELT WEB",
-      coverage: panel
-        ? "Selected European newspaper sources"
-        : "All eligible GDELT WEB sources",
-      weekly,
-      quality: weekly
-        ? ["queried_days", "conflict_docs", "all_gkg_docs", "status"]
-        : ["conflict_docs", "all_gkg_docs", "status"],
-    });
-  }
+for (const weekly of [false, true]) {
+  const frequency = weekly ? "weekly" : "daily";
+  datasets.push({
+    id: weekly ? "media-week" : "media",
+    name: "All-media attention" + (weekly ? " · weekly" : " · daily"),
+    group: "News indicators",
+    file: frequency + "_all_media_no_Panel_2018-01-01_2024-12-31.csv",
+    date: weekly ? "week_start_monday" : "date",
+    field: "conflict_news_share_pct",
+    unit: "% of eligible URL-days",
+    provider: "GDELT WEB",
+    coverage: "All eligible GDELT WEB sources",
+    weekly,
+    quality: weekly
+      ? ["queried_days", "conflict_docs", "all_gkg_docs", "status"]
+      : ["conflict_docs", "all_gkg_docs", "status"],
+  });
+}
 export const representations = [
   "Level",
   "Indexed level",

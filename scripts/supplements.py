@@ -10,7 +10,8 @@ from pathlib import Path
 from statistics import mean
 from lxml import html
 from build_catalog import META, save
-from build_release import rows, scalar, SLUG, LOG
+from build_release import rows, scalar, SLUG, LOG, NEWS_FILES
+from forecast_views import annual_scores, forecast_rows
 
 def html_table(source):
     table=html.fromstring(source)
@@ -107,8 +108,7 @@ def extend(nb,hist,add,raw):
             indices.append({"pair":pair,"Date":r["Date"],"EventTime":r["EventTime"],"Target":index("Close_target"),"Comparator":index("Close_benchmark"),"Reference date":ref["Date"]})
     add("pretrend-prices","Indexed pre-event closes","did",prepaths,"EventTime",["Target","Comparator"],"first matched close = 100",["pair"],default={"pair":"TTF_HenryHub"},source_rows=indices,note="Each pair uses its own first matched pre-event close as the index base, following the DiD notebook.")
     scores=f/"mean_scores.csv"
-    from forecast_views import annual_scores
-    baseline=annual_scores(rows(scores),["NoNews","AllMediaNews"])
+    baseline=annual_scores(rows(scores))
     add("annual-baseline","Annual out-of-sample R² with and without all-media news","mean-forecasting",scores,"period","OOS_R2","out-of-sample R²",["model","variant"],series="Specification",facet_by="model",source_rows=baseline,note="Each model uses the same annual evaluation dates. R² is relative to the recursive historical mean; RMSE and MAE are in log percentage points.")
     for group,folder in [("daily",current/"06_Daily_TTF_Regression"),("weekly",current/"07_Weekly_Adjustment_Model")]:
         for suffix,desc in [("influence","Influential observations"),("VIF","Variance inflation factors"),("specification_check","Functional-form diagnostics")]:
@@ -124,7 +124,7 @@ def extend(nb,hist,add,raw):
         else:
             add(SLUG(name),name.replace("_"," ").capitalize(),"quantile-forecasting",p,group="Forecast inference")
     grid=f/"validation_grid_scores.csv"
-    full=rows(grid)
+    full=forecast_rows(rows(grid))
     for model in sorted({str(r.get("model")) for r in full}):
         rr=[r for r in full if str(r.get("model"))==model]
         add("grid-"+SLUG(model),"Validation grid · "+model,"quantile-forecasting" if model=="QRF" else "mean-forecasting",grid,source_rows=rr,facet=[k for k in ["variant","month"] if k in rr[0]],group="Tuning and selection")
@@ -179,10 +179,11 @@ def extend(nb,hist,add,raw):
     save(META/"eda-notebooks.json",audit)
     archive=next(edadir.glob("13*.zip"))
     with zipfile.ZipFile(archive) as z:
-        aligned=all(hashlib.sha256(z.read(p)).hexdigest()==raw[Path(p).name]["sha256"] for p in z.namelist() if p.startswith("data/") and p.endswith(".csv"))
+        inputs={Path(p).name:p for p in z.namelist() if p.startswith("data/") and Path(p).name in NEWS_FILES}
+        aligned=inputs.keys()==NEWS_FILES and all(hashlib.sha256(z.read(p)).hexdigest()==raw[name]["sha256"] for name,p in inputs.items())
         if aligned:
             for name in z.namelist():
                 if not name.startswith("outputs/tables/") or not name.endswith(".csv") or "provenance" in name:continue
                 import csv
-                rr=[{k:scalar(v) for k,v in row.items()} for row in csv.DictReader(io.StringIO(z.read(name).decode("utf-8-sig")))]
-                if rr:add("nb-news-"+SLUG(Path(name).stem),Path(name).stem.replace("_"," ").capitalize()+" · GDELT","eda",archive,group="Notebook · news",source_rows=rr,kind="Saved notebook EDA · news sources",note="Saved GDELT EDA output. All four archived source CSVs match the linked Azure files byte for byte.")
+                rr=[{k:scalar(v) for k,v in row.items()} for row in csv.DictReader(io.StringIO(z.read(name).decode("utf-8-sig"))) if row.get("series")=="AllMedia"]
+                if rr:add("nb-news-"+SLUG(Path(name).stem),Path(name).stem.replace("_"," ").capitalize()+" · GDELT","eda",archive,group="Notebook · news",source_rows=rr,kind="Saved notebook EDA · news sources",note="Saved GDELT EDA output. Both archived all-media CSVs match the linked Azure files byte for byte.")

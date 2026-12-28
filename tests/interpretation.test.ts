@@ -106,7 +106,7 @@ test("conditional associations, HAC sensitivity and historical counts use separa
 
 test("accuracy follows the score, model, input variant and evaluation period", () => {
   const mean = load("mean-scores");
-  assert.match(read(mean), /0 of 9.*RMSE/);
+  assert.match(read(mean), /0 of 6.*RMSE/);
   const one = selected(mean, { model: "OLS", variant: "NoNews", period: "2022" });
   assert.match(read(forecastView(mean, "MAE", false), one), /2022.*OLS.*Without news.*MAE/);
   assert.doesNotMatch(read(mean, mean.rows), /lowest|highest/);
@@ -139,14 +139,14 @@ test("forecast precision, ties and calibration preserve the original comparison"
   const metric = (key: string) => forecastView(f, key, false);
   assert.match(read(metric("RMSE"), selected(f, { period: "All", variant: "Common" })), /6.2156/);
   assert.match(read(metric("RMSE")), /6.2162/);
-  assert.match(read(metric("OOS_R2"), selected(f, { period: "2024", model: "ElasticNet" })), /3 specifications share.*0.0051/);
+  assert.match(read(metric("OOS_R2"), selected(f, { period: "2024", model: "ElasticNet" })), /2 specifications share.*0.0051/);
   assert.match(read(load("calibration")), /74.94%.*3 of 4 years/);
   const comparison = load("generation-calibration");
   assert.match(read(comparison, selected(comparison, { model: "Historical" })), /69.6%.*3 of 4 years/);
   assert.match(read(comparison, selected(comparison, { model: "Historical", period: "2022" })), /Historical quantiles covered 52.78%/);
   const qr = load("quantile-path-linearqr");
   const baseline = selected(qr, { generation_inputs: "Included" });
-  assert.match(read(forecastView(qr, "", true), baseline), /8 of 2,694.*crossed/);
+  assert.match(read(forecastView(qr, "", true), baseline), /6 of 1,796.*crossed/);
   const paths = load("mean-path-zeroreturn");
   const sample = selected(paths);
   const plot = chartData(paths, sample)!;
@@ -154,14 +154,14 @@ test("forecast precision, ties and calibration preserve the original comparison"
   assert.match(read(paths, visibleObservations(paths, sample, plot, null, hidden)), /historical mean.*4.3240/i);
 });
 
-test("OLS distinguishes absolute returns, mixed models, lag slopes and rounded fit ties", () => {
+test("OLS distinguishes absolute returns, mixed models, lag slopes and fit with and without news", () => {
   const d = load("daily-coefs"), w = load("weekly-coefs"), fit = load("fit");
   assert.match(read(d, selected(d, { model: "daily_absolute_returns" })), /absolute daily returns.*17.01/);
   assert.doesNotMatch(read(d, d.rows), /17.01|conditional estimate/);
   assert.match(read(d, selected(d, { term: "Return_lag1" })), /0.0178.*dimensionless/);
   assert.match(read(w, selected(w, { term: "Y_L1" })), /0.0873.*dimensionless/);
   assert.match(read(w, selected(w, { model: "weekly_current_HDD_only", term: "HDD" })), /current week’s HDD anomaly/);
-  assert.match(read(fit, selected(fit, { frequency: "daily" })), /0.0354.*0.0354/);
+  assert.match(read(fit, selected(fit, { frequency: "daily" })), /Daily without news 0\.0304, Daily with all-media news 0\.0354/);
   assert.match(read(fit, selected(fit, { frequency: "weekly" })), /0.1050/);
 });
 

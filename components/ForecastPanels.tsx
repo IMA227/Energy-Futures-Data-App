@@ -39,7 +39,6 @@ type Props = {
 const models = ["ElasticNet", "RandomForest", "OLS"];
 const variants = [
   { id: "NoNews", colour: "#347ab7", symbol: "circle" },
-  { id: "PanelNews", colour: "#c17720", symbol: "rect" },
   { id: "AllMediaNews", colour: "#038879", symbol: "triangle" },
 ];
 
@@ -86,7 +85,7 @@ export default function ForecastPanels({
     );
     const min = Math.min(0, ...values),
       max = Math.max(0, ...values);
-    // One scale across models, as in the two published annual comparisons.
+    // One scale across models, as in Figure 7.2.
     const span = max - min || 1;
     const minScale = min < 0 ? min - span * 0.05 : 0;
     const maxScale = max + span * 0.05;

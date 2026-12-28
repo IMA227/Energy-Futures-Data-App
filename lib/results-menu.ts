@@ -54,7 +54,7 @@ export const families: Record<string, Family> = {
 const layout: Record<string, { main: string[]; alternatives?: string[]; detail?: string[] }> = {
   eda: {
     main: datasets.map(d => "raw-" + d.id),
-    alternatives: ["figure-4-1", "figure-4-2", "figure-4-3", "figure-4-4", "figure-4-5", "figure-g-1", "seasonal-storage"],
+    alternatives: ["figure-4-1", "figure-4-2", "figure-4-3", "figure-4-4", "figure-4-5", "seasonal-storage"],
   },
   "event-study": {
     main: ["event-paths", "event-estimates", "figure-5-1"],
@@ -90,7 +90,7 @@ const labels: Record<string, string> = {
   "raw-ttf": "Dutch TTF · Figure 2.1",
   "event-paths": "Daily and cumulative abnormal returns · Figure 6.1",
   "pair-paths": "Daily and cumulative market gaps · Figures 6.3 and 6.4",
-  "figure-7-2": "Annual forecast accuracy · Figures 7.2 and G.2",
+  "figure-7-2": "Annual forecast accuracy · Figure 7.2",
   "generation-folds": "Validation schedule for both input sets",
   "weekly-coefs": "Weekly physical adjustment and sample · Table B.1",
   "diagnostics": "Residual and functional-form diagnostics",
@@ -182,8 +182,6 @@ const presets: Record<string, string> = {
   "daily-specification-check": "diagnostics",
   "mean-generation": "mean-scores",
   "mean-path-zeroreturn": "mean-path-ols",
-  "figure-g-2": "figure-7-2",
-  "annual-r2": "figure-7-2",
   "splits": "generation-folds",
   "interval-generation": "intervals",
   "generation-interval-comparison": "score-comparisons",

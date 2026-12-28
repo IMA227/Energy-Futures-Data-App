@@ -324,62 +324,6 @@
     ],
     "notes": []
   },
-  "table-a-3": {
-    "title": "Selected newspaper sources",
-    "panels": [
-      {
-        "columns": [
-          "Country",
-          "Outlets (days observed)"
-        ],
-        "rows": [
-          [
-            "Germany",
-            "Die Welt (1,979); Handelsblatt (2,094); Frankfurter Allgemeine Zeitung (2,556)"
-          ],
-          [
-            "France",
-            "Le Figaro (2,556); Le Monde (2,557)"
-          ],
-          [
-            "Italy",
-            "Corriere della Sera (2,541); La Stampa (1,941)"
-          ],
-          [
-            "Spain",
-            "El País (2,547); El Mundo (2,556)"
-          ],
-          [
-            "Netherlands",
-            "NRC Handelsblad (1,256)"
-          ],
-          [
-            "United Kingdom",
-            "The Times of London (1,904); Financial Times (1,767)"
-          ]
-        ],
-        "heading": "Selected outlets"
-      },
-      {
-        "heading": "Joint coverage",
-        "columns": [
-          "Period",
-          "Joint coverage"
-        ],
-        "rows": [
-          [
-            "2018–2024",
-            "All 12 outlets on 398 days"
-          ],
-          [
-            "2022",
-            "Eight outlets on 357 days and seven on the remaining eight days"
-          ]
-        ]
-      }
-    ],
-    "notes": []
-  },
   "table-a-4": {
     "title": "Policy chronology and original provisions",
     "panels": [

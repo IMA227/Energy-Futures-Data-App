@@ -90,7 +90,7 @@ export const tabs = [
     question:
       "Do physical conditions and conflict-news attention improve forecasts of the conditional distribution of next-session TTF returns?",
     design:
-      "Recursive historical quantiles, linear quantile regression and quantile regression forests issue 0.10, 0.50 and 0.90 quantiles on 898 common dates. The outer quantiles bound a nominal 80% prediction interval. Across the three news specifications, eight linear forecast triplets crossed and were reordered for scoring. No forest triplets crossed.",
+      "Recursive historical quantiles, linear quantile regression and quantile regression forests issue 0.10, 0.50 and 0.90 quantiles on 898 common dates. The outer quantiles bound a nominal 80% prediction interval. Linear quantiles crossed on four dates without news and two with all-media news. The six triplets were reordered for scoring. No forest triplets crossed.",
     hypotheses: [],
   },
 ];

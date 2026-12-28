@@ -4,16 +4,21 @@ import math
 
 
 MODEL_NAMES = {"ElasticNet": "Elastic Net", "RandomForest": "Random Forest", "OLS": "OLS"}
-NEWS_NAMES = {"NoNews": "Without news", "PanelNews": "Newspaper-panel news", "AllMediaNews": "All-media news"}
+NEWS_NAMES = {"NoNews": "Without news", "AllMediaNews": "All-media news"}
 
 
-def annual_scores(records, variants):
-    """Figures 7.2 and G.2 compare the three fitted families on common annual dates."""
+def forecast_rows(records):
+    """Retain the shared benchmarks and both baseline news specifications."""
+    return [row for row in records if row["variant"] == "Common" or row["variant"] in NEWS_NAMES]
+
+
+def annual_scores(records):
+    """Figure 7.2 compares the three fitted families on common annual dates."""
     return [
         dict(row, RMSE=100 * row["RMSE"], MAE=100 * row["MAE"],
              Specification=f"{MODEL_NAMES[row['model']]} · {NEWS_NAMES[row['variant']]}")
         for row in records
-        if row["period"] != "All" and row["model"] in MODEL_NAMES and row["variant"] in variants
+        if row["period"] != "All" and row["model"] in MODEL_NAMES and row["variant"] in NEWS_NAMES
     ]
 
 

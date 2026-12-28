@@ -10,8 +10,8 @@ const labels: Record<string, string> = {
   Historical: "Historical quantiles", OOS_R2: "out-of-sample R²",
   pinball_loss: "pinball loss", interval_score: "interval score", mean_width: "mean interval width",
   adjusted_R2: "Adjusted R²", valid_n: "Eligible returns", mean: "Mean", estimate: "Estimate",
-  NewsAllMediaShare: "all-media news", NewsPanelShare: "newspaper-panel news",
-  NewsAllMediaShare_L1: "lagged all-media news", NewsPanelShare_L1: "lagged newspaper-panel news",
+  NewsAllMediaShare: "all-media news",
+  NewsAllMediaShare_L1: "lagged all-media news",
 };
 function label(v: unknown): string {
   if (v == null) return "";
@@ -179,8 +179,8 @@ function fittedReading(s: Selection) {
   const values = s.points("adjusted_R2");
   if (!values.length) return null;
   const models: Record<string, string> = {
-    D0: "Daily without news", DAll: "Daily with all-media news", DPanel: "Daily with panel news",
-    W0: "Weekly without news", WAll: "Weekly with all-media news", WPanel: "Weekly with panel news",
+    D0: "Daily without news", DAll: "Daily with all-media news",
+    W0: "Weekly without news", WAll: "Weekly with all-media news",
   };
   const names = values.map(({ row, value }) =>
     (models[s.text(row, "model")] ?? s.text(row, "model")) + " " + value.toFixed(4));
@@ -424,14 +424,14 @@ function table(s: Selection) {
       HDD_Europe_PopWeighted: "Population-weighted heating degree days",
       Wind_Main_GWh: "Wind generation (GWh)", Hydro_Main_B11_GWh: "B11 hydropower (GWh)",
       pooled_share_pct: "Pooled news share (%)", share_pct: "News share (%)",
-      Pearson: "Pearson correlation", ACF: "Autocorrelation", valid_returns: "Valid return count",
+      ACF: "Autocorrelation", valid_returns: "Valid return count",
       Valid_Days: "Days with observations", rows_missing: "Missing rows",
       Weekly_End_Fill_Pct: "End-of-week storage fill (%)", Weekly_SendOut_GWh: "Weekly send-out (GWh)",
       Weekly_Observed_HDD: "Observed weekly heating degree days",
       Weekly_HDD_Total: "Weekly heating degree days", Weekly_Wind_GWh: "Weekly wind generation (GWh)",
       Weekly_Hydro_GWh: "Weekly hydropower (GWh)", reference_years_available: "Available reference years",
       change_pp: "Change in news share (percentage points)", observed_days: "Days with observations",
-      missing_values: "Missing values per field", mean_observed_outlets: "Mean observed outlets",
+      missing_values: "Missing values per field",
       reconstructed_two_day_share_pct: "Two-day news share (%)", complete_weeks: "Complete weeks",
       percent: "Share of days (%)", n_contiguous: "Contiguous observations",
       count: "Observation count", n: "Sample size",
@@ -529,7 +529,7 @@ function table(s: Selection) {
       return `Reference mean returns were ${low === high ? fmt(low.value) : fmt(low.value) + " to " + fmt(high.value)} log pp per eligible interval.`;
     }
   }
-  if (frame.columns.includes("RMSE") && (frame.columns.includes("Method") || frame.columns.includes("Model"))) return forecast(s, "RMSE");
+  if (frame.columns.includes("RMSE") && frame.columns.includes("Model")) return forecast(s, "RMSE");
   if (frame.columns.includes("Interval score (log pp)") && frame.columns.includes("Method")) {
     const values = points("Interval score (log pp)");
     if (values.length) {

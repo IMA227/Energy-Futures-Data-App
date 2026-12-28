@@ -64,12 +64,5 @@
   "residuals": [
     "residuals",
     "residual-acf"
-  ],
-  "news-sources": [
-    "news-comparison-daily",
-    "news-comparison-weekly"
-  ],
-  "annual-all": [
-    "annual-r2"
   ]
 }

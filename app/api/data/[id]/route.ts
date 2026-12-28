@@ -1,8 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { rawFrame, SourceError } from "@/lib/raw";
 import { outputFrame } from "@/lib/results";
-import { isNewsComparison } from "@/lib/news-comparison";
-import { newsFrame } from "@/lib/news-data";
 export const runtime = "nodejs";
 export async function GET(
   req: NextRequest,
@@ -18,9 +16,7 @@ export async function GET(
   )
     return NextResponse.json({ error: "Invalid view." }, { status: 400 });
   try {
-    const data = isNewsComparison(id)
-      ? await newsFrame(id)
-      : id.startsWith("raw-")
+    const data = id.startsWith("raw-")
       ? await rawFrame(id.slice(4))
       : await outputFrame(id, panel);
     if (!data)

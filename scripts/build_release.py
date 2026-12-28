@@ -9,8 +9,10 @@ from pathlib import Path
 from event_results import event_estimates, event_figures
 from build_catalog import META, release, save, digest, TOKEN
 from regression_views import coefficient_records
-from forecast_views import annual_scores, attach_raw_quantiles, NEWS_NAMES
+from forecast_views import attach_raw_quantiles, forecast_rows
 
+NEWS_MODELS = {"D0", "W0", "DAll", "WAll"}
+NEWS_FILES = {f"{freq}_all_media_no_Panel_2018-01-01_2024-12-31.csv" for freq in ("daily", "weekly")}
 RUNS = {"event":"Notebooks_Output_CME_Calendar_20261113","revised":"Notebooks_Output_Weekly_HDD_20261205"}
 SLUG = lambda s: re.sub(r"[^a-z0-9]+","-",s.lower()).strip("-")
 LOG="log percentage points"
@@ -62,6 +64,8 @@ def build(nb,hist,verification):
     def add(key,title,tab,paths,x=None,ys=(),unit="",facet=(),note="",series=None,chart="line",transform=None,group=None,default=None,source_rows=None,kind="Thesis result",facet_by=None,units=None,verified_on=DATE):
         paths=[paths] if isinstance(paths,Path) else paths
         data=source_rows if source_rows is not None else [dict(row) for p in paths for row in rows(p)]
+        if source_rows is None and tab in {"mean-forecasting","quantile-forecasting"} and data and "variant" in data[0]:
+            data=forecast_rows(data)
         if transform is not None: data=transform(data)
         if not data:raise ValueError("Empty result "+key)
         fields=list(dict.fromkeys(k for row in data for k in row))
@@ -101,6 +105,8 @@ def build(nb,hist,verification):
     live={k:(sha,ok) for k,sha,ok in json.loads(verification.read_text(encoding="utf-8"))}
     raw={}
     for name,obj in manifest.items():
+        if name.startswith(("daily_", "weekly_")) and name.endswith("_2018-01-01_2024-12-31.csv") and name not in NEWS_FILES:
+            continue
         sha=expected.get(name,obj["sha256"])
         if live.get(name)!=(sha,True):raise ValueError("Unverified raw source "+name)
         raw[name]={"url":obj["url"].split("?")[0],"sha256":sha,"verifiedOn":obj.get("verifiedOn", DATE) if name==bcom else DATE,"observationPeriod":"2018–2024"}
@@ -161,7 +167,7 @@ def build(nb,hist,verification):
         note="Yahoo closes, CME settlements and their differences are in EUR/MWh. Multiply each decimal log return by 100 for log percentage points.")
     for ident,name,folder in [("daily","Daily fundamentals",daily),("weekly","Weekly physical adjustment",weekly),("news-models","News-extended regressions",news)]:
         paths=sorted(folder.glob("*_coefficients.csv"))
-        if ident=="news-models":paths=[p for p in paths if p.stem.split("_")[0] in ["D0","W0","DAll","WAll","DPanel","WPanel"] and "original" not in p.name]
+        if ident=="news-models":paths=[p for p in paths if p.stem.split("_")[0] in NEWS_MODELS and "original" not in p.name]
         else:paths=[p for p in paths if p.name.startswith(ident+"_")]
         paths=[p for p in paths if "HAC_SE" in rows(p)[0] and "term" in rows(p)[0]]
         if ident=="weekly":
@@ -170,7 +176,9 @@ def build(nb,hist,verification):
             verified_on="2026-12-27" if ident=="weekly" else DATE,
             note="HAC estimates and 95% limits use the increments in the table. Lagged-return slopes measure log pp per one log pp of lagged return.")
     add("h5","Cumulative physical lag coefficients","ols",weekly/"H5_cumulative_effects.csv","mechanism",["sum_coefficients"],"log pp per indicated increment",["model"],series="model",chart="scatter",transform=scale(["sum_coefficients","HAC_SE","CI_low","CI_high"]),default={"model":"weekly_main"},note="Points give estimated weekly return changes. Whiskers show HAC 95% confidence intervals. H5 signs beside the physical increments give the predicted directions.")
-    add("fit","Daily and weekly news-model fit","ols",news/"within_frequency_fit_comparisons.csv","model","adjusted_R2","adjusted R²",["frequency"],chart="bar",transform=scale(["residual_RMSE","residual_MAE"]),note="Residual RMSE and MAE are in log percentage points. Adjusted R² is dimensionless.")
+    fits=news/"within_frequency_fit_comparisons.csv"
+    add("fit","Daily and weekly news-model fit","ols",fits,"model","adjusted_R2","adjusted R²",["frequency"],chart="bar",
+        source_rows=[r for r in rows(fits) if r["model"] in NEWS_MODELS],transform=scale(["residual_RMSE","residual_MAE"]),note="Residual RMSE and MAE are in log percentage points. Adjusted R² is dimensionless.")
     diag=[daily/"daily_main_diagnostics.csv",weekly/"weekly_main_diagnostics.csv"]
     add("diagnostics","Daily and weekly residual diagnostics","robustness",diag,facet=["model"])
     stations=[daily/"daily_main_stationarity.csv",weekly/"weekly_main_stationarity.csv"]
@@ -188,7 +196,7 @@ def build(nb,hist,verification):
         f=forecast/(group+"_forecasts.csv")
         yy=["Target","prediction","historical_mean"] if group=="mean" else ["Target","q10","q50","q90"]
         omitted=gen/"omit_generation"/(group+"_forecasts.csv")
-        with_inputs=rows(f); without_inputs=rows(omitted)
+        with_inputs=forecast_rows(rows(f)); without_inputs=forecast_rows(rows(omitted))
         targets={r["Date"]:r["Target"] for r in with_inputs}
         assert all(r["Date"] in targets and abs(targets[r["Date"]]-r["Target"])<1e-12 for r in without_inputs)
         data=[dict(r,generation_inputs=variant,year=r["Date"][:4]) for variant,rr in [("Included",with_inputs),("Excluded",without_inputs)] for r in rr]
@@ -201,7 +209,7 @@ def build(nb,hist,verification):
             note="Observed target, origin date and feature date retain the original chronological alignment."
             if model=="LinearQR":
                 audits=[p.with_name("convergence_and_crossings.csv") for p in sources]
-                diagnostics=tagged(audits,["Included","Excluded"],"generation_inputs")
+                diagnostics=forecast_rows(tagged(audits,["Included","Excluded"],"generation_inputs"))
                 attach_raw_quantiles(selected,diagnostics)
                 sources.extend(audits)
                 measures.extend(["Raw 10th percentile","Raw median","Raw 90th percentile"])
@@ -210,13 +218,12 @@ def build(nb,hist,verification):
                 base=[r for r in selected if r["generation_inputs"]=="Included"]
                 crossings=[r for r in base if r["Raw quantiles crossed"]=="Yes"]
                 breakdown=", ".join(f"{sum(r['variant']==variant for r in crossings)} {label}"
-                                    for variant,label in [("NoNews","without news"),("PanelNews","with newspaper-panel news"),("AllMediaNews","with all-media news")])
+                                    for variant,label in [("NoNews","without news"),("AllMediaNews","with all-media news")])
                 note=(f"In the baseline, {len(crossings):,} of {len(base):,} raw quantile triplets crossed ({breakdown}). "
                       "The thesis sorts each triplet into ascending order for evaluation. "
                       "Switch between the fitted quantiles and the ordered quantiles used for scoring, or select crossing dates.")
             add(group+"-path-"+SLUG(model),title,tab,sources,"Date",yy,LOG,filters,group="Issued forecasts",source_rows=selected,transform=scale(measures),units=dict.fromkeys(measures,LOG),default={"generation_inputs":"Included","variant":"AllMediaNews" if any(r["variant"]=="AllMediaNews" for r in selected) else "Common"},note=note)
     add("mean-scores","Mean forecast accuracy","mean-forecasting",forecast/"mean_scores.csv","Specification",["RMSE","MAE"],LOG,["period","model","variant"],chart="bar",default={"period":"All"},transform=lambda r:pivot_label(scale(["RMSE","MAE"])(r)),note="RMSE and MAE are in log percentage points. OOS_R2 is dimensionless and uses the recursive historical mean.")
-    add("annual-r2","Annual out-of-sample R² by news specification","mean-forecasting",forecast/"mean_scores.csv","period","OOS_R2","out-of-sample R²",["model","variant"],series="Specification",facet_by="model",transform=lambda d:annual_scores(d,NEWS_NAMES),note="Each model uses the same annual evaluation dates. R² is relative to the recursive historical mean; RMSE and MAE are in log percentage points.")
     add("tuning","Monthly tuning selections","mean-forecasting",forecast/"tuning_selections.csv",facet=["variant"])
     add("splits","Chronological inner-validation splits","mean-forecasting",forecast/"inner_split_manifest.csv")
     add("intervals","Central 80% interval performance","quantile-forecasting",forecast/"interval_scores.csv","Specification","interval_score",LOG,["period","variant","model"],chart="bar",default={"period":"All"},transform=lambda r:pivot_label(scale(["mean_width","interval_score"])(r)),units=INTERVAL_UNITS,note=INTERVAL_NOTE)
@@ -231,7 +238,7 @@ def build(nb,hist,verification):
     for tab,n,type_ in [("mean-forecasting","mean","mean"),("quantile-forecasting","interval","interval")]:
         p=gen/"forecast_scores_before_after.csv"
         measures=["RMSE","MAE"] if n=="mean" else ["interval_score","mean_width"]
-        rr=[r for r in rows(p) if r.get(measures[0]) is not None]
+        rr=[r for r in forecast_rows(rows(p)) if r.get(measures[0]) is not None]
         applicable=[key for key in rr[0] if any(row[key] is not None for row in rr)]
         rr=[{key:row[key] for key in applicable} for row in rr]
         add(n+"-generation","Forecasts with and without generation inputs",tab,p,"Specification",measures,LOG,["version","period","model","variant"],chart="bar",source_rows=rr,transform=lambda r:pivot_label(scale(measures)(r)),default={"period":"All"},kind="Reported sensitivity analysis",

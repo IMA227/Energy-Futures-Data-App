@@ -14,20 +14,15 @@ export default function ForecastExplorer({ id }: { id: string }) {
   const selected = useRef<Record<string, string>>({});
   const { frame, error, retry } = useFrame(options.source(view));
   const data = useMemo(() => frame && forecastDisplay(frame, view), [frame, view]);
-  const choices: [Comparison, string][] = options.annual
-    ? [["baseline", "Figure 7.2 · With and without all-media news"], ["both", "Figure G.2 · Include newspaper panel"]]
-    : [["baseline", "Wind and B11"], ["omit", "Neither"], ["both", "Compare both"]];
+  const choices: [Comparison, string][] = [["baseline", "Wind and B11"], ["omit", "Neither"], ["both", "Compare both"]];
   function changeView(next: Comparison) {
     // Keep model, evaluation period and any other applicable filters when comparing.
-    const current = { ...selected.current };
-    if (options.annual && next === "baseline" && current.variant === "PanelNews") delete current.variant;
-    selected.current = current;
-    setChoice({ view: next, filters: current });
+    setChoice({ view: next, filters: { ...selected.current } });
   }
-  const toggle = (options.generation || options.annual) && (
+  const toggle = options.generation && (
     <div className="controls">
       <label>
-        {options.annual ? "Annual news comparison" : "Generation inputs"}
+        Generation inputs
         <select value={view} onChange={(e) => {
           const choice = choices.find(([key]) => key === e.target.value);
           if (choice) changeView(choice[0]);

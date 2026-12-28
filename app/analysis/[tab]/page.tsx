@@ -12,7 +12,7 @@ const related: Record<string, [string, number, string][]> = {
   "quantile-forecasting": [
     ["F.4", 3, "Compare score improvements without generation inputs"],
     ["F.4", 4, "Compare pooled and 2022 coverage"],
-    ["G.3", 3, "Inspect crossings before reordering"],
+    ["F.1", 1, "Inspect crossings before reordering"],
   ],
 };
 export const generateStaticParams = () => tabs.map((t) => ({ tab: t.id }));

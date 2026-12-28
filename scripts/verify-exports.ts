@@ -4,8 +4,6 @@ import { strFromU8, unzipSync } from "fflate";
 import { datasets } from "../lib/eda";
 import { createDownload } from "../lib/export";
 import { rawFrame } from "../lib/raw";
-import { newsComparisons, isNewsComparison } from "../lib/news-comparison";
-import { newsFrame } from "../lib/news-data";
 import { coverage, outputFrame, results } from "../lib/results";
 import type { Frame } from "../lib/types";
 
@@ -53,10 +51,7 @@ async function main() {
   for (const source of datasets) {
     rows += await verifyExports(await rawFrame(source.id), source.id);
   }
-  for (const id of Object.keys(newsComparisons)) {
-    if (isNewsComparison(id)) rows += await verifyExports(await newsFrame(id), id);
-  }
-  const views = results.length + panels + datasets.length + Object.keys(newsComparisons).length;
+  const views = results.length + panels + datasets.length;
   console.log(`Verified ${views} views, ${rows} rows and ${views * 2} CSV and XLSX files.`);
 }
 
