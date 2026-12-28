@@ -1,4 +1,4 @@
-import { columnTitle, type Frame, type Row, type Cell } from "./types";
+import { columnTitle, newsLabel, type Frame, type Row, type Cell } from "./types";
 const iso = /^\d{4}-\d{2}-\d{2}$/;
 function save(blob: Blob, name: string) {
   const url = URL.createObjectURL(blob);
@@ -22,6 +22,10 @@ export async function createDownload(
   rows: Row[],
   selection: string,
 ) {
+  const columns = frame.columns.map(k => newsLabel(k, frame.id));
+  const values = rows.map(row =>
+    row.map(v => typeof v === "string" ? newsLabel(v, frame.id) : v),
+  );
   const slug = frame.title
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
@@ -56,7 +60,7 @@ export async function createDownload(
   }
   if (Object.keys(fieldUnits).length)
     metadata["Field units"] = Object.entries(fieldUnits)
-      .map(([k, u]) => k + " = " + u)
+      .map(([k, u]) => newsLabel(k, frame.id) + " = " + u)
       .join(" | ");
   if (frame.units && new Set(Object.values(fieldUnits)).size > 1)
     metadata.Unit = "See field units";
@@ -66,10 +70,10 @@ export async function createDownload(
   if (frame.verifiedOn) metadata["Verification date"] = frame.verifiedOn;
   if (format === "csv") {
     const meta = Object.entries(metadata);
-    const title = [...frame.columns, ...meta.map(([k]) => "metadata." + k)];
+    const title = [...columns, ...meta.map(([k]) => "metadata." + k)];
     const lines = [
       title.map(csvCell).join(","),
-      ...rows.map((r) =>
+      ...values.map((r) =>
         [...r, ...meta.map(([, v]) => v)].map(csvCell).join(","),
       ),
     ];
@@ -88,7 +92,7 @@ export async function createDownload(
       textColor: "#FFFFFF",
       backgroundColor: "#153F55",
     }));
-  const data = rows.map((row) =>
+  const data = values.map((row) =>
     row.map((v) =>
       typeof v === "string" && iso.test(v)
         ? {
@@ -102,9 +106,9 @@ export async function createDownload(
   const blob = await writeWorkbook([
     {
       sheet: "Data",
-      data: [heading(frame.columns), ...data],
+      data: [heading(columns), ...data],
       stickyRowsCount: 1,
-      columns: frame.columns.map((k) => ({
+      columns: columns.map((k) => ({
         width: Math.min(46, Math.max(14, k.length + 5)),
       })),
     },

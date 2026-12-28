@@ -362,7 +362,7 @@ const dailyTerms: Record<string, string> = {
   DTRS1000: "1,000 GWh/day of reference capacity",
   Wind1000: "1,000 GWh/day of wind generation",
   Hydro1000: "1,000 GWh/day of B11 hydropower",
-  NewsAllMediaShare: "1 percentage point of all-media news attention",
+  NewsAllMediaShare: "1 percentage point in the conflict-news share",
 };
 const regressionChoices = [
   ["weekly", "Weekly adjustment"],
@@ -435,14 +435,14 @@ function Fitted({
     : weekly
       ? "Conditional change in the following week’s TTF return, holding the other regressors and month effect fixed. The physical predictor is lagged one week."
       : "Conditional change in the daily TTF log return, holding the other regressors and month effect fixed." +
-        (news ? " Same-day all-media news may include reporting after the market close." : "");
+        (news ? " The same-day conflict-news share may include reports published after the market close." : "");
   const form: Frame = {
     ...frame,
     title: hac
       ? h2 ? "H2 · Matched TTF–Henry Hub HAC interval" : "H1 · TTF CAR HAC interval"
       : weekly
         ? "Weekly predictor scenario"
-        : news ? "Daily predictor scenario with all-media news" : "Daily predictor scenario",
+        : news ? "Daily predictor scenario with news" : "Daily predictor scenario",
     unit: "log percentage points",
     kind: hac
       ? "Reported sensitivity analysis"
@@ -453,7 +453,7 @@ function Fitted({
       frame.source +
       (hac
         ? " · " + specification + " · bandwidth " + band + " · " + ref
-        : " · " + model + " · " + term + " · " + terms[term] + " · change = " + delta),
+        : " · " + model + " · " + (news ? prettify(term) : term) + " · " + terms[term] + " · change = " + delta),
     columns: hac
       ? frame.columns
       : ["Input change (model increments)", "Implied change (log pp)"],
@@ -479,7 +479,7 @@ function Fitted({
             ? "How much does the bandwidth matter?"
             : weekly
               ? "Change one lagged physical predictor"
-              : news ? "Daily fundamentals and all-media news" : "Change one daily predictor"}
+              : news ? "Daily fundamentals with news" : "Change one daily predictor"}
         </h3>
         {hac ? (
           <>

@@ -11,7 +11,7 @@ export const tabs = [
     short: "Explore the data",
     theme: "teal",
     question:
-      "How do futures prices, physical conditions and conflict-news attention vary across markets and over time?",
+      "How do futures prices, physical conditions and the conflict-news share vary across markets and over time?",
     design:
       "Daily observations span 2018–2024. Each market retains its native units, calendar and contract conventions. Physical series retain their provider-specific geographical coverage.",
     hypotheses: [],
@@ -77,7 +77,7 @@ export const tabs = [
     short: "Evaluate next-session forecasts",
     theme: "violet",
     question:
-      "Can physical conditions predict next-session TTF returns, and does conflict-news attention improve forecast accuracy?",
+      "Can physical conditions predict next-session TTF returns, and does the conflict-news share improve forecast accuracy?",
     design:
       "The models use chronological training and validation for 898 common forecast dates in 2021–2024. News comes from the UTC day before each forecast origin. Five origins involved interpolation in wind or B11 hydropower, and 574 involved adjustment for incomplete wind coverage. Availability at the TTF close could not always be verified. The benchmarks are zero return and the expanding historical mean.",
     hypotheses: [],
@@ -88,9 +88,9 @@ export const tabs = [
     short: "Assess the return distribution",
     theme: "violet",
     question:
-      "Do physical conditions and conflict-news attention improve forecasts of the conditional distribution of next-session TTF returns?",
+      "Do physical conditions and the conflict-news share improve forecasts of the conditional distribution of next-session TTF returns?",
     design:
-      "Recursive historical quantiles, linear quantile regression and quantile regression forests issue 0.10, 0.50 and 0.90 quantiles on 898 common dates. The outer quantiles bound a nominal 80% prediction interval. Linear quantiles crossed on four dates without news and two with all-media news. The six triplets were reordered for scoring. No forest triplets crossed.",
+      "Recursive historical quantiles, linear quantile regression and quantile regression forests issue 0.10, 0.50 and 0.90 quantiles on 898 common dates. The outer quantiles bound a nominal 80% prediction interval. Linear quantiles crossed on four dates without news and two with news. The six triplets were reordered for scoring. No forest triplets crossed.",
     hypotheses: [],
   },
 ];

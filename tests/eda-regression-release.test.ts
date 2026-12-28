@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { gunzipSync } from "node:zlib";
 import { datasets } from "../lib/eda";
-import type { Cell, Result } from "../lib/types";
+import { newsLabel, prettify, type Cell, type Result } from "../lib/types";
 
 const release: Result[] = JSON.parse(readFileSync("data/results.json", "utf8"));
 function get(id: string) {
@@ -88,8 +88,15 @@ test("mixed-unit releases distinguish decimal log returns, percentages, fraction
   assert.equal(get("influence-summary").unit, "log pp per model increment");
 });
 
-test("Daily and weekly news comparisons retain the all-media series and common samples", () => {
-  const news = datasets.filter(d => d.group === "News indicators");
+test("Daily and weekly news comparisons retain the conflict news indicator and common samples", () => {
+  const news = datasets.filter(d => d.group === "Conflict news indicator");
+  assert.deepEqual(news.map(d => d.name), ["Conflict-news share · daily", "Conflict-news share · weekly"]);
+  assert.equal(newsLabel("AllMedia", "nb-news-annual-shares"), "Conflict news indicator");
+  assert.equal(newsLabel("AllMedia", "calibration"), "With news");
+  assert.equal(prettify("OLS · AllMediaNews"), "OLS · With news");
+  assert.equal(prettify("OLS · NoNews"), "OLS · No news");
+  assert.equal(newsLabel("AllMedia_score"), "With news · score");
+  assert.equal(newsLabel("NoNews_score"), "No news · score");
   assert.deepEqual(news.map(d => [d.id, d.file]), [
     ["media", "daily_all_media_no_Panel_2018-01-01_2024-12-31.csv"],
     ["media-week", "weekly_all_media_no_Panel_2018-01-01_2024-12-31.csv"],
@@ -98,6 +105,7 @@ test("Daily and weekly news comparisons retain the all-media series and common s
     ["D0", 1649], ["DAll", 1649], ["W0", 147], ["WAll", 147],
   ]);
   const terms = records("news-models-coefs").filter(r => String(r.term).startsWith("News"));
+  assert.deepEqual(terms.map(r => prettify(String(r.term))), ["Conflict-news share", "Lagged conflict-news share"]);
   assert.deepEqual(terms.map(r => [r.model, r.term, Number(r.coefficient).toFixed(4)]), [
     ["DAll", "NewsAllMediaShare", "-0.3191"],
     ["WAll", "NewsAllMediaShare_L1", "-1.9323"],

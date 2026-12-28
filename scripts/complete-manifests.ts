@@ -42,7 +42,7 @@ const purpose: Record<string, string> = {
     "Compare storage with its fixed seasonal reference and distinguish realised delivery from declared capacity.",
   seasonality:
     "Trace heating anomalies and compare within-year wind and hydro generation profiles.",
-  news: "Compare daily and weekly conflict-news attention.",
+  news: "Compare daily and weekly values of the conflict news indicator.",
   coverage:
     "Check the number of observable intervals in the planned event windows.",
   abnormal:

@@ -15,7 +15,7 @@ import { interpretSelection } from "@/lib/interpretation";
 import { chartRange, inChartRange } from "@/lib/chart-presentation";
 import HorizonControls from "./HorizonControls";
 import { accuracyMeasures, forecastView, rawQuantiles } from "@/lib/forecast-view";
-import { columnTitle, prettify, type Frame, type Cell } from "@/lib/types";
+import { columnTitle, newsLabel, prettify, type Frame, type Cell } from "@/lib/types";
 const Plot = dynamic(() => import("./Plot"), {
   ssr: false,
   loading: () => (
@@ -53,7 +53,7 @@ function display(v: Cell, column: string, frameId?: string) {
   )
     return String(v);
   if (v === null || v === "") return "—";
-  if (typeof v !== "number") return prettify(v);
+  if (typeof v !== "number") return prettify(newsLabel(v, frameId));
   if (v !== 0 && Math.abs(v) < 0.0001) return v.toExponential(3);
   return v.toLocaleString("en-GB", { maximumFractionDigits: 6 });
 }
@@ -146,13 +146,13 @@ export default function DataView({
         return (
           !q ||
           r.some((c) =>
-            String(c ?? "")
+            newsLabel(String(c ?? ""), frame.id)
               .toLowerCase()
               .includes(q.toLowerCase()),
           )
         );
       }),
-    [frame.rows, eventSession, horizon, range, from, to, facets, filters, options, ds, q],
+    [frame.id, frame.rows, eventSession, horizon, range, from, to, facets, filters, options, ds, q],
   );
   const plot = useMemo(() => chartData(frame, filtered), [frame, filtered]);
   const onView = useCallback((range: string[] | null, inactive: string[]) => {
@@ -255,7 +255,7 @@ export default function DataView({
           to,
           visibleRange: zoom ? [zoom[0], zoom.at(-1)] : null,
           hidden,
-        }),
+        }, (_, v) => typeof v === "string" ? newsLabel(v, frame.id) : v),
       );
     } catch {
       setError("The export could not be created. Please retry.");
@@ -345,7 +345,7 @@ export default function DataView({
                 )}
                 {options[f].map((v) => (
                   <option key={v} value={v}>
-                    {f === "period" && v === "All" ? "Pooled" : prettify(v)}
+                    {f === "period" && v === "All" ? "Pooled" : prettify(newsLabel(v, frame.id))}
                   </option>
                 ))}
               </select>

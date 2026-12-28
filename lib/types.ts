@@ -63,7 +63,27 @@ export type Result = {
   verifiedOn: string;
   blob: BlobRef;
 };
-export const prettify = (s: string) => labels[s] ?? s.replaceAll("_", " ");
+// Keep the verified source keys for filtering and scoring. Translate them only for readers.
+const newsTerms: Record<string, string> = {
+  NoNews: "No news",
+  AllMediaNews: "With news",
+  AllMedia: "With news",
+  "AllMedia QRF": "QRF with news",
+  NewsAllMediaShare: "Conflict-news share",
+  NewsAllMediaShare_L1: "Lagged conflict-news share",
+  D0: "Daily without news", DAll: "Daily with news",
+  W0: "Weekly without news", WAll: "Weekly with news",
+};
+
+export function newsLabel(value: string, frameId?: string): string {
+  if (value === "AllMedia" && frameId?.startsWith("nb-news-")) return "Conflict news indicator";
+  if (Object.hasOwn(newsTerms, value)) return newsTerms[value];
+  const field = /^(AllMedia|NoNews)_(lower|upper|width|miss_distance|score)$/.exec(value);
+  if (field) return newsTerms[field[1]] + " · " + field[2].replace("_", " ");
+  return value.replace(/ · (AllMediaNews|NoNews)$/, (_, key: string) => " · " + newsTerms[key]);
+}
+
+export const prettify = (s: string) => labels[s] ?? newsLabel(s).replaceAll("_", " ");
 
 /** Use the release-specific scale. The same field can have different units across outputs. */
 export function columnTitle(frame: Frame, key: string): string {
@@ -184,8 +204,14 @@ const labels: Record<string, string> = {
   mechanism: "Physical indicator",
   term: "Regressor",
   default: "Default",
-  NoNews: "Without news",
-  AllMediaNews: "All-media news",
+  conflict_news_share_pct: "Conflict-news share (%)",
+  share_pct: "Conflict-news share (%)",
+  pooled_share_pct: "Pooled conflict-news share (%)",
+  mean_daily_share_pct: "Mean daily conflict-news share (%)",
+  arithmetic_mean_daily_share_pct: "Arithmetic mean daily conflict-news share (%)",
+  median_daily_share_pct: "Median daily conflict-news share (%)",
+  current_share_pct: "Current conflict-news share (%)",
+  reconstructed_two_day_share_pct: "Reconstructed two-day conflict-news share (%)",
   HistoricalMean: "Historical mean",
   ZeroReturn: "Zero return",
   RandomForest: "Random Forest",

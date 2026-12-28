@@ -2099,7 +2099,7 @@
       "variant": "AllMediaNews"
     },
     "chart": "line",
-    "note": "In the baseline, 6 of 1,796 raw quantile triplets crossed (4 without news, 2 with all-media news). The thesis sorts each triplet into ascending order for evaluation. Switch between the fitted quantiles and the ordered quantiles used for scoring, or select crossing dates.",
+    "note": "In the baseline, 6 of 1,796 raw quantile triplets crossed (4 without news, 2 with news). The thesis sorts each triplet into ascending order for evaluation. Switch between the fitted quantiles and the ordered quantiles used for scoring, or select crossing dates.",
     "kind": "Thesis result",
     "sources": [
       {
@@ -2851,9 +2851,9 @@
     "count": 3,
     "verifiedOn": "2026-12-08",
     "blob": {
-      "file": "headlines-b023bb8c2e66d8d8.json.gz",
-      "sha256": "b023bb8c2e66d8d841d44a79b7c4f617fbf6d65ae484751c689e652a8cc7632c",
-      "bytes": 645
+      "file": "headlines-0860746f7faa3cf0.json.gz",
+      "sha256": "0860746f7faa3cf07182901742f34717b493f332332156e8df8dd519b2704e00",
+      "bytes": 635
     }
   },
   {
@@ -3287,9 +3287,9 @@
   },
   {
     "id": "annual-baseline",
-    "title": "Annual out-of-sample R² with and without all-media news",
+    "title": "Annual out-of-sample R² with and without news",
     "tab": "mean-forecasting",
-    "group": "Annual out-of-sample R² with and without all-media news",
+    "group": "Annual out-of-sample R² with and without news",
     "unit": "out-of-sample R²",
     "x": "period",
     "ys": [
@@ -3313,9 +3313,9 @@
     "count": 24,
     "verifiedOn": "2026-12-08",
     "blob": {
-      "file": "annual-baseline-a494df742c3bb924.json.gz",
-      "sha256": "a494df742c3bb9243c3e2092cec2c4f0237cf75cdb6a62a50f180830120bd20d",
-      "bytes": 2995
+      "file": "annual-baseline-2169777b6c516ec0.json.gz",
+      "sha256": "2169777b6c516ec00b27b46d8a7595df5da09df46c84f6754b16c6512a0efc20",
+      "bytes": 2875
     },
     "facetBy": "model"
   },
@@ -8372,7 +8372,7 @@
     "filters": [],
     "default": {},
     "chart": "line",
-    "note": "Saved GDELT EDA output. Both archived all-media CSVs match the linked Azure files byte for byte.",
+    "note": "Saved GDELT EDA output. Both archived conflict-news CSVs match the linked Azure files byte for byte.",
     "kind": "Saved notebook EDA · news sources",
     "sources": [
       {
@@ -8400,7 +8400,7 @@
     "filters": [],
     "default": {},
     "chart": "line",
-    "note": "Saved GDELT EDA output. Both archived all-media CSVs match the linked Azure files byte for byte.",
+    "note": "Saved GDELT EDA output. Both archived conflict-news CSVs match the linked Azure files byte for byte.",
     "kind": "Saved notebook EDA · news sources",
     "sources": [
       {
@@ -8428,7 +8428,7 @@
     "filters": [],
     "default": {},
     "chart": "line",
-    "note": "Saved GDELT EDA output. Both archived all-media CSVs match the linked Azure files byte for byte.",
+    "note": "Saved GDELT EDA output. Both archived conflict-news CSVs match the linked Azure files byte for byte.",
     "kind": "Saved notebook EDA · news sources",
     "sources": [
       {
@@ -8456,7 +8456,7 @@
     "filters": [],
     "default": {},
     "chart": "line",
-    "note": "Saved GDELT EDA output. Both archived all-media CSVs match the linked Azure files byte for byte.",
+    "note": "Saved GDELT EDA output. Both archived conflict-news CSVs match the linked Azure files byte for byte.",
     "kind": "Saved notebook EDA · news sources",
     "sources": [
       {
@@ -8484,7 +8484,7 @@
     "filters": [],
     "default": {},
     "chart": "line",
-    "note": "Saved GDELT EDA output. Both archived all-media CSVs match the linked Azure files byte for byte.",
+    "note": "Saved GDELT EDA output. Both archived conflict-news CSVs match the linked Azure files byte for byte.",
     "kind": "Saved notebook EDA · news sources",
     "sources": [
       {
@@ -8512,7 +8512,7 @@
     "filters": [],
     "default": {},
     "chart": "line",
-    "note": "Saved GDELT EDA output. Both archived all-media CSVs match the linked Azure files byte for byte.",
+    "note": "Saved GDELT EDA output. Both archived conflict-news CSVs match the linked Azure files byte for byte.",
     "kind": "Saved notebook EDA · news sources",
     "sources": [
       {
@@ -8540,7 +8540,7 @@
     "filters": [],
     "default": {},
     "chart": "line",
-    "note": "Saved GDELT EDA output. Both archived all-media CSVs match the linked Azure files byte for byte.",
+    "note": "Saved GDELT EDA output. Both archived conflict-news CSVs match the linked Azure files byte for byte.",
     "kind": "Saved notebook EDA · news sources",
     "sources": [
       {
@@ -8568,7 +8568,7 @@
     "filters": [],
     "default": {},
     "chart": "line",
-    "note": "Saved GDELT EDA output. Both archived all-media CSVs match the linked Azure files byte for byte.",
+    "note": "Saved GDELT EDA output. Both archived conflict-news CSVs match the linked Azure files byte for byte.",
     "kind": "Saved notebook EDA · news sources",
     "sources": [
       {
@@ -8596,7 +8596,7 @@
     "filters": [],
     "default": {},
     "chart": "line",
-    "note": "Saved GDELT EDA output. Both archived all-media CSVs match the linked Azure files byte for byte.",
+    "note": "Saved GDELT EDA output. Both archived conflict-news CSVs match the linked Azure files byte for byte.",
     "kind": "Saved notebook EDA · news sources",
     "sources": [
       {
@@ -8624,7 +8624,7 @@
     "filters": [],
     "default": {},
     "chart": "line",
-    "note": "Saved GDELT EDA output. Both archived all-media CSVs match the linked Azure files byte for byte.",
+    "note": "Saved GDELT EDA output. Both archived conflict-news CSVs match the linked Azure files byte for byte.",
     "kind": "Saved notebook EDA · news sources",
     "sources": [
       {
@@ -8652,7 +8652,7 @@
     "filters": [],
     "default": {},
     "chart": "line",
-    "note": "Saved GDELT EDA output. Both archived all-media CSVs match the linked Azure files byte for byte.",
+    "note": "Saved GDELT EDA output. Both archived conflict-news CSVs match the linked Azure files byte for byte.",
     "kind": "Saved notebook EDA · news sources",
     "sources": [
       {
@@ -8680,7 +8680,7 @@
     "filters": [],
     "default": {},
     "chart": "line",
-    "note": "Saved GDELT EDA output. Both archived all-media CSVs match the linked Azure files byte for byte.",
+    "note": "Saved GDELT EDA output. Both archived conflict-news CSVs match the linked Azure files byte for byte.",
     "kind": "Saved notebook EDA · news sources",
     "sources": [
       {
@@ -8708,7 +8708,7 @@
     "filters": [],
     "default": {},
     "chart": "line",
-    "note": "Saved GDELT EDA output. Both archived all-media CSVs match the linked Azure files byte for byte.",
+    "note": "Saved GDELT EDA output. Both archived conflict-news CSVs match the linked Azure files byte for byte.",
     "kind": "Saved notebook EDA · news sources",
     "sources": [
       {
@@ -8736,7 +8736,7 @@
     "filters": [],
     "default": {},
     "chart": "line",
-    "note": "Saved GDELT EDA output. Both archived all-media CSVs match the linked Azure files byte for byte.",
+    "note": "Saved GDELT EDA output. Both archived conflict-news CSVs match the linked Azure files byte for byte.",
     "kind": "Saved notebook EDA · news sources",
     "sources": [
       {
@@ -8764,7 +8764,7 @@
     "filters": [],
     "default": {},
     "chart": "line",
-    "note": "Saved GDELT EDA output. Both archived all-media CSVs match the linked Azure files byte for byte.",
+    "note": "Saved GDELT EDA output. Both archived conflict-news CSVs match the linked Azure files byte for byte.",
     "kind": "Saved notebook EDA · news sources",
     "sources": [
       {
@@ -8792,7 +8792,7 @@
     "filters": [],
     "default": {},
     "chart": "line",
-    "note": "Saved GDELT EDA output. Both archived all-media CSVs match the linked Azure files byte for byte.",
+    "note": "Saved GDELT EDA output. Both archived conflict-news CSVs match the linked Azure files byte for byte.",
     "kind": "Saved notebook EDA · news sources",
     "sources": [
       {
@@ -8820,7 +8820,7 @@
     "filters": [],
     "default": {},
     "chart": "line",
-    "note": "Saved GDELT EDA output. Both archived all-media CSVs match the linked Azure files byte for byte.",
+    "note": "Saved GDELT EDA output. Both archived conflict-news CSVs match the linked Azure files byte for byte.",
     "kind": "Saved notebook EDA · news sources",
     "sources": [
       {
@@ -8848,7 +8848,7 @@
     "filters": [],
     "default": {},
     "chart": "line",
-    "note": "Saved GDELT EDA output. Both archived all-media CSVs match the linked Azure files byte for byte.",
+    "note": "Saved GDELT EDA output. Both archived conflict-news CSVs match the linked Azure files byte for byte.",
     "kind": "Saved notebook EDA · news sources",
     "sources": [
       {
@@ -8876,7 +8876,7 @@
     "filters": [],
     "default": {},
     "chart": "line",
-    "note": "Saved GDELT EDA output. Both archived all-media CSVs match the linked Azure files byte for byte.",
+    "note": "Saved GDELT EDA output. Both archived conflict-news CSVs match the linked Azure files byte for byte.",
     "kind": "Saved notebook EDA · news sources",
     "sources": [
       {

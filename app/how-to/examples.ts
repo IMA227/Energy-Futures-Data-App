@@ -140,7 +140,7 @@ export const topics: Topic[] = [
       },
       {
         id: "news", label: "Daily + news",
-        action: "Choose Daily + news to select all-media news attention.",
+        action: "Choose Daily + news to select the conflict-news share.",
         effect: "The line shows a conditional association for the same day. It cannot establish a causal effect.",
       },
       {
@@ -156,7 +156,7 @@ export const topics: Topic[] = [
       {
         id: "ols-news", label: "News coefficients", path: "ols?result=news-models-coefs#results",
         action: "Select News coefficients under Main findings and choose a model.",
-        effect: "The news term appears alongside the physical controls and month effects.",
+        effect: "The conflict-news share appears alongside the physical controls and month effects.",
       },
       {
         id: "h5", label: "H5", path: "ols?result=figure-7-1#results",

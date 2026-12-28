@@ -283,7 +283,7 @@ test("E.1 and E.3 use decimal logarithms while E.6 reports omitted-sample estima
 });
 test("paired forecast comparisons retain 56-day intervals and generation sensitivity", () => {
   const [loss, paired] = table("F.1").panels;
-  assert.deepEqual(loss.rows.map(row => row[1]), ["Benchmark", "None", "All media", "None", "All media"]);
+  assert.deepEqual(loss.rows.map(row => row[1]), ["Benchmark", "None", "With news", "None", "With news"]);
   assert.match(table("F.1").notes.join(" "), /4 of 898.*2 of 898.*no crossings/);
   assert.match(paired.heading!, /56-day HAC/);
   assert.deepEqual(paired.rows, [
@@ -292,7 +292,7 @@ test("paired forecast comparisons retain 56-day intervals and generation sensiti
   ]);
   const [mean, quantile, improvement, generation] = table("F.4").panels;
   for (const forecast of [mean, quantile])
-    assert.deepEqual(forecast.rows.map(row => row[0]), ["None", "All media"]);
+    assert.deepEqual(forecast.rows.map(row => row[0]), ["None", "With news"]);
   assert.deepEqual(improvement.rows, [
     ["Historical quantiles", "2.0039", "8.47", "[0.9811, 3.0268]", "[1.0879, 2.9199]"],
     ["Forest without news", "0.5874", "2.64", "[0.1068, 1.0681]", "[0.1552, 1.0197]"],
@@ -318,7 +318,7 @@ test("raw source URLs and the saved EDA validation retain their release fingerpr
     assert.match(raw.sha256, /^[a-f0-9]{64}$/);
     const meta = raw.variables.find((v: { id: string }) => v.id === d.id);
     assert.ok(meta.archivedNotebook);
-    assert.deepEqual(meta.relatedNotebooks, relatedEdaNotebooks(d.group === "News indicators" ? "news" : d.id));
+    assert.deepEqual(meta.relatedNotebooks, relatedEdaNotebooks(d.group === "Conflict news indicator" ? "news" : d.id));
     assert.ok(
       raw.variables.some(
         (v: { id: string; units: string }) =>

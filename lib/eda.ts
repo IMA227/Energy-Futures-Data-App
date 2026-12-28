@@ -196,8 +196,8 @@ for (const weekly of [false, true]) {
   const frequency = weekly ? "weekly" : "daily";
   datasets.push({
     id: weekly ? "media-week" : "media",
-    name: "All-media attention" + (weekly ? " · weekly" : " · daily"),
-    group: "News indicators",
+    name: "Conflict-news share" + (weekly ? " · weekly" : " · daily"),
+    group: "Conflict news indicator",
     file: frequency + "_all_media_no_Panel_2018-01-01_2024-12-31.csv",
     date: weekly ? "week_start_monday" : "date",
     field: "conflict_news_share_pct",

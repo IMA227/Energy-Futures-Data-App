@@ -14,7 +14,7 @@ import { zoomedCategories, type PlotData } from "@/lib/chart-data";
 import { axisTitles, formatTooltipValue } from "@/lib/chart-presentation";
 import { eventChartOptions } from "@/lib/event-charts";
 import { regressionChartOptions } from "@/lib/regression-plots";
-import { MARKET_COLOURS, type Frame } from "@/lib/types";
+import { MARKET_COLOURS, newsLabel, type Frame } from "@/lib/types";
 echarts.use([
   BarChart,
   CustomChart,
@@ -154,7 +154,7 @@ export default function Plot({ frame, data, selection, reset, onView }: Props) {
           nameLocation: "middle",
           nameGap: 26,
           nameTextStyle: { color: text, fontSize: 10 },
-          data: weeklyNews ? undefined : dates,
+          data: weeklyNews ? undefined : dates.map(v => newsLabel(v, frame.id)),
           ...(weeklyNews ? { min: times[0], max: times.at(-1), boundaryGap: false } : {}),
           axisLine: { lineStyle: { color: line } },
           axisTick: { show: false },
@@ -163,7 +163,7 @@ export default function Plot({ frame, data, selection, reset, onView }: Props) {
             hideOverlap: true,
             fontSize: 10,
             formatter: weeklyNews ? undefined : (v: string) =>
-              v.length > 17 ? v.slice(0, 15) + "…" : v,
+              v.length > 17 && !/conflict-news/i.test(v) ? v.slice(0, 15) + "…" : v,
           },
         },
         yAxis: {

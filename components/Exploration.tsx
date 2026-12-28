@@ -39,7 +39,7 @@ export default function Exploration({
       if (days < 0) return;
       return {
         ...frame,
-        title: "All-media conflict-news shares · complete weeks",
+        title: "Conflict-news share · complete weeks",
         rows: frame.rows.filter((row) => row[days] === 7),
         note: frame.note + " Figure 4.5 includes complete Monday–Sunday weeks. Each share uses the matching and eligible URL-day counts pooled across all seven days.",
       };

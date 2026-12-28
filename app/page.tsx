@@ -71,7 +71,7 @@ export default function Home() {
               The initial gap survived changes to the reference period and TTF contract,
               then reversed by 7 April. Its statistical uncertainty depends on the
               inference procedure. Complementary regressions examine subsequent physical
-              adjustment and conflict-news attention. Retrospective forecasts assess
+              adjustment and the conflict-news share. Retrospective forecasts assess
               next-session returns and their distribution.
             </p>
             <div className="market-list">

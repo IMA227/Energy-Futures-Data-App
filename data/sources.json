@@ -548,12 +548,12 @@
     "sha256": "31bb9e99c3436de2ab023bd0a812c2207e861f9e275f99a6ca1e75358a440818",
     "verifiedOn": "2026-12-08",
     "observationPeriod": "2018–2024",
-    "name": "All-media attention · daily",
+    "name": "Conflict-news share · daily",
     "provider": "GDELT WEB",
     "variables": [
       {
         "id": "media",
-        "name": "All-media attention · daily",
+        "name": "Conflict-news share · daily",
         "provider": "GDELT WEB",
         "geography": "All eligible GDELT WEB sources",
         "field": "conflict_news_share_pct",
@@ -596,12 +596,12 @@
     "sha256": "ef169a0ad27e585890a313c06a0475f29883758601139e903f7eb7371a658f9a",
     "verifiedOn": "2026-12-08",
     "observationPeriod": "2018–2024",
-    "name": "All-media attention · weekly",
+    "name": "Conflict-news share · weekly",
     "provider": "GDELT WEB",
     "variables": [
       {
         "id": "media-week",
-        "name": "All-media attention · weekly",
+        "name": "Conflict-news share · weekly",
         "provider": "GDELT WEB",
         "geography": "All eligible GDELT WEB sources",
         "field": "conflict_news_share_pct",

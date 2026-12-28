@@ -634,10 +634,10 @@
     "id": "figure-4-5",
     "kind": "figure",
     "number": "4.5",
-    "caption": "Daily and weekly values of the conflict news indicator for all media",
+    "caption": "Daily and weekly values of the conflict news indicator",
     "tab": "eda",
     "view": "news",
-    "source": "GDELT all-media",
+    "source": "GDELT",
     "units": "% of eligible URL-days",
     "origin": {
       "latexLabel": "fig:4-5",
@@ -652,7 +652,7 @@
       "xlsx"
     ],
     "component": "Workbench",
-    "purpose": "Compare daily and weekly conflict-news attention.",
+    "purpose": "Compare daily and weekly values of the conflict news indicator.",
     "viewIds": [
       "raw-media",
       "raw-media-week"
@@ -1652,9 +1652,9 @@
     ],
     "panels": 1,
     "blob": {
-      "file": "table-7-4-fca3914c55103c00.json.gz",
-      "sha256": "fca3914c55103c0062b40b881ce30c3882f0edd53418958522adb6564bc0a289",
-      "bytes": 929
+      "file": "table-7-4-646f08886e6a9055.json.gz",
+      "sha256": "646f08886e6a905523bb6fe6b3c870ac8b1bd8f557618161a1c3bee148b015b8",
+      "bytes": 924
     },
     "component": "FramePanel",
     "purpose": "Daily news comparison on a common sample",
@@ -1699,9 +1699,9 @@
     ],
     "panels": 1,
     "blob": {
-      "file": "table-7-5-552969c64df749aa.json.gz",
-      "sha256": "552969c64df749aab57e7aaacf1fd33715e21eac31e9f87dc2ba85597eeb1bcc",
-      "bytes": 808
+      "file": "table-7-5-0af9470a43b7807b.json.gz",
+      "sha256": "0af9470a43b7807b7c8d0bd364dd8165ad45edbeb1bb4c98b5c95e832ad9b995",
+      "bytes": 803
     },
     "component": "FramePanel",
     "purpose": "Weekly news comparison on a common sample",
@@ -1746,8 +1746,8 @@
     ],
     "panels": 1,
     "blob": {
-      "file": "table-7-6-95d438be9dcbc962.json.gz",
-      "sha256": "95d438be9dcbc96251a64d8594633a91626b6e40fe759d34fe4465912cf82f3e",
+      "file": "table-7-6-0bc4af5dbc9d4b25.json.gz",
+      "sha256": "0bc4af5dbc9d4b256c1f6f178bb6770f745edbd9099e1be63201c5b5f8b21ce7",
       "bytes": 686
     },
     "component": "FramePanel",
@@ -1773,7 +1773,7 @@
     "id": "figure-7-2",
     "kind": "figure",
     "number": "7.2",
-    "caption": "Annual out-of-sample R² with and without all-media news, relative to the recursive historical mean",
+    "caption": "Annual out-of-sample R² with and without news, relative to the recursive historical mean",
     "tab": "mean-forecasting",
     "view": "annual",
     "source": "mean_scores.csv",
@@ -1804,7 +1804,7 @@
     "provenance": [
       {
         "id": "annual-baseline",
-        "release": "annual-baseline-a494df742c3bb924.json.gz",
+        "release": "annual-baseline-2169777b6c516ec0.json.gz",
         "sourceFiles": [
           "Notebooks_Output_Weekly_HDD_20261205/10_Machine_Learning_Forecasts/full_verified_gcp_hdd28/mean_scores.csv"
         ]
@@ -1835,9 +1835,9 @@
     ],
     "panels": 1,
     "blob": {
-      "file": "table-7-7-e8f6fcf4e0f02f4e.json.gz",
-      "sha256": "e8f6fcf4e0f02f4ebaea4b70000cfdc2b36b2481daa46e0c7cd167cdca5034f1",
-      "bytes": 690
+      "file": "table-7-7-44992d878a7f527d.json.gz",
+      "sha256": "44992d878a7f527d4d73092b1c8c05fb3d2c3ca3a16cc0d1c6fa60002c309936",
+      "bytes": 680
     },
     "component": "FramePanel",
     "purpose": "Central 80% prediction intervals for daily TTF returns",
@@ -1882,8 +1882,8 @@
     ],
     "panels": 1,
     "blob": {
-      "file": "table-7-8-06f80c2c3a502e41.json.gz",
-      "sha256": "06f80c2c3a502e41bc6eba01b6ca3a4a078a411242e67227b2004e4f57b46b6c",
+      "file": "table-7-8-8ec5d0811cf04987.json.gz",
+      "sha256": "8ec5d0811cf04987ec47d629930fa4c4a8b618c4b8aa8195d69557287e7256d5",
       "bytes": 502
     },
     "component": "FramePanel",
@@ -3199,13 +3199,13 @@
     ],
     "panelTitles": [
       "Panel A. Pinball loss by forecast quantile",
-      "Panel B. All-media quantile forest score reductions (56-day HAC intervals)"
+      "Panel B. Score reductions for the quantile forest with news (56-day HAC intervals)"
     ],
     "panels": 2,
     "blob": {
-      "file": "table-f-1-361c5f5b661b9726.json.gz",
-      "sha256": "361c5f5b661b972641e069f88bb38a4273d685729e78ff6e64289dae79cb9e13",
-      "bytes": 961
+      "file": "table-f-1-274b7ee134b7a072.json.gz",
+      "sha256": "274b7ee134b7a0728320f1f9872ddf1e1695c1ee046e3b0dfaf136a0191325aa",
+      "bytes": 959
     },
     "component": "FramePanel",
     "purpose": "Pinball losses and paired interval-score improvements on 898 dates",
@@ -3251,8 +3251,8 @@
     ],
     "panels": 2,
     "blob": {
-      "file": "table-f-2-da6e2df7b1d6ed25.json.gz",
-      "sha256": "da6e2df7b1d6ed2524491cfac4915f19cb5b7cbf65f08d2cfea5426efe9eaea1",
+      "file": "table-f-2-17145e72ba9a466c.json.gz",
+      "sha256": "17145e72ba9a466cb3740c93b1c7ebe857db2b868e1b111d5f21cb83f5eb430b",
       "bytes": 1176
     },
     "component": "FramePanel",
@@ -3298,8 +3298,8 @@
     ],
     "panels": 1,
     "blob": {
-      "file": "table-f-3-5eb61c8594e60e4a.json.gz",
-      "sha256": "5eb61c8594e60e4add16990192480c1d4ce9f2a8e721b01c2ba0d25221439c3d",
+      "file": "table-f-3-80aae2ce3f5a4a50.json.gz",
+      "sha256": "80aae2ce3f5a4a5010a6c6209a2f1a584ff570ce2d89113b34dda213922eecd9",
       "bytes": 372
     },
     "component": "FramePanel",
@@ -3343,14 +3343,14 @@
     "panelTitles": [
       "Mean forecasts",
       "Central 80% prediction intervals",
-      "Paired interval-score improvements for the all-media quantile forest",
-      "All-media quantile forest with and without generation (80% nominal coverage)"
+      "Paired interval-score improvements for the quantile forest with news",
+      "Quantile forest with news, with and without generation (80% nominal coverage)"
     ],
     "panels": 4,
     "blob": {
-      "file": "table-f-4-76324cfa5a1d858e.json.gz",
-      "sha256": "76324cfa5a1d858ea056b0eed5a01f23cadd16a0795cd1e9c890f98d2f2cd876",
-      "bytes": 1667
+      "file": "table-f-4-6bb485d62fa3435e.json.gz",
+      "sha256": "6bb485d62fa3435e2f2edc033763ee25ac32fa54dd36148a11b1dd3ced00e80e",
+      "bytes": 1668
     },
     "component": "FramePanel",
     "purpose": "Forecast performance without wind and B11 hydropower",

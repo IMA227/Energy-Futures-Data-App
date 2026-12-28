@@ -218,7 +218,7 @@ def build(nb,hist,verification):
                 base=[r for r in selected if r["generation_inputs"]=="Included"]
                 crossings=[r for r in base if r["Raw quantiles crossed"]=="Yes"]
                 breakdown=", ".join(f"{sum(r['variant']==variant for r in crossings)} {label}"
-                                    for variant,label in [("NoNews","without news"),("AllMediaNews","with all-media news")])
+                                    for variant,label in [("NoNews","without news"),("AllMediaNews","with news")])
                 note=(f"In the baseline, {len(crossings):,} of {len(base):,} raw quantile triplets crossed ({breakdown}). "
                       "The thesis sorts each triplet into ascending order for evaluation. "
                       "Switch between the fitted quantiles and the ordered quantiles used for scoring, or select crossing dates.")

@@ -95,7 +95,7 @@ test("common-sample contrasts and DiD windows follow the selected labels", () =>
 
 test("conditional associations, HAC sensitivity and historical counts use separate qualifications", () => {
   assert.match(read(load("weekly-coefs")), /HDD L1.*−0.23/);
-  assert.match(read(load("news-models-coefs")), /all-media news.*includes zero/);
+  assert.match(read(load("news-models-coefs")), /conflict-news share.*includes zero/);
   assert.match(read(load("h5")), /3 of 6.*0 of 6/);
   const check = load("inference-comparison");
   assert.match(read(check), /87.49.*2 of 5.*HAC 3, HAC 5/);
@@ -108,7 +108,7 @@ test("accuracy follows the score, model, input variant and evaluation period", (
   const mean = load("mean-scores");
   assert.match(read(mean), /0 of 6.*RMSE/);
   const one = selected(mean, { model: "OLS", variant: "NoNews", period: "2022" });
-  assert.match(read(forecastView(mean, "MAE", false), one), /2022.*OLS.*Without news.*MAE/);
+  assert.match(read(forecastView(mean, "MAE", false), one), /2022.*OLS.*No news.*MAE/);
   assert.doesNotMatch(read(mean, mean.rows), /lowest|highest/);
   const intervals = load("intervals");
   assert.match(read(intervals), /22.01.*74.94%/);
@@ -161,7 +161,7 @@ test("OLS distinguishes absolute returns, mixed models, lag slopes and fit with 
   assert.match(read(d, selected(d, { term: "Return_lag1" })), /0.0178.*dimensionless/);
   assert.match(read(w, selected(w, { term: "Y_L1" })), /0.0873.*dimensionless/);
   assert.match(read(w, selected(w, { model: "weekly_current_HDD_only", term: "HDD" })), /current week’s HDD anomaly/);
-  assert.match(read(fit, selected(fit, { frequency: "daily" })), /Daily without news 0\.0304, Daily with all-media news 0\.0354/);
+  assert.match(read(fit, selected(fit, { frequency: "daily" })), /Daily without news 0\.0304, Daily with news 0\.0354/);
   assert.match(read(fit, selected(fit, { frequency: "weekly" })), /0.1050/);
 });
 

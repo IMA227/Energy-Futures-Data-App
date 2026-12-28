@@ -5,7 +5,7 @@ import { datasets } from "../lib/eda";
 import { createDownload } from "../lib/export";
 import { rawFrame } from "../lib/raw";
 import { coverage, outputFrame, results } from "../lib/results";
-import type { Frame } from "../lib/types";
+import { newsLabel, type Frame } from "../lib/types";
 
 async function verifyExports(frame: Frame | null, label: string) {
   assert.ok(frame, label);
@@ -13,7 +13,7 @@ async function verifyExports(frame: Frame | null, label: string) {
   const csv = await createDownload("csv", frame, frame.rows, "Complete dataset");
   const parsed = Papa.parse<string[]>(await csv.blob.text(), { skipEmptyLines: true });
   assert.equal(parsed.errors.length, 0, label);
-  assert.deepEqual(parsed.data[0].slice(0, frame.columns.length), frame.columns, label);
+  assert.deepEqual(parsed.data[0].slice(0, frame.columns.length), frame.columns.map(k => newsLabel(k, frame.id)), label);
   assert.equal(parsed.data.length, frame.rows.length + 1, label);
   const digest = parsed.data[0].indexOf("metadata.SHA-256");
   assert.ok(digest >= 0, label);

@@ -23,7 +23,7 @@ FIGURES = {
     "4.2": ("eda", "dispersion", "TTF, Henry Hub, NBP", "log percentage points"),
     "4.3": ("eda", "buffers", "AGSI and ALSI", "%, GWh/day"),
     "4.4": ("eda", "seasonality", "ERA5, ERA5-Land, ENTSO-E", "degree-days, GWh/day"),
-    "4.5": ("eda", "news", "GDELT all-media", "% of eligible URL-days"),
+    "4.5": ("eda", "news", "GDELT", "% of eligible URL-days"),
     "5.1": ("event-study", "coverage", "TTF", "source sessions"),
     "6.1": ("event-study", "abnormal", "TTF", "log percentage points"),
     "6.2": ("benchmarks", "ttf-hh", "TTF and Henry Hub", "log percentage points"),
@@ -394,7 +394,7 @@ def compile_catalog(tex_file,pdf_file,release_dir):
             else:
                 notes=[]
             if no == "F.1" and not any("cross" in note.lower() for panel in pp for note in panel.get("notes",notes)):
-                notes.append("Before reordering, the linear quantiles crossed on 4 of 898 dates without news and 2 of 898 with all-media news. The quantile forest had no crossings.")
+                notes.append("Before reordering, the linear quantiles crossed on 4 of 898 dates without news and 2 of 898 with news. The quantile forest had no crossings.")
             payload={"title":entry["caption"].split(" — Panel A")[0],"panels":pp,"notes":notes}
             entry["panels"]=len(pp)
             if no in TEXT_TABLES or label in TEXT_TABLE_LABELS: contexts[slug]=payload

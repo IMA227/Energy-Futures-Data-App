@@ -117,7 +117,7 @@ export function forecastDisplay(source: Frame, view: Comparison): Frame {
       ys: paired ? chart.ys : [chart.ys[0]],
     },
     note: paired
-      ? "The all-media quantile forest is compared with historical quantiles and with the forest without news. The 95% intervals condition on the issued forecasts."
+      ? "The quantile forest with news is compared with historical quantiles and with the forest without news. The 95% intervals condition on the issued forecasts."
       : source.note,
   };
 }

@@ -127,7 +127,7 @@ test("quantile evaluation uses the shared training calendar and preserves ordere
   }
 });
 
-test("the all-media forest chart reproduces pooled interval coverage and score", () => {
+test("the chart for the forest with news reproduces pooled interval coverage and score", () => {
   const view = evaluationFrame(frame("quantile-path-qrf"), "AllMediaNews");
   let hits = 0, score = 0;
   for (const row of view.rows) {

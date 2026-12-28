@@ -6,12 +6,12 @@ const fmt = (n: number) => (n && Math.abs(n) < 0.01 ? n.toPrecision(2) : decimal
 const agreement = (n: number, singular: string, plural: string) => n === 1 ? singular : plural;
 const session = (n: number) => (n > 0 ? "+" : "") + fmt(n);
 const labels: Record<string, string> = {
-  weekly_common_two_lag: "Two weekly lags", AllMedia: "All-media news",
+  weekly_common_two_lag: "Two weekly lags",
   Historical: "Historical quantiles", OOS_R2: "out-of-sample R²",
   pinball_loss: "pinball loss", interval_score: "interval score", mean_width: "mean interval width",
   adjusted_R2: "Adjusted R²", valid_n: "Eligible returns", mean: "Mean", estimate: "Estimate",
-  NewsAllMediaShare: "all-media news",
-  NewsAllMediaShare_L1: "lagged all-media news",
+  NewsAllMediaShare: "the conflict-news share",
+  NewsAllMediaShare_L1: "the lagged conflict-news share",
 };
 function label(v: unknown): string {
   if (v == null) return "";
@@ -178,12 +178,8 @@ function forecast(s: Selection, key: string): string | null {
 function fittedReading(s: Selection) {
   const values = s.points("adjusted_R2");
   if (!values.length) return null;
-  const models: Record<string, string> = {
-    D0: "Daily without news", DAll: "Daily with all-media news",
-    W0: "Weekly without news", WAll: "Weekly with all-media news",
-  };
   const names = values.map(({ row, value }) =>
-    (models[s.text(row, "model")] ?? s.text(row, "model")) + " " + value.toFixed(4));
+    s.text(row, "model") + " " + value.toFixed(4));
   if (s.distinct("frequency").length === 1) return "Adjusted R² · " + names.join(", ") + ".";
   const { low, high } = bounds(values);
   return `Adjusted R² ranged from ${low.value.toFixed(4)} to ${high.value.toFixed(4)} across the selected daily and weekly fits.`;
@@ -197,7 +193,7 @@ function slopeReading(s: Selection, row: Row) {
   if (term === "Return_lag1" || term === "Y_L1")
     return `The lagged-return slope was ${value.toFixed(4).replace("-", "−")} log pp per 1 log pp of lagged return (dimensionless).`;
   const name = term === "Event" ? "Event [0, +7]" : term === "Event30" ? "Event [0, +30]" : s.text(row, "term");
-  const unit = term.startsWith("News") ? " per percentage point of news attention"
+  const unit = term.startsWith("News") ? " per percentage point"
     : term === "HDD" && model === "weekly_current_HDD_only" ? " per degree-day of the current week’s HDD anomaly"
     : term === "HDD_L1" ? " per degree-day of the preceding week’s HDD anomaly"
     : term === "HDD" && s.id !== "weekly-coefs" && !model.startsWith("W") ? " per additional heating degree-day"
@@ -301,7 +297,7 @@ function intervals(s: Selection) {
   }
   if (id === "score-comparisons" || id === "generation-interval-comparison") {
     const gain = ranges.filter(r => Number(get(r, lo)) > 0).length;
-    return `${gain} of ${ranges.length} paired 95% intervals ${agreement(gain, "lies", "lie")} above zero in favour of the all-media forest. These score comparisons are conditional on the issued forecasts.`;
+    return `${gain} of ${ranges.length} paired 95% intervals ${agreement(gain, "lies", "lie")} above zero in favour of the quantile forest with news. These score comparisons are conditional on the issued forecasts.`;
   }
   return null;
 }
@@ -423,16 +419,16 @@ function table(s: Selection) {
       sendOut_gwh_day: "LNG send-out (GWh/day)", HDD_Anomaly: "Heating degree-day anomaly",
       HDD_Europe_PopWeighted: "Population-weighted heating degree days",
       Wind_Main_GWh: "Wind generation (GWh)", Hydro_Main_B11_GWh: "B11 hydropower (GWh)",
-      pooled_share_pct: "Pooled news share (%)", share_pct: "News share (%)",
+      pooled_share_pct: "Pooled conflict-news share (%)", share_pct: "Conflict-news share (%)",
       ACF: "Autocorrelation", valid_returns: "Valid return count",
       Valid_Days: "Days with observations", rows_missing: "Missing rows",
       Weekly_End_Fill_Pct: "End-of-week storage fill (%)", Weekly_SendOut_GWh: "Weekly send-out (GWh)",
       Weekly_Observed_HDD: "Observed weekly heating degree days",
       Weekly_HDD_Total: "Weekly heating degree days", Weekly_Wind_GWh: "Weekly wind generation (GWh)",
       Weekly_Hydro_GWh: "Weekly hydropower (GWh)", reference_years_available: "Available reference years",
-      change_pp: "Change in news share (percentage points)", observed_days: "Days with observations",
+      change_pp: "Change in the conflict-news share (percentage points)", observed_days: "Days with observations",
       missing_values: "Missing values per field",
-      reconstructed_two_day_share_pct: "Two-day news share (%)", complete_weeks: "Complete weeks",
+      reconstructed_two_day_share_pct: "Two-day conflict-news share (%)", complete_weeks: "Complete weeks",
       percent: "Share of days (%)", n_contiguous: "Contiguous observations",
       count: "Observation count", n: "Sample size",
     };
@@ -469,14 +465,14 @@ function table(s: Selection) {
     const comparisons = points("mean_difference");
     if (comparisons.length) {
       const n = comparisons.filter(p => p.value > 0).length;
-      return `The all-media forest had a lower interval score than its benchmark in ${n} of ${comparisons.length} annual comparisons.`;
+      return `The quantile forest with news had a lower interval score than its benchmark in ${n} of ${comparisons.length} annual comparisons.`;
     }
   }
   if (id === "paired-daily-scores") {
     const matched = rows.filter(r => isNum(get(r, "AllMedia_score")) && isNum(get(r, "Historical_score")));
     if (matched.length) {
       const lower = matched.filter(r => Number(get(r, "AllMedia_score")) < Number(get(r, "Historical_score"))).length;
-      return `The all-media forest had a lower interval score than historical quantiles on ${lower} of ${matched.length} visible dates.`;
+      return `The quantile forest with news had a lower interval score than historical quantiles on ${lower} of ${matched.length} visible dates.`;
     }
   }
   if (id.endsWith("-specification-check") || id === "functional-form-tests") {

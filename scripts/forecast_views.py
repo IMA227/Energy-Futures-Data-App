@@ -4,7 +4,7 @@ import math
 
 
 MODEL_NAMES = {"ElasticNet": "Elastic Net", "RandomForest": "Random Forest", "OLS": "OLS"}
-NEWS_NAMES = {"NoNews": "Without news", "AllMediaNews": "All-media news"}
+NEWS_NAMES = {"NoNews": "No news", "AllMediaNews": "With news"}
 
 
 def forecast_rows(records):

@@ -10,7 +10,7 @@ This app was developed as a companion to a master’s thesis in Data Analytics a
 
 Open the [Event Study](https://energy-futures-data-app.vercel.app/analysis/event-study) and look at Dutch TTF gas futures from 24 February to 7 March 2022. Switch from **Primary** to **Extended** to follow the same market through 7 April. Then [compare TTF with Henry Hub](https://energy-futures-data-app.vercel.app/analysis/benchmarks) to see how European and US gas prices moved over the same trading intervals.
 
-Switch to **Table** to inspect the observations or download your selection as CSV or Excel. The forecasting sections look back at whether weather, gas supply and conflict news helped predict the next trading session’s return. Illustrative scenarios are labelled separately from the thesis results.
+Switch to **Table** to inspect the observations or download your selection as CSV or Excel. The forecasting sections look back at whether weather, gas supply and the conflict-news share helped predict the next trading session’s return. Illustrative scenarios are labelled separately from the thesis results.
 
 ## Where the data came from
 

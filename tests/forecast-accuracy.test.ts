@@ -77,7 +77,7 @@ test("Figure 7.2 displays annual results for every published model, at the same 
   assert.deepEqual(chart.categories, ["2021", "2022", "2023", "2024"]);
   assert.equal(chart.series.length, 3 * 2);
   const hide = chart.series
-    .filter((s) => s.name.endsWith("Without news"))
+    .filter((s) => s.name.endsWith("No news"))
     .map((s) => s.name);
   const shown = visibleObservations(
     annual,

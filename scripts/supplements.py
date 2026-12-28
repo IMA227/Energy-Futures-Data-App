@@ -60,7 +60,7 @@ def extend(nb,hist,add,raw):
     head=[
      ["Dutch TTF",h1v,"log pp","Cumulative abnormal return over the first eight sessions. HAC inference depends on bandwidth.","/analysis/event-study?result=table-6-1#results"],
      ["TTF minus Henry Hub",h2v,"log pp","Centred cumulative gap on matched return intervals under the original reference.","/analysis/benchmarks?result=table-6-2#results"],
-     ["Quantile forest",100*qrf["coverage"],"%","Observed coverage of the nominal 80% interval with all-media news across the common evaluation dates.","/analysis/quantile-forecasting?result=intervals#results"]]
+     ["Quantile forest",100*qrf["coverage"],"%","Observed coverage of the nominal 80% interval with news across the common evaluation dates.","/analysis/quantile-forecasting?result=intervals#results"]]
     add("headlines","Selected empirical findings","overview",[h1,h2,interval],source_rows=[dict(zip(["Metric","Estimate","Unit","Interpretation","Link"],r)) for r in head])
     joint=nb/"Targeted_Validation_20261113"/"analysis"/"H3_H4_joint_projection.csv"
     add("joint-projections","H3 and H4 joint projection intervals","robustness",joint,"bandwidth",["contrast_log_pp","CI_low_log_pp","CI_high_log_pp"],LOG,["hypothesis","reference"],default={"hypothesis":"H3"},kind="Reported sensitivity analysis")
@@ -109,7 +109,7 @@ def extend(nb,hist,add,raw):
     add("pretrend-prices","Indexed pre-event closes","did",prepaths,"EventTime",["Target","Comparator"],"first matched close = 100",["pair"],default={"pair":"TTF_HenryHub"},source_rows=indices,note="Each pair uses its own first matched pre-event close as the index base, following the DiD notebook.")
     scores=f/"mean_scores.csv"
     baseline=annual_scores(rows(scores))
-    add("annual-baseline","Annual out-of-sample R² with and without all-media news","mean-forecasting",scores,"period","OOS_R2","out-of-sample R²",["model","variant"],series="Specification",facet_by="model",source_rows=baseline,note="Each model uses the same annual evaluation dates. R² is relative to the recursive historical mean; RMSE and MAE are in log percentage points.")
+    add("annual-baseline","Annual out-of-sample R² with and without news","mean-forecasting",scores,"period","OOS_R2","out-of-sample R²",["model","variant"],series="Specification",facet_by="model",source_rows=baseline,note="Each model uses the same annual evaluation dates. R² is relative to the recursive historical mean; RMSE and MAE are in log percentage points.")
     for group,folder in [("daily",current/"06_Daily_TTF_Regression"),("weekly",current/"07_Weekly_Adjustment_Model")]:
         for suffix,desc in [("influence","Influential observations"),("VIF","Variance inflation factors"),("specification_check","Functional-form diagnostics")]:
             p=folder/(group+"_main_"+suffix+".csv")
@@ -186,4 +186,4 @@ def extend(nb,hist,add,raw):
                 if not name.startswith("outputs/tables/") or not name.endswith(".csv") or "provenance" in name:continue
                 import csv
                 rr=[{k:scalar(v) for k,v in row.items()} for row in csv.DictReader(io.StringIO(z.read(name).decode("utf-8-sig"))) if row.get("series")=="AllMedia"]
-                if rr:add("nb-news-"+SLUG(Path(name).stem),Path(name).stem.replace("_"," ").capitalize()+" · GDELT","eda",archive,group="Notebook · news",source_rows=rr,kind="Saved notebook EDA · news sources",note="Saved GDELT EDA output. Both archived all-media CSVs match the linked Azure files byte for byte.")
+                if rr:add("nb-news-"+SLUG(Path(name).stem),Path(name).stem.replace("_"," ").capitalize()+" · GDELT","eda",archive,group="Notebook · news",source_rows=rr,kind="Saved notebook EDA · news sources",note="Saved GDELT EDA output. Both archived conflict-news CSVs match the linked Azure files byte for byte.")

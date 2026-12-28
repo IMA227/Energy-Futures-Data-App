@@ -1,5 +1,5 @@
 import type { Frame, Row } from "./types";
-import { prettify } from "./types";
+import { newsLabel, prettify } from "./types";
 
 export type PlotSeries = {
   name: string;
@@ -52,7 +52,7 @@ export function chartData(frame: Frame, rows: Row[]): PlotData | null {
     occurrences.set(signatureKey, occurrence);
     const x = positions.get(category(row))!;
     const labels = dimensions.map((key) =>
-      prettify(String(row[at(key)] ?? "Unspecified")),
+      prettify(newsLabel(String(row[at(key)] ?? "Unspecified"), frame.id)),
     );
     const keys: string[] = [];
     for (const measure of c.ys) {
