@@ -91,7 +91,7 @@ const augmented = catalog.map((c) => {
             "XLSX",
           ],
     provenance: views.map((id) => {
-      if (id === "table-d-5") {
+      if (id === "table-bcom-market-model") {
         return { id, source: c.origin.latexLabel, sourceFile: bcomFile, sha256: sources[bcomFile].sha256 };
       }
       const output = releases.find((r) => r.id === id);
@@ -111,7 +111,7 @@ const augmented = catalog.map((c) => {
 save("coverage.json", augmented);
 for (const [file, pin] of Object.entries(sources)) {
   if (file === bcomFile) {
-    const table = catalog.find(c => c.id === "table-d-5");
+    const table = catalog.find(c => c.id === "table-bcom-market-model");
     if (!table) throw Error("Missing BCOM table");
     Object.assign(pin, {
       name: "Bloomberg Commodity Index (BCOM)",

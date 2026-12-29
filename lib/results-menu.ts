@@ -15,13 +15,13 @@ export const families: Record<string, Family> = {
     choices: datasets.filter(d => d.group === "Physical market conditions")
       .map(d => ["seasonal-" + d.id, d.name]),
   },
-  "figure-5-1": {
+  "figure-event-window-coverage": {
     title: "Event windows and valid returns", label: "Coverage view",
-    choices: [["figure-5-1", "TTF timeline"], ["event-calendar", "Planned and eligible sessions by market"]],
+    choices: [["figure-event-window-coverage", "TTF timeline"], ["event-calendar", "Planned and eligible sessions by market"]],
   },
-  "figure-6-5": {
+  "figure-hac-sensitivity": {
     title: "HAC bandwidth sensitivity", label: "Hypothesis",
-    choices: [["figure-6-5", "H1 · TTF abnormal return"], ["hac-h2", "H2 · Matched TTF–Henry Hub gap"]],
+    choices: [["figure-hac-sensitivity", "H1 · TTF abnormal return"], ["hac-h2", "H2 · Matched TTF–Henry Hub gap"]],
   },
   "daily-vif": {
     title: "Variance inflation factors", label: "Frequency", choices: byFrequency("vif"),
@@ -54,28 +54,28 @@ export const families: Record<string, Family> = {
 const layout: Record<string, { main: string[]; alternatives?: string[]; detail?: string[] }> = {
   eda: {
     main: datasets.map(d => "raw-" + d.id),
-    alternatives: ["figure-4-1", "figure-dispersion", "figure-4-2", "figure-4-3", "figure-4-4", "seasonal-storage"],
+    alternatives: ["figure-indexed-futures", "figure-dispersion", "figure-gas-supply-indicators", "figure-weather-and-generation", "figure-conflict-news-shares", "seasonal-storage"],
   },
   "event-study": {
-    main: ["event-paths", "event-estimates", "figure-5-1"],
+    main: ["event-paths", "event-estimates", "figure-event-window-coverage"],
     detail: ["event-reference", "figure-framework"],
   },
   benchmarks: {
-    main: ["figure-6-2", "pair-paths", "pair-estimates", "joint-contrasts", "common-three", "common-four"],
+    main: ["figure-ttf-henry-hub-paths", "pair-paths", "pair-estimates", "joint-contrasts", "common-three", "common-four"],
     detail: ["pair-baselines", "common-three-dates", "common-four-dates"],
   },
-  did: { main: ["did-estimates", "figure-d-1", "pretrend-tests"] },
+  did: { main: ["did-estimates", "figure-pre-event-assessment", "pretrend-tests"] },
   ols: {
-    main: ["daily-coefs", "weekly-coefs", "news-models-coefs", "figure-7-1"],
-    alternatives: ["table-e-4", "fit"],
+    main: ["daily-coefs", "weekly-coefs", "news-models-coefs", "figure-physical-coefficients"],
+    alternatives: ["table-physical-specifications", "fit"],
   },
   robustness: {
-    main: ["inference-comparison", "figure-6-5", "joint-projections", "figure-6-6", "roll-returns"],
-    alternatives: ["matching-references", "short-references", "influence-summary", "influence", "historical", "roll-prices", "table-d-5", "table-e-7"],
-    detail: ["diagnostics", "figure-e-1", "stationarity", "daily-vif", "daily-influence"],
+    main: ["inference-comparison", "figure-hac-sensitivity", "joint-projections", "figure-scaled-event-returns", "roll-returns"],
+    alternatives: ["matching-references", "short-references", "influence-summary", "influence", "historical", "roll-prices", "table-bcom-market-model", "table-hdd-timing"],
+    detail: ["diagnostics", "figure-residual-diagnostics", "stationarity", "daily-vif", "daily-influence"],
   },
   "mean-forecasting": {
-    main: ["mean-scores", "figure-7-2", "mean-path-ols"],
+    main: ["mean-scores", "figure-annual-forecast-accuracy", "mean-path-ols"],
     detail: ["generation-folds", "tuning", "grid-elasticnet"],
   },
   "quantile-forecasting": {
@@ -85,36 +85,36 @@ const layout: Record<string, { main: string[]; alternatives?: string[]; detail?:
 };
 
 const labels: Record<string, string> = {
-  "table-d-5": "BCOM for H1 and H2",
-  "table-e-7": "HDD timing on 135 common weeks",
+  "table-bcom-market-model": "BCOM for H1 and H2",
+  "table-hdd-timing": "HDD timing on 135 common weeks",
   "raw-ttf": "Dutch TTF",
   "event-paths": "Daily and cumulative abnormal returns",
   "pair-paths": "Daily and cumulative market gaps",
-  "figure-7-2": "Annual forecast accuracy",
+  "figure-annual-forecast-accuracy": "Annual forecast accuracy",
   "generation-folds": "Validation schedule for both input sets",
   "weekly-coefs": "Weekly physical adjustment and sample · Additional app table",
   "diagnostics": "Residual and functional-form diagnostics",
-  "figure-6-2": "TTF–Henry Hub daily and cumulative gaps",
-  "figure-d-1": "Pre-event gaps and indexed prices",
-  "figure-6-6": "Volatility-normalised comparisons and counts",
+  "figure-ttf-henry-hub-paths": "TTF–Henry Hub daily and cumulative gaps",
+  "figure-pre-event-assessment": "Pre-event gaps and indexed prices",
+  "figure-scaled-event-returns": "Volatility-normalised comparisons and counts",
 };
 
 export const chartChoices: Record<string, { label: string; options: [string, string][] }> = {
   "event-study": {
     label: "Event study",
-    options: [["event-paths", "Return paths"], ["figure-5-1", "Event calendar"]],
+    options: [["event-paths", "Return paths"], ["figure-event-window-coverage", "Event calendar"]],
   },
   benchmarks: {
     label: "Matched comparisons",
     options: [
-      ["figure-6-2", "TTF–Henry Hub"], ["pair-paths", "Market paths"], ["pair-estimates", "Pair estimates"],
+      ["figure-ttf-henry-hub-paths", "TTF–Henry Hub"], ["pair-paths", "Market paths"], ["pair-estimates", "Pair estimates"],
       ["joint-contrasts", "All contrasts"], ["common-three", "H3 components"], ["common-four", "H4 components"],
     ],
   },
   did: {
     label: "Comparison window",
     options: [
-      ["figure-d-1", "Pre-event"], ["did-estimates", "Short [0, +7]"],
+      ["figure-pre-event-assessment", "Pre-event"], ["did-estimates", "Short [0, +7]"],
       ["30", "Extended [0, +30]"], ["all", "Both windows"], ["pretrend-tests", "Pretrend tests"],
     ],
   },
@@ -126,7 +126,7 @@ export const chartChoices: Record<string, { label: string; options: [string, str
 };
 
 export const hypothesisResults: Record<string, string> = {
-  H1: "event-estimates", H2: "joint-contrasts", H3: "joint-contrasts", H4: "joint-contrasts", H5: "figure-7-1",
+  H1: "event-estimates", H2: "joint-contrasts", H3: "joint-contrasts", H4: "joint-contrasts", H5: "figure-physical-coefficients",
 };
 
 const contrasts: Record<string, [string, string]> = {
@@ -165,16 +165,16 @@ export function selectedEvidence(source: Frame, slice: string): Frame {
 }
 
 const presets: Record<string, string> = {
-  "figure-2-1": "raw-ttf",
-  "figure-6-1": "event-paths",
+  "figure-ttf-price-history": "raw-ttf",
+  "figure-ttf-abnormal-returns": "event-paths",
   "ttf-ar-references": "event-paths",
   "ttf-car-references": "event-paths",
   "event-cumulative": "event-paths",
-  "figure-6-3": "pair-paths",
-  "figure-6-4": "pair-paths",
+  "figure-ttf-nbp-paths": "pair-paths",
+  "figure-brent-wti-paths": "pair-paths",
   "pair-direct-daily": "pair-paths",
   "pair-direct-cumulative": "pair-paths",
-  "ttf-hh-horizon": "figure-6-2",
+  "ttf-hh-horizon": "figure-ttf-henry-hub-paths",
   "table-weekly-sample": "weekly-coefs",
   "matching": "matching-references",
   "welch-event": "inference-comparison",

@@ -113,7 +113,7 @@
     ],
     "notes": []
   },
-  "table-2-1": {
+  "table-futures-benchmarks": {
     "title": "Gas and oil benchmarks and their roles",
     "panels": [
       {
@@ -160,7 +160,7 @@
       "TTF: Rogge (2024); Henry Hub: Bridge and Bradshaw (2017); NBP: Asche et al. (2013) and Bridge and Bradshaw (2017); JKM: Bridge and Bradshaw (2017) and Rogge (2024); Brent and WTI: Geyer-Klingeberg and Rathgeber (2021)."
     ]
   },
-  "table-3-1": {
+  "table-hypothesis-predictions": {
     "title": "Hypotheses and their main results locations",
     "panels": [
       {
@@ -202,7 +202,7 @@
       "Note. For H5, G_j is the sum of the lag coefficients for indicator j. The one- and two-lag models use the same 147 consecutive post-invasion weeks. Appendix Table A.4 defines the physical increments, and Appendix Table B.1 reports their sample means."
     ]
   },
-  "table-4-1": {
+  "table-futures-data-sources": {
     "title": "Futures contracts and data sources",
     "panels": [
       {
@@ -249,7 +249,7 @@
       "Contract specifications: CME Group (n.d.) and Intercontinental Exchange (n.d.)."
     ]
   },
-  "table-5-1": {
+  "table-hypothesis-contrasts": {
     "title": "Hypothesis contrasts on common samples",
     "panels": [
       {
@@ -279,7 +279,7 @@
     ],
     "notes": []
   },
-  "table-5-2": {
+  "table-hac-bandwidths": {
     "title": "HAC bandwidths by analysis",
     "panels": [
       {
@@ -359,7 +359,7 @@
     ],
     "notes": []
   },
-  "table-a-4": {
+  "table-physical-variable-units": {
     "title": "Physical variable construction and coefficient units",
     "panels": [
       {
@@ -404,7 +404,7 @@
     ],
     "notes": []
   },
-  "table-a-5": {
+  "table-literature-comparison": {
     "title": "Questions, outcomes and identification in the selected literature",
     "panels": [
       {
@@ -462,7 +462,7 @@
     ],
     "notes": []
   },
-  "table-c-1": {
+  "table-forecast-settings": {
     "title": "Forecast design and tuning settings",
     "panels": [
       {

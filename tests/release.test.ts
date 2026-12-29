@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { bcomFile, datasets, relatedEdaNotebooks } from "../lib/eda";
+import { canonicalResultId } from "../lib/exhibit-ids";
 import type { BlobRef, Coverage, Result, Cell } from "../lib/types";
 const read = (file: string) => JSON.parse(readFileSync("data/" + file, "utf8"));
 const releases: Result[] = read("results.json"),
@@ -92,7 +93,7 @@ test("the catalogue matches the final PDF and separates additional app exhibits"
     for (const [chapter, locations] of Object.entries(chapters)) {
       for (const [index, page] of locations.entries()) {
         const number = chapter + "." + (index + 1);
-        const id = kind + "-" + chapter.toLowerCase() + "-" + (index + 1);
+        const id = canonicalResultId(kind + "-" + chapter.toLowerCase() + "-" + (index + 1));
         const entry = manuscript.find(c => c.id === id);
         assert.ok(entry?.origin.latexLabel, id);
         assert.equal(entry.kind, kind, id);
@@ -151,7 +152,7 @@ function table(number: string): PrintedTable {
   return tableData(entry);
 }
 test("Table D.5 keeps both BCOM models and all four bandwidths per hypothesis", () => {
-  const entry = coverage.find(c => c.id === "table-d-5")!;
+  const entry = coverage.find(c => c.id === "table-bcom-market-model")!;
   assert.equal(entry.tab, "robustness");
   assert.equal(entry.origin.latexLabel, "tab:bcom-market-model");
   assert.equal(entry.origin.pdfPage, 101);
@@ -202,21 +203,21 @@ test("event endpoints and weekly HDD timing match Table D.1, Panel F and Table E
 });
 test("renumbered exhibits retain their source labels and analysis destinations", () => {
   for (const [id, label, page, tab] of [
-    ["figure-4-2", "fig:4-3", 31, "eda"],
-    ["figure-4-3", "fig:4-4", 32, "eda"],
-    ["figure-4-4", "fig:4-5", 34, "eda"],
-    ["table-a-3", "tab:physical-source-coverage", 94, "eda"],
-    ["table-a-4", "tab:4-3", 95, "eda"],
-    ["table-a-5", "tab:3-2", 95, "eda"],
-    ["table-b-1", "tab:B-2", 96, "ols"],
-    ["table-c-2", "tab:news-level-stationarity", 96, "robustness"],
-    ["table-d-1", "tab:D-1", 97, "robustness"],
-    ["table-d-2", "tab:6-8", 99, "did"],
-    ["table-d-3", "tab:6-10", 100, "robustness"],
-    ["table-d-4", "tab:ttf-contract-gains", 101, "robustness"],
-    ["table-e-6", "tab:weekly-influence", 104, "robustness"],
-    ["table-e-7", "tab:hdd-timing", 105, "robustness"],
-    ["table-f-3", "tab:forecast-generation-omission", 106, "mean-forecasting"],
+    ["figure-gas-supply-indicators", "fig:4-3", 31, "eda"],
+    ["figure-weather-and-generation", "fig:4-4", 32, "eda"],
+    ["figure-conflict-news-shares", "fig:4-5", 34, "eda"],
+    ["table-physical-data-coverage", "tab:physical-source-coverage", 94, "eda"],
+    ["table-physical-variable-units", "tab:4-3", 95, "eda"],
+    ["table-literature-comparison", "tab:3-2", 95, "eda"],
+    ["table-weekly-physical-means", "tab:B-2", 96, "ols"],
+    ["table-news-stationarity", "tab:news-level-stationarity", 96, "robustness"],
+    ["table-primary-window-sensitivity", "tab:D-1", 97, "robustness"],
+    ["table-matched-differences", "tab:6-8", 99, "did"],
+    ["table-cme-price-matches", "tab:6-10", 100, "robustness"],
+    ["table-contract-treatment-returns", "tab:ttf-contract-gains", 101, "robustness"],
+    ["table-weekly-influence", "tab:weekly-influence", 104, "robustness"],
+    ["table-hdd-timing", "tab:hdd-timing", 105, "robustness"],
+    ["table-forecasts-without-generation", "tab:forecast-generation-omission", 106, "mean-forecasting"],
   ] as const) {
     const entry = coverage.find(c => c.id === id);
     assert.ok(entry, id);
@@ -359,7 +360,7 @@ test("raw source URLs and the saved EDA validation retain their release fingerpr
   const benchmark = sources[bcomFile];
   assert.equal(benchmark.url, "https://masterthesisdata2026.blob.core.windows.net/thesis-data/" + bcomFile);
   assert.equal(benchmark.sha256, "2fd7ceb9ba52baaf69e0b15c7a0f9cd712a057b0fcc465a26ca2b20660cb3f2c");
-  assert.equal(benchmark.variables[0].analysis, coverage.find(c => c.id === "table-d-5")?.route);
+  assert.equal(benchmark.variables[0].analysis, coverage.find(c => c.id === "table-bcom-market-model")?.route);
   assert.equal(datasets.length, 15);
   for (const d of datasets) {
     const raw = sources[d.file],
@@ -397,6 +398,10 @@ test("reported event estimates, reference sensitivity and historical comparison 
   assert.equal(Number(primary.CI_low_log_pp).toFixed(2), "24.68");
   assert.equal(Number(primary.CI_high_log_pp).toFixed(2), "150.29");
   assert.equal(Number(records("headlines")[1].Estimate).toFixed(2), "83.26");
+  assert.deepEqual(records("headlines").slice(0, 2).map(row => row.Link), [
+    "/analysis/event-study?result=table-primary-market-returns#results",
+    "/analysis/benchmarks?result=table-matched-gas-returns#results",
+  ]);
   const gaps = records("storage-reference").map((r) => Number(r.StorageGap));
   assert.equal(gaps.length, 52);
   assert.equal(Math.min(...gaps).toFixed(2), "-20.16");

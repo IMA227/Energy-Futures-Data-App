@@ -17,34 +17,28 @@ from pypdf import PdfReader
 ROOT = Path(__file__).resolve().parents[1]
 META = ROOT / "data"
 FIGURES = {
-    "2.1": ("eda", "price", "TTF", "EUR/MWh"),
-    "4.1": ("eda", "indices", "All six markets", "10 January 2022 = 100"),
-    "4.2": ("eda", "buffers", "AGSI and ALSI", "%, GWh/day"),
-    "4.3": ("eda", "seasonality", "ERA5, ERA5-Land, ENTSO-E", "degree-days, GWh/day"),
-    "4.4": ("eda", "news", "GDELT", "% of eligible URL-days"),
-    "5.1": ("event-study", "coverage", "TTF", "source sessions"),
-    "6.1": ("event-study", "abnormal", "TTF", "log percentage points"),
-    "6.2": ("benchmarks", "ttf-hh", "TTF and Henry Hub", "log percentage points"),
-    "6.3": ("benchmarks", "ttf-nbp", "TTF and NBP", "log percentage points"),
-    "6.4": ("benchmarks", "brent-wti", "Brent and WTI", "log percentage points"),
-    "6.5": ("robustness", "bandwidth", "H1 HAC sensitivity", "log percentage points"),
-    "6.6": ("robustness", "historical", "historical_windows.csv", "multiples of preceding dispersion"),
-    "7.1": ("ols", "weekly", "weekly physical model", "coefficient-specific units"),
-    "7.2": ("mean-forecasting", "annual", "mean_scores.csv", "out-of-sample R²"),
-    "D.1": ("did", "pretrend", "TTF–Henry Hub pre-event assessment", "daily log percentage points"),
-    "E.1": ("robustness", "residuals", "daily and weekly baseline residuals", "decimal log returns, correlations"),
+    "figure-ttf-price-history": ("price", "TTF", "EUR/MWh"),
+    "figure-indexed-futures": ("indices", "All six markets", "10 January 2022 = 100"),
+    "figure-gas-supply-indicators": ("buffers", "AGSI and ALSI", "%, GWh/day"),
+    "figure-weather-and-generation": ("seasonality", "ERA5, ERA5-Land, ENTSO-E", "degree-days, GWh/day"),
+    "figure-conflict-news-shares": ("news", "GDELT", "% of eligible URL-days"),
+    "figure-event-window-coverage": ("coverage", "TTF", "source sessions"),
+    "figure-ttf-abnormal-returns": ("abnormal", "TTF", "log percentage points"),
+    "figure-ttf-henry-hub-paths": ("ttf-hh", "TTF and Henry Hub", "log percentage points"),
+    "figure-ttf-nbp-paths": ("ttf-nbp", "TTF and NBP", "log percentage points"),
+    "figure-brent-wti-paths": ("brent-wti", "Brent and WTI", "log percentage points"),
+    "figure-hac-sensitivity": ("bandwidth", "H1 HAC sensitivity", "log percentage points"),
+    "figure-scaled-event-returns": ("historical", "historical_windows.csv", "multiples of preceding dispersion"),
+    "figure-physical-coefficients": ("weekly", "weekly physical model", "coefficient-specific units"),
+    "figure-annual-forecast-accuracy": ("annual", "mean_scores.csv", "out-of-sample R²"),
+    "figure-pre-event-assessment": ("pretrend", "TTF–Henry Hub pre-event assessment", "daily log percentage points"),
+    "figure-residual-diagnostics": ("residuals", "daily and weekly baseline residuals", "decimal log returns, correlations"),
 }
-TABLE_GROUPS = {
-    "eda": "2.1 4.1 4.2 4.3 4.4 4.5 A.1 A.2 A.3 A.4 A.5",
-    "event-study": "3.1 6.1 6.5 6.6 8.1",
-    "benchmarks": "5.1 6.2 6.3 6.4", "did": "D.2",
-    "ols": "7.1 7.4 7.5 B.1 E.1 E.2 E.3 E.4",
-    "robustness": "5.2 6.7 7.2 7.3 C.2 D.1 D.3 D.4 D.5 E.5 E.6 E.7",
-    "mean-forecasting": "7.6 C.1 F.3",
-    "quantile-forecasting": "7.7 7.8 F.1 F.2",
+TEXT_TABLES = {
+    "notation", "table-futures-benchmarks", "table-hypothesis-predictions",
+    "table-futures-data-sources", "table-hypothesis-contrasts", "table-hac-bandwidths",
+    "table-forecast-settings", "table-physical-variable-units", "table-literature-comparison",
 }
-TEXT_TABLES = set("2.1 3.1 4.1 5.1 5.2 C.1 notation".split())
-TEXT_TABLE_LABELS = {"tab:4-3", "tab:3-2"}
 TAG = re.compile(r"\\begin\{(figure|table|longtable)\}(.*?)\\end\{\1\}", re.S)
 TOKEN = re.compile(r"^(?:[-+]?\d+\.?\d*|[-+]?\.\d+)(?:[eE][-+]?\d+)?$")
 def digest(b):
@@ -228,11 +222,11 @@ def block_notes(block):
     ]
     return notes + ["["+n+"] "+text(value) for n,value in re.findall(r"(?m)^\\flownote\{(\d+)\}\s*(.+)$",block)]
 
-def labelled_panels(no, blocks, caption):
+def labelled_panels(slug, blocks, caption):
     out = []
     split_blocks = []
     for typ, block in blocks:
-        if no == "D.1":
+        if slug == "table-primary-window-sensitivity":
             heads = list(re.finditer(r"\{\\small\\bfseries Panel [A-F]\.", block))
             if len(heads) > 1:
                 positions = [0, *(h.start() for h in heads[1:]), len(block)]
@@ -250,7 +244,7 @@ def labelled_panels(no, blocks, caption):
         for panel in group:
             out.append({**panel, "notes": notes.copy()})
 
-    if no == "6.3":
+    if slug == "table-absolute-car-gaps":
         original = out[0]
         rows = original["rows"]
         cut = next(i for i,row in enumerate(rows) if row[0].startswith("Common-sample returns"))
@@ -258,31 +252,31 @@ def labelled_panels(no, blocks, caption):
             {**original, "heading": "H3 contrast", "rows":rows[:cut]},
             {"heading":"Common-sample market components", "columns":rows[cut], "rows":rows[cut+1:], "notes":original["notes"]},
         ]
-    elif no == REFS["tab:physical-source-coverage"]:
+    elif slug == "table-physical-data-coverage":
         out[0]["heading"] = "Physical data and coverage"
         out[1]["heading"] = "Forecast origins affected"
-    elif no in {"D.1", "E.7"}:
-        # Panel B spans two pages in D.1. Only one panel belongs in the selector.
-        if no == "D.1" and out[1].get("heading") == out[2].get("heading"):
+    elif slug in {"table-primary-window-sensitivity", "table-hdd-timing"}:
+        # Panel B spans two pages in the sensitivity results. Only one panel belongs in the selector.
+        if slug == "table-primary-window-sensitivity" and out[1].get("heading") == out[2].get("heading"):
             assert out[1]["heading"].startswith("Panel B.") and out[1]["columns"] == out[2]["columns"]
             out[1]["rows"].extend(out.pop(2)["rows"])
         for panel in out:
-            if no == "E.7" or panel.get("heading", "").startswith("Panel F."):
+            if slug == "table-hdd-timing" or panel.get("heading", "").startswith("Panel F."):
                 for row in panel["rows"]:
-                    for i in ([2] if no == "E.7" else [3, 5]):
+                    for i in ([2] if slug == "table-hdd-timing" else [3, 5]):
                         row[i] = re.sub(r",\s*", ", ", row[i])
-    elif no == "D.5":
+    elif slug == "table-bcom-market-model":
         for panel in out:
             panel["heading"] = panel["heading"].replace(",", ", ")
         for row in out[1]["rows"]:
             row[4] = row[4].replace(",", ", ")
-    elif no == "D.4":
+    elif slug == "table-contract-treatment-returns":
         # The final line of panel A spans three cells and is a comparison
         # between the preceding rows, not another daily return.
         change = out[0]["rows"].pop()
         assert len(set(change[:-1])) == 1 and change[0].startswith("Change in the 28 February")
         out[0]["notes"].append(f"{change[0]}: {change[-1]}.")
-    elif no in {"E.1","E.3"}:
+    elif slug in {"table-weekly-baseline","table-daily-baseline"}:
         panel, = out
         rows = []
         for row in panel["rows"]:
@@ -291,17 +285,17 @@ def labelled_panels(no, blocks, caption):
             else:
                 rows.append(row)
         panel["rows"] = rows
-    elif no in {"4.1", "F.1"}:
+    elif slug in {"table-futures-data-sources", "table-pinball-loss"}:
         # Repeat the provider or method so the rows remain meaningful after sorting.
         rows = out[0]["rows"]
         for i, row in enumerate(rows):
             if i and not row[0]:
                 row[0] = rows[i-1][0]
-    elif no == "F.2":
+    elif slug == "table-annual-interval-coverage":
         for panel, letter, title in zip(out, "AB", ("Annual coverage and interval scores", "Pooled calibration")):
             panel["heading"] = f"Panel {letter}. {title}"
             panel["columns"] = [c.removeprefix(f"Panel {letter} · ") for c in panel["columns"]]
-    elif no == "4.5":
+    elif slug == "table-sample-flow":
         panel, = out
         rows = []
         section = None
@@ -315,7 +309,7 @@ def labelled_panels(no, blocks, caption):
                 rows.append([section, *row])
         panel["columns"].insert(0, "Section")
         panel["rows"] = rows
-    elif no in {"7.4","7.5"}:
+    elif slug in {"table-daily-news-effects","table-weekly-news-effects"}:
         for panel in out:
             for i,row in enumerate(panel["rows"]):
                 if not row[0] and any(c.startswith("[") for c in row[1:]):
@@ -370,7 +364,13 @@ def compile_catalog(tex_file,pdf_file,release_dir):
         path = META / name
         return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
 
-    previous = {c["id"]: c for c in saved("coverage.json", [])}
+    # LaTeX labels identify the same exhibit even when its printed number changes.
+    exhibits = json.loads((META / "exhibit-ids.json").read_text(encoding="utf-8"))
+    by_label = {item["latexLabel"]: slug for slug, item in exhibits.items()}
+    aliases = {item["legacyId"]: slug for slug, item in exhibits.items()}
+    if len(by_label) != len(exhibits) or len(aliases) != len(exhibits):
+        raise ValueError("Duplicate exhibit label or legacy ID")
+    previous = {aliases.get(c["id"], c["id"]): c for c in saved("coverage.json", [])}
     previous_text = saved("context.json", {})
     manuscript = saved("manuscript.json", {})
     pdf_sha, tex_sha = digest(pdf_file.read_bytes()), digest(tex_file.read_bytes())
@@ -386,24 +386,28 @@ def compile_catalog(tex_file,pdf_file,release_dir):
 
     contexts={}; coverage=[]
     for kind,no,caption,label,blocks in records:
-        slug="notation" if no=="notation" else kind+"-"+no.lower().replace(".","-")
+        if no == "notation":
+            slug, tab = "notation", "eda"
+        else:
+            slug = by_label.get(label)
+            if not slug or not slug.startswith(kind + "-"):
+                raise ValueError(f"Missing {kind} ID for {label}")
+            tab = exhibits[slug]["tab"]
         page=caption_page(pages, kind, no, caption)
         if kind=="figure":
-            tab,view,source,units=FIGURES[no]
+            view,source,units=FIGURES[slug]
         else:
-            tab=next((g for g,v in TABLE_GROUPS.items() if no in v.split()),"eda" if no=="notation" else None)
-            if not tab:raise ValueError(no)
             view="table";source="Manuscript table transcription"; units="As labelled in the original columns and notes"
-            if no == "D.3":
+            if slug == "table-cme-price-matches":
                 units = "EUR/MWh"
         entry={"id":slug,"kind":kind,"number":no,"caption":text(caption).replace("H5's", "H5’s"),"tab":tab,"view":view,"source":source,"units":units,
                "origin":{"latexLabel":label,"pdfPage":page},"assets":re.findall(r"\\(?:includegraphics(?:\[[^\]]*\])?|centredplotaxes)\{([^}]+)\}"," ".join(b for t,b in blocks)),
                "route":"/analysis/"+tab+"?result="+slug,"exports":["csv","xlsx"]}
         if kind=="table":
-            pp=labelled_panels(no, blocks, entry["caption"])
+            pp=labelled_panels(slug, blocks, entry["caption"])
             if not pp:raise ValueError("No readable panels in "+no)
             entry["panelTitles"]=[p.get("heading","Panel "+chr(65+i)) for i,p in enumerate(pp)]
-            if no == "D.5":
+            if slug == "table-bcom-market-model":
                 entry["panelTitles"] = ["Panel A. Market models", "Panel B. Cumulative estimates"]
             # Keep shared notes once and put continuation-specific notes on
             # the individual panel, including an explicitly empty note list.
@@ -413,7 +417,7 @@ def compile_catalog(tex_file,pdf_file,release_dir):
                     del p["notes"]
             else:
                 notes=[]
-            if no == "F.1" and not any("cross" in note.lower() for panel in pp for note in panel.get("notes",notes)):
+            if slug == "table-pinball-loss" and not any("cross" in note.lower() for panel in pp for note in panel.get("notes",notes)):
                 notes.append("Before reordering, the linear quantiles crossed on 4 of 898 dates without news and 2 of 898 with news. The quantile forest had no crossings.")
             payload={"title":entry["caption"].split(" — Panel A")[0],"panels":pp,"notes":notes}
             # The app keeps additional rows, precision and explanatory notes.
@@ -426,7 +430,7 @@ def compile_catalog(tex_file,pdf_file,release_dir):
                             original["heading"] = panel["heading"]
                     payload.update(panels=retained["panels"], notes=retained["notes"])
             entry["panels"]=len(pp)
-            if no in TEXT_TABLES or label in TEXT_TABLE_LABELS: contexts[slug]=payload
+            if slug in TEXT_TABLES: contexts[slug]=payload
             else: entry["blob"]=release(release_dir,slug,payload)
         coverage.append(entry)
     for key, extra in previous.items():

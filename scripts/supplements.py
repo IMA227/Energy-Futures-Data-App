@@ -58,8 +58,8 @@ def extend(nb,hist,add,raw):
     qrf=eventrow(interval,{"period":"All","model":"QRF","variant":"AllMediaNews"})
     assert [round(h1v,2),round(h2v,2),round(qrf["coverage"]*100,2),qrf["n"]]==[87.49,83.26,74.94,898]
     head=[
-     ["Dutch TTF",h1v,"log pp","Cumulative abnormal return over the first eight sessions. HAC inference depends on bandwidth.","/analysis/event-study?result=table-6-1#results"],
-     ["TTF minus Henry Hub",h2v,"log pp","Centred cumulative gap on matched return intervals under the original reference.","/analysis/benchmarks?result=table-6-2#results"],
+     ["Dutch TTF",h1v,"log pp","Cumulative abnormal return over the first eight sessions. HAC inference depends on bandwidth.","/analysis/event-study?result=table-primary-market-returns#results"],
+     ["TTF minus Henry Hub",h2v,"log pp","Centred cumulative gap on matched return intervals under the original reference.","/analysis/benchmarks?result=table-matched-gas-returns#results"],
      ["Quantile forest",100*qrf["coverage"],"%","Observed coverage of the nominal 80% interval with news across the common evaluation dates.","/analysis/quantile-forecasting?result=intervals#results"]]
     add("headlines","Selected empirical findings","overview",[h1,h2,interval],source_rows=[dict(zip(["Metric","Estimate","Unit","Interpretation","Link"],r)) for r in head])
     joint=nb/"Targeted_Validation_20261113"/"analysis"/"H3_H4_joint_projection.csv"

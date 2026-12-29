@@ -5,6 +5,8 @@ import { gunzipSync } from "node:zlib";
 import { chartData, visibleObservations } from "../lib/chart-data";
 import { chartChoices, evidenceSlice, families, hypothesisResults, resultMenu, selectedEvidence } from "../lib/results-menu";
 import { tabs } from "../lib/research";
+import { canonicalResultId, legacyDestination } from "../lib/exhibit-ids";
+import exhibits from "../data/exhibit-ids.json";
 import type { Coverage, Frame, Result } from "../lib/types";
 
 const read = (file: string) => JSON.parse(readFileSync("data/" + file + ".json", "utf8"));
@@ -114,23 +116,44 @@ test("every exhibit, table panel, source and old result link opens in a visible 
   }
   assert.deepEqual([figures, tables, panels], [18, 54, 71]);
   const alternatives = menuFor("robustness").groups.find(g => g.name === "Alternatives");
-  assert.ok(alternatives?.entries.some(item => item.id === "table-d-5"));
-  assert.ok(alternatives?.entries.some(item => item.id === "table-e-7"));
+  assert.ok(alternatives?.entries.some(item => item.id === "table-bcom-market-model"));
+  assert.ok(alternatives?.entries.some(item => item.id === "table-hdd-timing"));
+});
+
+test("descriptive IDs keep all published bookmarks, selections and source labels", () => {
+  const numbered = coverage.filter(c => c.number !== null && c.number !== "notation");
+  assert.deepEqual(new Set(Object.keys(exhibits)), new Set(numbered.map(e => e.id)));
+  for (const [id, { legacyId, latexLabel, tab }] of Object.entries(exhibits)) {
+    const exhibit = numbered.find(e => e.id === id)!;
+    assert.equal(exhibit.origin.latexLabel, latexLabel);
+    assert.equal(exhibit.tab, tab);
+    assert.match(id, /^(figure|table)-[a-z][a-z0-9-]+$/);
+    assert.ok(id.length <= 90);
+    assert.equal(canonicalResultId(legacyId), id);
+    assert.equal(legacyDestination(tab, { result: legacyId }), exhibit.route);
+    assert.equal(legacyDestination(tab, { result: id }), null);
+    assert.ok(!releases.some(r => r.id === id));
+    if (exhibit.blob) assert.equal(exhibit.blob.file, id + "-" + exhibit.blob.sha256.slice(0, 16) + ".json.gz");
+    const options = { result: legacyId, panel: "2", hypothesis: "H2", window: "30", tag: ["a", "b"] };
+    assert.equal(legacyDestination(tab, options), exhibit.route + "&panel=2&hypothesis=H2&window=30&tag=a&tag=b");
+  }
+  assert.equal(legacyDestination("eda", { result: "raw-ttf" }), null);
+  assert.equal(legacyDestination("eda", {}), null);
 });
 
 test("shared figures and model selectors keep standalone panel links", () => {
   for (const [tab, source, parent, index] of [
-    ["eda", "profile-hydro", "figure-4-3", 2],
-    ["eda", "figure-2-1", "raw-ttf", 0],
-    ["did", "pretrend-prices", "figure-d-1", 1],
-    ["robustness", "historical-counts", "figure-6-6", 1],
-    ["robustness", "residual-acf", "figure-e-1", 1],
+    ["eda", "profile-hydro", "figure-weather-and-generation", 2],
+    ["eda", "figure-ttf-price-history", "raw-ttf", 0],
+    ["did", "pretrend-prices", "figure-pre-event-assessment", 1],
+    ["robustness", "historical-counts", "figure-scaled-event-returns", 1],
+    ["robustness", "residual-acf", "figure-residual-diagnostics", 1],
     ["mean-forecasting", "splits", "generation-folds", 0],
-    ["mean-forecasting", "annual-baseline", "figure-7-2", 0],
+    ["mean-forecasting", "annual-baseline", "figure-annual-forecast-accuracy", 0],
     ["quantile-forecasting", "interval-generation", "intervals", 0],
     ["event-study", "ttf-car-references", "event-paths", 0],
     ["ols", "table-weekly-sample", "weekly-coefs", 0],
-    ["ols", "table-b-1", "table-b-1", 0],
+    ["ols", "table-weekly-physical-means", "table-weekly-physical-means", 0],
   ] as const) {
     assert.deepEqual(menuFor(tab).resolve(source), { id: source, parent, panel: index });
   }
@@ -140,7 +163,7 @@ test("shared figures and model selectors keep standalone panel links", () => {
 
 test("the second panel of a consolidated figure still selects the cumulative path", () => {
   for (const [tab, id] of [
-    ["event-study", "figure-6-1"], ["benchmarks", "figure-6-3"], ["benchmarks", "figure-6-4"],
+    ["event-study", "figure-ttf-abnormal-returns"], ["benchmarks", "figure-ttf-nbp-paths"], ["benchmarks", "figure-brent-wti-paths"],
   ]) {
     const menu = menuFor(tab);
     assert.equal(menu.resolve(id, 1).panel, 1);

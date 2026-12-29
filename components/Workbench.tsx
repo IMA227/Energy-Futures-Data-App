@@ -95,12 +95,12 @@ export default function Workbench({
         <FramePanel id={id} />
       </>
     );
-    if (parent === "figure-6-2") return <BenchmarkFigure />;
+    if (parent === "figure-ttf-henry-hub-paths") return <BenchmarkFigure />;
     if (parent === "joint-contrasts" || parent === "did-estimates")
       return <Comparison id={parent} slice={slice} reset={() => choose(parent)} />;
     if (parent === "event-paths") return <EventExplorer id={panel === 1 ? "event-cumulative" : id} />;
     if (parent === "pair-paths") {
-      const pair = id === "figure-6-3" ? "TTF_NBP" : id === "figure-6-4" ? "Brent_WTI" : "TTF_HenryHub";
+      const pair = id === "figure-ttf-nbp-paths" ? "TTF_NBP" : id === "figure-brent-wti-paths" ? "Brent_WTI" : "TTF_HenryHub";
       return <FramePanel id="pair-paths" initial={{
         pair, representation: id === "pair-direct-cumulative" || panel === 1 ? "Cumulative from session 0" : "Daily",
       }} />;
@@ -112,7 +112,7 @@ export default function Workbench({
         <NotebookResults key={raw} items={items.filter(i => i.group === "Notebook · " + notebook)} />
       </>
     );
-    if (options.generation || parent === "figure-7-2" || /^(mean|quantile)-path-/.test(view))
+    if (options.generation || parent === "figure-annual-forecast-accuracy" || /^(mean|quantile)-path-/.test(view))
       return <ForecastExplorer id={preset} />;
     return (
       <>

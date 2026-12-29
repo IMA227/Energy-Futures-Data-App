@@ -103,7 +103,7 @@ export const topics: Topic[] = [
     path: "did?result=did-estimates#results",
     examples: [
       {
-        id: "pre", label: "Pre-event", path: "did?result=figure-d-1#results",
+        id: "pre", label: "Pre-event", path: "did?result=figure-pre-event-assessment#results",
         action: "Select Pre-event and choose a market pair.",
         effect: "The line traces the pair’s daily return gap before the invasion. Gaps in the line mark missing matched intervals.",
       },
@@ -159,7 +159,7 @@ export const topics: Topic[] = [
         effect: "The conflict-news share appears alongside the physical controls and month effects.",
       },
       {
-        id: "h5", label: "H5", path: "ols?result=figure-7-1#results",
+        id: "h5", label: "H5", path: "ols?result=figure-physical-coefficients#results",
         action: "Click the H5 statement for the six physical indicators.",
         effect: "Dots show cumulative weekly lag coefficients. Compare each 95% interval with the vertical zero line.",
       },

@@ -71,11 +71,11 @@ export default function FramePanel({
     return title ? { ...data, title } : data;
   }, [source, id, title]);
   const related = frame?.title.startsWith("Serial dependence in")
-    ? ["/analysis/robustness?result=table-7-2#results", "Compare fitted-residual tests"]
+    ? ["/analysis/robustness?result=table-model-diagnostics#results", "Compare fitted-residual tests"]
     : frame?.kind.includes("provider-row")
       ? id === "nb-ttf-11-1"
-        ? ["/analysis/eda?result=table-4-5#results", "Compare the thesis sample flow"]
-        : ["/analysis/eda?result=table-4-3#results", "Compare audited return statistics"]
+        ? ["/analysis/eda?result=table-sample-flow#results", "Compare the thesis sample flow"]
+        : ["/analysis/eda?result=table-return-distributions#results", "Compare audited return statistics"]
       : null;
   if (!frame) return <Notice error={error} retry={retry} />;
   return (
@@ -86,7 +86,7 @@ export default function FramePanel({
         initial={initial}
       >
         {related && <p><a href={related[0]}>{related[1]} →</a></p>}
-        {id === "table-d-5" && (panel === 0 ? (
+        {id === "table-bcom-market-model" && (panel === 0 ? (
           <p>For this check, the Bloomberg Commodity Index (BCOM) replaces historical means as the benchmark.
             Each BCOM return covers the same dates as the gas return. The second model uses the matched
             difference between TTF and Henry Hub returns.</p>

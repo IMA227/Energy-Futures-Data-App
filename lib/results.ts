@@ -112,7 +112,7 @@ export async function outputFrame(
       : s || null;
   const additional = t.number === null;
   const title = additional ? obj.title : exhibitTitle(t, obj.title);
-  const formatById = id === "table-d-5" || id === "table-e-7" || (id === "table-d-1" && panel === 5);
+  const formatById = id === "table-bcom-market-model" || id === "table-hdd-timing" || (id === "table-primary-window-sensitivity" && panel === 5);
   return {
     ...(formatById && { id }),
     columns: labels,

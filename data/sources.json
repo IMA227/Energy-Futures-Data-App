@@ -57,7 +57,7 @@
         "worksheet": "DTRS",
         "analysis": "/analysis/eda?result=raw-lng",
         "manuscriptExhibits": [
-          "figure-4-2"
+          "figure-gas-supply-indicators"
         ],
         "archivedNotebook": "08_LNG_SendOut_DTRS_EDA.ipynb",
         "relatedNotebooks": [
@@ -92,7 +92,7 @@
         "worksheet": "DTRS",
         "analysis": "/analysis/eda?result=raw-capacity",
         "manuscriptExhibits": [
-          "figure-4-2"
+          "figure-gas-supply-indicators"
         ],
         "archivedNotebook": "08_LNG_SendOut_DTRS_EDA.ipynb",
         "relatedNotebooks": [
@@ -346,7 +346,7 @@
         "worksheet": "Regression_Ready_IV",
         "analysis": "/analysis/eda?result=raw-hdd-anomaly",
         "manuscriptExhibits": [
-          "figure-4-3"
+          "figure-weather-and-generation"
         ],
         "archivedNotebook": "12_HDD_Seasonal_Anomaly_EDA.ipynb",
         "relatedNotebooks": [
@@ -390,7 +390,7 @@
         "worksheet": "Sheet1",
         "analysis": "/analysis/eda?result=raw-ttf",
         "manuscriptExhibits": [
-          "figure-2-1"
+          "figure-ttf-price-history"
         ],
         "archivedNotebook": "01_TTF_EDA.ipynb",
         "relatedNotebooks": [
@@ -561,7 +561,7 @@
         "worksheet": null,
         "analysis": "/analysis/eda?result=raw-media",
         "manuscriptExhibits": [
-          "figure-4-4"
+          "figure-conflict-news-shares"
         ],
         "archivedNotebook": "13_GDELT_News_EDA_Reproducibility.zip",
         "relatedNotebooks": [
@@ -609,7 +609,7 @@
         "worksheet": null,
         "analysis": "/analysis/eda?result=raw-media-week",
         "manuscriptExhibits": [
-          "figure-4-4"
+          "figure-conflict-news-shares"
         ],
         "archivedNotebook": "13_GDELT_News_EDA_Reproducibility.zip",
         "relatedNotebooks": [
@@ -651,9 +651,9 @@
         "id": "bcom",
         "field": "Price",
         "units": "USD excess return index points",
-        "analysis": "/analysis/robustness?result=table-d-5",
+        "analysis": "/analysis/robustness?result=table-bcom-market-model",
         "manuscriptExhibits": [
-          "table-d-5"
+          "table-bcom-market-model"
         ],
         "relatedNotebooks": [
           "07 Robustness and Statistical Inference/01 H1 and H2 robustness checks.ipynb"

@@ -11,7 +11,7 @@ import { useFrame } from "./useFrame";
 const stages = [
   {
     id: "training", title: "Initial training", caption: "2018–2020",
-    mean: ["table-c-1", "See the forecast design"],
+    mean: ["table-forecast-settings", "See the forecast design"],
     quantile: ["forecast-chronology", "Inspect the forecast chronology"],
   },
   {

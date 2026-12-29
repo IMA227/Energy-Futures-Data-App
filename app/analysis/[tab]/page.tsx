@@ -1,18 +1,19 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { legacyDestination } from "@/lib/exhibit-ids";
 import { tabs } from "@/lib/research";
 import { coverage, results } from "@/lib/results";
 import Scenario from "@/components/Scenarios";
 import Workbench from "@/components/Workbench";
 const related: Record<string, [string, number, string][]> = {
-  "event-study": [["D.4", 2, "Compare compounded gains by contract"]],
-  benchmarks: [["8.1", 1, "Review the evidence for H1–H5"]],
-  ols: [["E.6", 1, "Check the effect of omitting weeks or quarters"]],
-  "mean-forecasting": [["A.3", 2, "Check generation data at forecast origins"]],
+  "event-study": [["table-contract-treatment-returns", 2, "Compare compounded gains by contract"]],
+  benchmarks: [["table-findings-by-hypothesis", 1, "Review the evidence for H1–H5"]],
+  ols: [["table-weekly-influence", 1, "Check the effect of omitting weeks or quarters"]],
+  "mean-forecasting": [["table-physical-data-coverage", 2, "Check generation data at forecast origins"]],
   "quantile-forecasting": [
-    ["F.3", 3, "Compare score improvements without generation inputs"],
-    ["F.3", 4, "Compare pooled and 2022 coverage"],
-    ["F.1", 1, "Compare pinball losses and read the app note on quantile crossings"],
+    ["table-forecasts-without-generation", 3, "Compare score improvements without generation inputs"],
+    ["table-forecasts-without-generation", 4, "Compare pooled and 2022 coverage"],
+    ["table-pinball-loss", 1, "Compare pinball losses and read the app note on quantile crossings"],
   ],
 };
 export const generateStaticParams = () => tabs.map((t) => ({ tab: t.id }));
@@ -35,6 +36,8 @@ export default async function Analysis({
   const info = tabs.find((t) => t.id === tab);
   if (!info) notFound();
   const sp = await searchParams;
+  const destination = legacyDestination(tab, sp);
+  if (destination) redirect(destination);
   const figures = coverage.filter((x) => x.tab === tab);
   const panel = Number(sp.panel);
   const initialPanel = Number.isInteger(panel) && panel > 0 ? panel - 1 : 0;
@@ -95,8 +98,8 @@ export default async function Analysis({
           />
         </section>
         {related[tab] && <nav className="related-results" aria-label="Related results">
-          {related[tab]?.map(([number, index, label]) => {
-            const table = coverage.find((x) => x.kind === "table" && x.number === number);
+          {related[tab]?.map(([id, index, label]) => {
+            const table = coverage.find((x) => x.kind === "table" && x.id === id);
             if (!table) return null;
             return (
               <p key={label}>

@@ -1,0 +1,322 @@
+{
+  "figure-ttf-price-history": {
+    "legacyId": "figure-2-1",
+    "latexLabel": "fig:2-1",
+    "tab": "eda"
+  },
+  "table-futures-benchmarks": {
+    "legacyId": "table-2-1",
+    "latexLabel": "tab:2-1",
+    "tab": "eda"
+  },
+  "table-hypothesis-predictions": {
+    "legacyId": "table-3-1",
+    "latexLabel": "tab:3-4",
+    "tab": "event-study"
+  },
+  "table-futures-data-sources": {
+    "legacyId": "table-4-1",
+    "latexLabel": "tab:4-1",
+    "tab": "eda"
+  },
+  "table-price-return-audit": {
+    "legacyId": "table-4-2",
+    "latexLabel": "tab:4-2",
+    "tab": "eda"
+  },
+  "table-return-distributions": {
+    "legacyId": "table-4-3",
+    "latexLabel": "tab:4-4",
+    "tab": "eda"
+  },
+  "figure-indexed-futures": {
+    "legacyId": "figure-4-1",
+    "latexLabel": "fig:4-1",
+    "tab": "eda"
+  },
+  "table-physical-statistics": {
+    "legacyId": "table-4-4",
+    "latexLabel": "tab:4-5",
+    "tab": "eda"
+  },
+  "figure-gas-supply-indicators": {
+    "legacyId": "figure-4-2",
+    "latexLabel": "fig:4-3",
+    "tab": "eda"
+  },
+  "figure-weather-and-generation": {
+    "legacyId": "figure-4-3",
+    "latexLabel": "fig:4-4",
+    "tab": "eda"
+  },
+  "table-sample-flow": {
+    "legacyId": "table-4-5",
+    "latexLabel": "tab:4-6",
+    "tab": "eda"
+  },
+  "figure-conflict-news-shares": {
+    "legacyId": "figure-4-4",
+    "latexLabel": "fig:4-5",
+    "tab": "eda"
+  },
+  "figure-event-window-coverage": {
+    "legacyId": "figure-5-1",
+    "latexLabel": "fig:5-1",
+    "tab": "event-study"
+  },
+  "table-hypothesis-contrasts": {
+    "legacyId": "table-5-1",
+    "latexLabel": "tab:5-2",
+    "tab": "benchmarks"
+  },
+  "table-hac-bandwidths": {
+    "legacyId": "table-5-2",
+    "latexLabel": "tab:5-4",
+    "tab": "robustness"
+  },
+  "table-primary-market-returns": {
+    "legacyId": "table-6-1",
+    "latexLabel": "tab:6-1",
+    "tab": "event-study"
+  },
+  "figure-ttf-abnormal-returns": {
+    "legacyId": "figure-6-1",
+    "latexLabel": "fig:6-1",
+    "tab": "event-study"
+  },
+  "table-matched-gas-returns": {
+    "legacyId": "table-6-2",
+    "latexLabel": "tab:6-2",
+    "tab": "benchmarks"
+  },
+  "figure-ttf-henry-hub-paths": {
+    "legacyId": "figure-6-2",
+    "latexLabel": "fig:6-2",
+    "tab": "benchmarks"
+  },
+  "figure-ttf-nbp-paths": {
+    "legacyId": "figure-6-3",
+    "latexLabel": "fig:6-3",
+    "tab": "benchmarks"
+  },
+  "table-absolute-car-gaps": {
+    "legacyId": "table-6-3",
+    "latexLabel": "tab:6-3",
+    "tab": "benchmarks"
+  },
+  "table-brent-wti-gaps": {
+    "legacyId": "table-6-4",
+    "latexLabel": "tab:6-4",
+    "tab": "benchmarks"
+  },
+  "figure-brent-wti-paths": {
+    "legacyId": "figure-6-4",
+    "latexLabel": "fig:6-4",
+    "tab": "benchmarks"
+  },
+  "table-alternative-event-windows": {
+    "legacyId": "table-6-5",
+    "latexLabel": "tab:6-6",
+    "tab": "event-study"
+  },
+  "table-ttf-closing-prices": {
+    "legacyId": "table-6-6",
+    "latexLabel": "tab:6-7",
+    "tab": "event-study"
+  },
+  "figure-hac-sensitivity": {
+    "legacyId": "figure-6-5",
+    "latexLabel": "fig:6-6",
+    "tab": "robustness"
+  },
+  "figure-scaled-event-returns": {
+    "legacyId": "figure-6-6",
+    "latexLabel": "fig:historical-window-distributions",
+    "tab": "robustness"
+  },
+  "table-ttf-contract-sensitivity": {
+    "legacyId": "table-6-7",
+    "latexLabel": "tab:6-11",
+    "tab": "robustness"
+  },
+  "table-daily-ttf-regressions": {
+    "legacyId": "table-7-1",
+    "latexLabel": "tab:7-1",
+    "tab": "ols"
+  },
+  "figure-physical-coefficients": {
+    "legacyId": "figure-7-1",
+    "latexLabel": "fig:7-1",
+    "tab": "ols"
+  },
+  "table-model-diagnostics": {
+    "legacyId": "table-7-2",
+    "latexLabel": "tab:7-2",
+    "tab": "robustness"
+  },
+  "table-weekly-sensitivity": {
+    "legacyId": "table-7-3",
+    "latexLabel": "tab:7-3",
+    "tab": "robustness"
+  },
+  "table-daily-news-effects": {
+    "legacyId": "table-7-4",
+    "latexLabel": "tab:7-4",
+    "tab": "ols"
+  },
+  "table-weekly-news-effects": {
+    "legacyId": "table-7-5",
+    "latexLabel": "tab:7-5",
+    "tab": "ols"
+  },
+  "table-mean-forecast-accuracy": {
+    "legacyId": "table-7-6",
+    "latexLabel": "tab:7-6",
+    "tab": "mean-forecasting"
+  },
+  "figure-annual-forecast-accuracy": {
+    "legacyId": "figure-7-2",
+    "latexLabel": "fig:7-3",
+    "tab": "mean-forecasting"
+  },
+  "table-daily-prediction-intervals": {
+    "legacyId": "table-7-7",
+    "latexLabel": "tab:7-7",
+    "tab": "quantile-forecasting"
+  },
+  "table-paired-interval-scores": {
+    "legacyId": "table-7-8",
+    "latexLabel": "tab:7-8",
+    "tab": "quantile-forecasting"
+  },
+  "table-findings-by-hypothesis": {
+    "legacyId": "table-8-1",
+    "latexLabel": "tab:8-1",
+    "tab": "event-study"
+  },
+  "table-annual-futures-prices": {
+    "legacyId": "table-a-1",
+    "latexLabel": "tab:A-1",
+    "tab": "eda"
+  },
+  "table-population-weights": {
+    "legacyId": "table-a-2",
+    "latexLabel": "tab:A-2",
+    "tab": "eda"
+  },
+  "table-physical-data-coverage": {
+    "legacyId": "table-a-3",
+    "latexLabel": "tab:physical-source-coverage",
+    "tab": "eda"
+  },
+  "table-physical-variable-units": {
+    "legacyId": "table-a-4",
+    "latexLabel": "tab:4-3",
+    "tab": "eda"
+  },
+  "table-literature-comparison": {
+    "legacyId": "table-a-5",
+    "latexLabel": "tab:3-2",
+    "tab": "eda"
+  },
+  "table-weekly-physical-means": {
+    "legacyId": "table-b-1",
+    "latexLabel": "tab:B-2",
+    "tab": "ols"
+  },
+  "table-forecast-settings": {
+    "legacyId": "table-c-1",
+    "latexLabel": "tab:5-6",
+    "tab": "mean-forecasting"
+  },
+  "table-news-stationarity": {
+    "legacyId": "table-c-2",
+    "latexLabel": "tab:news-level-stationarity",
+    "tab": "robustness"
+  },
+  "table-primary-window-sensitivity": {
+    "legacyId": "table-d-1",
+    "latexLabel": "tab:D-1",
+    "tab": "robustness"
+  },
+  "table-matched-differences": {
+    "legacyId": "table-d-2",
+    "latexLabel": "tab:6-8",
+    "tab": "did"
+  },
+  "figure-pre-event-assessment": {
+    "legacyId": "figure-d-1",
+    "latexLabel": "fig:6-5",
+    "tab": "did"
+  },
+  "table-cme-price-matches": {
+    "legacyId": "table-d-3",
+    "latexLabel": "tab:6-10",
+    "tab": "robustness"
+  },
+  "table-contract-treatment-returns": {
+    "legacyId": "table-d-4",
+    "latexLabel": "tab:ttf-contract-gains",
+    "tab": "robustness"
+  },
+  "table-bcom-market-model": {
+    "legacyId": "table-d-5",
+    "latexLabel": "tab:bcom-market-model",
+    "tab": "robustness"
+  },
+  "table-weekly-baseline": {
+    "legacyId": "table-e-1",
+    "latexLabel": "tab:E-1",
+    "tab": "ols"
+  },
+  "table-physical-lags": {
+    "legacyId": "table-e-2",
+    "latexLabel": "tab:E-2",
+    "tab": "ols"
+  },
+  "table-daily-baseline": {
+    "legacyId": "table-e-3",
+    "latexLabel": "tab:E-3",
+    "tab": "ols"
+  },
+  "table-physical-specifications": {
+    "legacyId": "table-e-4",
+    "latexLabel": "tab:physical-supplement",
+    "tab": "ols"
+  },
+  "table-news-information-criteria": {
+    "legacyId": "table-e-5",
+    "latexLabel": "tab:news-information-criteria",
+    "tab": "robustness"
+  },
+  "figure-residual-diagnostics": {
+    "legacyId": "figure-e-1",
+    "latexLabel": "fig:7-2",
+    "tab": "robustness"
+  },
+  "table-weekly-influence": {
+    "legacyId": "table-e-6",
+    "latexLabel": "tab:weekly-influence",
+    "tab": "robustness"
+  },
+  "table-hdd-timing": {
+    "legacyId": "table-e-7",
+    "latexLabel": "tab:hdd-timing",
+    "tab": "robustness"
+  },
+  "table-pinball-loss": {
+    "legacyId": "table-f-1",
+    "latexLabel": "tab:F-1",
+    "tab": "quantile-forecasting"
+  },
+  "table-annual-interval-coverage": {
+    "legacyId": "table-f-2",
+    "latexLabel": "tab:F-2",
+    "tab": "quantile-forecasting"
+  },
+  "table-forecasts-without-generation": {
+    "legacyId": "table-f-3",
+    "latexLabel": "tab:forecast-generation-omission",
+    "tab": "mean-forecasting"
+  }
+}
