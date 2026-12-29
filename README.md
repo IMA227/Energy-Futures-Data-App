@@ -1,30 +1,21 @@
 # Energy Futures Data App
 
-[Open the app](https://energy-futures-data-app.vercel.app/) · [Visual guide](https://energy-futures-data-app.vercel.app/how-to) · [Data sources](https://energy-futures-data-app.vercel.app/sources) · [Thesis repository](https://github.com/IMA227/Master-Thesis)
+**Open the app:** <https://energy-futures-data-app.vercel.app/>
 
 The app uses Next.js, React and TypeScript, with Apache ECharts for interactive charts. Tables can be downloaded as CSV or Excel files.
 
-## Local setup
+## Repository structure
 
-Use Node.js 24 and npm. For private Azure files, set `THESIS_BLOB_READ_SAS` in `.env.local` before starting the server.
-
-From the repository root, run
-
-```sh
-npm ci
-npm run dev
-```
-
-Open [localhost:3000](http://localhost:3000).
-
-## Checks and production build
-
-| Command | Purpose |
+| Folder | Function |
 | --- | --- |
-| `npm test` | Run the test suite |
-| `npm run check` | Check TypeScript types |
-| `npm run build` | Build the production app |
-| `npm start` | Start the production server after building |
+| [`app/`](app/) | Defines the pages, navigation and API routes that serve data. |
+| [`components/`](components/) | Displays interactive charts, tables, filters and download controls. |
+| [`lib/`](lib/) | Loads data, prepares chart series and generates CSV and Excel files. |
+| [`data/`](data/) | Stores precomputed results and indexes the source files, tables and figures. |
+| [`public/`](public/) | Contains the university logo and visual guide images. |
+| [`scripts/`](scripts/) | Converts notebook outputs and manuscript tables into files the app can read. |
+| [`tests/`](tests/) | Checks data integrity, chart behaviour and user interactions. |
+| [`.github/workflows/`](.github/workflows/) | Automates testing and deployment to Vercel. |
 
 ## Data and results
 
@@ -46,12 +37,5 @@ npm run manifests
 ```
 
 </details>
-
-## Deployment
-
-[GitHub Actions](.github/workflows/deploy-production.yml) runs the tests on each push to `main` and deploys to Vercel if they pass.
-
-- Repository variables — `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`
-- Repository secret — `VERCEL_TOKEN`
 
 [Third-party attribution](NOTICE)
