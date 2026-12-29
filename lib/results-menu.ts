@@ -16,11 +16,11 @@ export const families: Record<string, Family> = {
       .map(d => ["seasonal-" + d.id, d.name]),
   },
   "figure-5-1": {
-    title: "Event windows and valid returns · Figure 5.1", label: "Coverage view",
+    title: "Event windows and valid returns", label: "Coverage view",
     choices: [["figure-5-1", "TTF timeline"], ["event-calendar", "Planned and eligible sessions by market"]],
   },
   "figure-6-5": {
-    title: "HAC bandwidth sensitivity · Figure 6.5", label: "Hypothesis",
+    title: "HAC bandwidth sensitivity", label: "Hypothesis",
     choices: [["figure-6-5", "H1 · TTF abnormal return"], ["hac-h2", "H2 · Matched TTF–Henry Hub gap"]],
   },
   "daily-vif": {
@@ -85,18 +85,18 @@ const layout: Record<string, { main: string[]; alternatives?: string[]; detail?:
 };
 
 const labels: Record<string, string> = {
-  "table-d-5": "BCOM for H1 and H2 · Table D.5",
-  "table-e-7": "HDD timing on 135 common weeks · Table E.7",
-  "raw-ttf": "Dutch TTF · Figure 2.1",
-  "event-paths": "Daily and cumulative abnormal returns · Figure 6.1",
-  "pair-paths": "Daily and cumulative market gaps · Figures 6.3 and 6.4",
-  "figure-7-2": "Annual forecast accuracy · Figure 7.2",
+  "table-d-5": "BCOM for H1 and H2",
+  "table-e-7": "HDD timing on 135 common weeks",
+  "raw-ttf": "Dutch TTF",
+  "event-paths": "Daily and cumulative abnormal returns",
+  "pair-paths": "Daily and cumulative market gaps",
+  "figure-7-2": "Annual forecast accuracy",
   "generation-folds": "Validation schedule for both input sets",
   "weekly-coefs": "Weekly physical adjustment and sample · Additional app table",
   "diagnostics": "Residual and functional-form diagnostics",
-  "figure-6-2": "TTF–Henry Hub daily and cumulative gaps · Figure 6.2",
-  "figure-d-1": "Pre-event gaps and indexed prices · Figure D.1",
-  "figure-6-6": "Volatility-normalised comparisons and counts · Figure 6.6",
+  "figure-6-2": "TTF–Henry Hub daily and cumulative gaps",
+  "figure-d-1": "Pre-event gaps and indexed prices",
+  "figure-6-6": "Volatility-normalised comparisons and counts",
 };
 
 export const chartChoices: Record<string, { label: string; options: [string, string][] }> = {

@@ -71,11 +71,11 @@ export default function FramePanel({
     return title ? { ...data, title } : data;
   }, [source, id, title]);
   const related = frame?.title.startsWith("Serial dependence in")
-    ? ["/analysis/robustness?result=table-7-2#results", "Compare fitted-residual tests in Table 7.2"]
+    ? ["/analysis/robustness?result=table-7-2#results", "Compare fitted-residual tests"]
     : frame?.kind.includes("provider-row")
       ? id === "nb-ttf-11-1"
         ? ["/analysis/eda?result=table-4-5#results", "Compare the thesis sample flow"]
-        : ["/analysis/eda?result=table-4-3#results", "Compare audited return statistics in Table 4.3"]
+        : ["/analysis/eda?result=table-4-3#results", "Compare audited return statistics"]
       : null;
   if (!frame) return <Notice error={error} retry={retry} />;
   return (

@@ -101,7 +101,7 @@ export default async function Analysis({
             return (
               <p key={label}>
                 <Link href={table.route + (index > 1 ? "&panel=" + index : "") + "#results"}>
-                  {label} (Table {number}) →
+                  {label} →
                 </Link>
               </p>
             );

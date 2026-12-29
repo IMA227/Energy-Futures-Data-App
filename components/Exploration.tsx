@@ -41,7 +41,7 @@ export default function Exploration({
         ...frame,
         title: "Conflict-news share · complete weeks",
         rows: frame.rows.filter((row) => row[days] === 7),
-        note: frame.note + " Figure 4.4 includes complete Monday–Sunday weeks. Each share uses the matching and eligible URL-day counts pooled across all seven days.",
+        note: frame.note + " This view includes complete Monday–Sunday weeks. Each share uses the matching and eligible URL-day counts pooled across all seven days.",
       };
     }
     return s.group === "Energy futures" ? marketFrame(frame, rep) : frame;

@@ -51,8 +51,8 @@ export default function Sources() {
       <section>
         <h2>Research figures and tables</h2>
         <p>
-          {manuscript.numberedFigures} numbered figures and{" "}
-          {manuscript.numberedTables} numbered tables, plus the notation
+          {manuscript.numberedFigures} figures and{" "}
+          {manuscript.numberedTables} tables, plus the notation
           glossary. Multi-panel tables retain their individual panels.
           {" "}The app also includes {coverage.filter(c => c.number === null).length} additional figures and tables.
         </p>
@@ -77,7 +77,7 @@ export default function Sources() {
       <section>
         <h2>Verification</h2>
         <p>
-          The numbered figures and tables were checked against the {manuscript.pages}-page
+          The figures and tables from the thesis were checked against the {manuscript.pages}-page
           manuscript on {manuscript.verifiedOn}.{" "}
           The release contains{" "}
           {results.length} named result collections. The SHA-256 fingerprints in

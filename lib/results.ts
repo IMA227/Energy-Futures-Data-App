@@ -33,6 +33,21 @@ async function payload<Obj>(ref: BlobRef): Promise<Obj> {
     throw new Error("Release integrity check failed");
   return JSON.parse(raw.toString("utf8")) as Obj;
 }
+// Keep the verified release intact. The app and its downloads share these notes.
+function displayNote(note: string) {
+  return note
+    .replace(" to compare with the log percentage points in Table D.1, Panel B", " to express them in log percentage points")
+    .replace("Table D.1, Panel A. ", "")
+    .replace("Table 6.7 uses", "These estimates use")
+    .replace(" (Table D.4)", "")
+    .replace("Tables 4.2 and 4.3 apply", "The price and return summaries apply")
+    .replace("Fitted-regression residual tests are reported in Table 7.2.", "Fitted-regression residual tests are reported separately.")
+    .replace(" Appendix Table A.4 defines the physical increments, and Appendix Table B.1 reports their sample means.", "")
+    .replace(" (Table 4.2)", "")
+    .replace(" Appendix Table F.2 gives annual counts.", "")
+    .replace(" (Appendix Table D.1, Panel E)", "");
+}
+
 export async function outputFrame(
   id: string,
   panel = 0,
@@ -46,6 +61,13 @@ export async function outputFrame(
   const r = results.find((r) => r.id === id);
   if (r) {
     const obj = await payload<{ columns: string[]; rows: Row[] }>(r.blob);
+    if (id === "weekly-coefs") {
+      const detail = obj.columns.indexOf("Specification detail");
+      for (const row of obj.rows) {
+        const text = row[detail];
+        if (typeof text === "string") row[detail] = text.replace("Table E.7 uses", "This model uses");
+      }
+    }
     const archive = r.group.startsWith("Notebook · ");
     const files = r.sources.map((s) => s.path).join(" | ");
     const additional = coverage.find(c =>
@@ -60,7 +82,7 @@ export async function outputFrame(
       ...(archive && { relatedNotebooks: relatedEdaNotebooks(r.group.slice("Notebook · ".length)) }),
       sha256: r.blob.sha256,
       verifiedOn: r.verifiedOn,
-      note: r.note,
+      note: displayNote(r.note),
       kind: additional?.source ?? r.kind,
       filters: r.filters,
       defaults: r.default,
@@ -99,13 +121,12 @@ export async function outputFrame(
       ? title + " — " + (section.heading ?? t.panelTitles?.[panel] ?? "Panel " + String.fromCharCode(65 + panel))
       : title,
     unit: t.units,
-    source: additional ? t.source : "Final manuscript · " +
-      (t.number === "notation" ? "notation" : "Table " + t.number),
+    source: additional ? t.source : t.number === "notation" ? "Final manuscript · notation" : "Final manuscript",
     sha256: t.blob?.sha256 ?? (additional
       ? createHash("sha256").update(JSON.stringify(obj)).digest("hex")
       : manuscript.sha256),
     verifiedOn: manuscript.verifiedOn,
-    note: (section.notes ?? obj.notes).join(" "),
+    note: displayNote((section.notes ?? obj.notes).join(" ")),
     kind: additional ? t.source : "Thesis result",
   };
 }
