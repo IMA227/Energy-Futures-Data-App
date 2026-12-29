@@ -25,12 +25,12 @@ function Comparison({ id, slice, reset }: { id: string; slice: string; reset: ()
 }
 
 function WeeklySample({ expanded }: { expanded: boolean }) {
-  const { frame, error, retry } = useFrame("table-b-1");
+  const { frame, error, retry } = useFrame("table-weekly-sample");
   if (!frame) return <Notice error={error} retry={retry} />;
   const [planned, retained, excluded] = frame.rows[0];
   return (
     <details className="sample-note" open={expanded}>
-      <summary>Weekly sample · {retained} of {planned} weeks retained, {excluded} excluded (Table B.1)</summary>
+      <summary>Weekly sample · {retained} of {planned} weeks retained, {excluded} excluded (additional app table)</summary>
       <DataView frame={frame} compact />
     </details>
   );
@@ -108,7 +108,7 @@ export default function Workbench({
     if (view === "method") return <Framework />;
     if (raw) return (
       <>
-        <Exploration id={raw} completeNewsWeeks={entry?.id === "figure-4-5" && view === "raw-media-week"} />
+        <Exploration id={raw} completeNewsWeeks={entry?.view === "news" && view === "raw-media-week"} />
         <NotebookResults key={raw} items={items.filter(i => i.group === "Notebook · " + notebook)} />
       </>
     );
@@ -116,7 +116,7 @@ export default function Workbench({
       return <ForecastExplorer id={preset} />;
     return (
       <>
-        {parent === "weekly-coefs" && <WeeklySample expanded={id === "table-b-1"} />}
+        {parent === "weekly-coefs" && <WeeklySample expanded={id === "table-weekly-sample"} />}
         <FramePanel
           id={id === "matching" ? id : view}
           panel={entry?.kind === "table" ? panel : 0}

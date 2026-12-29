@@ -181,7 +181,7 @@ test("inference readings keep estimates with their own visible reference and com
   assert.match(read(roll, selected(roll, { HAC_bandwidth_sessions: "0" })), /0 of 12/);
 });
 
-test("Table D.2 uses event-time bounds for shortened references, not start offsets as lengths", () => {
+test("Table D.1 uses event-time bounds for shortened references, not start offsets as lengths", () => {
   for (const [id, expected] of [["event-estimates", ["87.39", "88.9"]], ["pair-estimates", ["82.59", "80.13"]]] as const) {
     const f = load(id);
     for (const [i, start] of ["180", "120"].entries()) {

@@ -28,7 +28,7 @@ DECIMAL_INFERENCE = {
     "normal_mean": "decimal log return per interval", "event_coverage_fraction": "fraction", "p_two_sided": "probability",
 }
 MATCHING = dict(unit=DEC, units=DECIMAL_INFERENCE,
-                note="Multiply the gap, HAC standard error and interval limits by 100 to compare with the log percentage points in Table D.2.")
+                note="Multiply the gap, HAC standard error and interval limits by 100 to compare with the log percentage points in Table D.1, Panel B.")
 INFLUENCE_NOTE = ("The weekly coefficients and 95% limits use log percentage points per model increment. "
                   "Storage uses 10 percentage points, HDD one degree-day and capacity 1,000 GWh/day. "
                   "LNG send-out, wind and B11 hydropower use 1,000 GWh/week.")

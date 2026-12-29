@@ -9,9 +9,9 @@ import contextFile from "@/data/context.json";
 import manuscript from "@/data/manuscript.json";
 import training from "@/data/forecast-training.json";
 import { relatedEdaNotebooks } from "./eda";
-import type { BlobRef, Coverage, Result, Frame, Row, Cell } from "./types";
+import { figureViews } from "./research";
+import { exhibitTitle, type BlobRef, type Coverage, type Result, type Frame, type Row, type Cell } from "./types";
 export const coverage = coverageFile as Coverage[];
-export const revision = (manuscript as { supplement?: { pages: number; verifiedOn: string } }).supplement;
 export const results = resultFile as Result[];
 type Printed = {
   title: string;
@@ -48,18 +48,20 @@ export async function outputFrame(
     const obj = await payload<{ columns: string[]; rows: Row[] }>(r.blob);
     const archive = r.group.startsWith("Notebook · ");
     const files = r.sources.map((s) => s.path).join(" | ");
+    const additional = coverage.find(c =>
+      c.kind === "figure" && c.number === null && figureViews[c.view].includes(id));
     return {
       ...obj,
       id: r.id,
       title: r.title,
       unit: r.unit,
       units: r.units,
-      source: archive ? "Archived EDA · " + files : files,
+      source: additional ? additional.source + " · " + files : archive ? "Archived EDA · " + files : files,
       ...(archive && { relatedNotebooks: relatedEdaNotebooks(r.group.slice("Notebook · ".length)) }),
       sha256: r.blob.sha256,
       verifiedOn: r.verifiedOn,
       note: r.note,
-      kind: r.kind,
+      kind: additional?.source ?? r.kind,
       filters: r.filters,
       defaults: r.default,
       chart:
@@ -86,22 +88,24 @@ export async function outputFrame(
     /^[-+]?\d{1,3}(,\d{3})+(?:\.\d+)?$|^[-+]?\d+(?:\.\d+)?$/.test(s)
       ? Number(s.replaceAll(",", ""))
       : s || null;
-  const title = t.number === "notation" ? obj.title : `Table ${t.number} · ${obj.title}`;
-  const supplement = id === "table-e-7" || (id === "table-d-2" && panel === 5);
+  const additional = t.number === null;
+  const title = additional ? obj.title : exhibitTitle(t, obj.title);
+  const formatById = id === "table-d-5" || id === "table-e-7" || (id === "table-d-1" && panel === 5);
   return {
-    ...((id === "table-d-6" || supplement) && { id }),
+    ...(formatById && { id }),
     columns: labels,
     rows: section.rows.map((r) => r.map(number)),
     title: obj.panels.length > 1
       ? title + " — " + (section.heading ?? t.panelTitles?.[panel] ?? "Panel " + String.fromCharCode(65 + panel))
       : title,
     unit: t.units,
-    source:
-      "Final manuscript · " +
+    source: additional ? t.source : "Final manuscript · " +
       (t.number === "notation" ? "notation" : "Table " + t.number),
-    sha256: t.blob?.sha256 ?? manuscript.sha256,
-    verifiedOn: supplement && revision ? revision.verifiedOn : manuscript.verifiedOn,
+    sha256: t.blob?.sha256 ?? (additional
+      ? createHash("sha256").update(JSON.stringify(obj)).digest("hex")
+      : manuscript.sha256),
+    verifiedOn: manuscript.verifiedOn,
     note: (section.notes ?? obj.notes).join(" "),
-    kind: "Thesis result",
+    kind: additional ? t.source : "Thesis result",
   };
 }

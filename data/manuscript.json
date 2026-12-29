@@ -1,10 +1,10 @@
 {
   "title": "The Russian Invasion of Ukraine and European Energy Futures Prices: Event-Study Evidence from Gas and Oil Markets, 2018–2024",
-  "sha256": "d5668a0015e3f83b711e1774f32a641d85d52a9c323822c89e58f4f252529f07",
-  "texSha256": "b707978dbaffa9afdd2e3fb43a2db0aa77ba08d330bf22f66af8c59d8f93a7a9",
-  "pages": 121,
-  "numberedFigures": 20,
-  "numberedTables": 56,
+  "sha256": "4dda1356b135ac9a6a9b7878b2f6b6f32b05812dc491d9b5c9a0e0d1c89201b5",
+  "texSha256": "5399ed7eaa5819e22f6aab8377f46ce33fdcdd83dfc1368f3e55e5aae196d613",
+  "pages": 107,
+  "numberedFigures": 16,
+  "numberedTables": 48,
   "additionalTables": [
     "Abbreviations and notation"
   ],
@@ -12,15 +12,5 @@
     "University logo on title page",
     "Author declaration"
   ],
-  "verifiedOn": "2026-12-19",
-  "supplement": {
-    "sha256": "c1fdddec7648fabc3f6fa18416c0c2b3d3134fd4122e7f2af254b649d9657b69",
-    "texSha256": "df6be9d793571cabe6f26d25cdb352c6d956d92fe97afed77f43635d13746b47",
-    "pages": 115,
-    "verifiedOn": "2026-12-27",
-    "pdfPages": {
-      "D.2 Panel F": 102,
-      "E.7": 109
-    }
-  }
+  "verifiedOn": "2026-12-29"
 }

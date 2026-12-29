@@ -86,7 +86,7 @@ export default function FramePanel({
         initial={initial}
       >
         {related && <p><a href={related[0]}>{related[1]} →</a></p>}
-        {id === "table-d-6" && (panel === 0 ? (
+        {id === "table-d-5" && (panel === 0 ? (
           <p>For this check, the Bloomberg Commodity Index (BCOM) replaces historical means as the benchmark.
             Each BCOM return covers the same dates as the gas return. The second model uses the matched
             difference between TTF and Henry Hub returns.</p>

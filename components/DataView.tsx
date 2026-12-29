@@ -31,12 +31,12 @@ const ForecastPanels = dynamic(() => import("./ForecastPanels"), {
 const PAGE = 20,
   empty: string[] = [];
 function display(v: Cell, column: string, frameId?: string) {
-  if (frameId === "table-d-2" && typeof v === "number") {
+  if (frameId === "table-d-1" && typeof v === "number") {
     if (column.endsWith(" · Session")) return "+" + v;
     if (column.endsWith(" · Estimate")) return v.toFixed(2);
   }
   if (frameId === "table-e-7" && typeof v === "number") return v.toFixed(4);
-  if (frameId === "table-d-6" && typeof v === "number") {
+  if (frameId === "table-d-5" && typeof v === "number") {
     if (["Intercept (daily log pp)", "BCOM slope", "R²"].includes(column)) return v.toFixed(6);
     if (column === "Estimate" || column === "SE") return v.toFixed(2);
     if (column === "p-value") return v.toFixed(4);

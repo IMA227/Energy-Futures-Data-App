@@ -91,7 +91,7 @@ const augmented = catalog.map((c) => {
             "XLSX",
           ],
     provenance: views.map((id) => {
-      if (id === "table-d-6") {
+      if (id === "table-d-5") {
         return { id, source: c.origin.latexLabel, sourceFile: bcomFile, sha256: sources[bcomFile].sha256 };
       }
       const output = releases.find((r) => r.id === id);
@@ -104,14 +104,14 @@ const augmented = catalog.map((c) => {
         };
       if (spec)
         return { id, sourceFile: spec.file, sha256: sources[spec.file].sha256 };
-      return { id, source: c.origin.latexLabel };
+      return { id, source: c.origin.latexLabel ?? c.source };
     }),
   };
 });
 save("coverage.json", augmented);
 for (const [file, pin] of Object.entries(sources)) {
   if (file === bcomFile) {
-    const table = catalog.find(c => c.id === "table-d-6");
+    const table = catalog.find(c => c.id === "table-d-5");
     if (!table) throw Error("Missing BCOM table");
     Object.assign(pin, {
       name: "Bloomberg Commodity Index (BCOM)",
@@ -131,7 +131,7 @@ for (const [file, pin] of Object.entries(sources)) {
       (n) => n.dataset === (d.id === "capacity" ? "lng" : d.id),
     );
     const result = catalog
-      .filter((c) => c.kind === "figure" && figures[c.view]?.includes("raw-" + d.id))
+      .filter((c) => c.kind === "figure" && c.number !== null && figures[c.view]?.includes("raw-" + d.id))
       .map((c) => c.id);
     return {
       id: d.id,
@@ -162,7 +162,7 @@ for (const [file, pin] of Object.entries(sources)) {
 save("sources.json", sources);
 console.log(
   augmented.length +
-    " manuscript exhibits; " +
+    " app exhibits; " +
     Object.keys(sources).length +
     " pinned Blobs; " +
     releases.length +

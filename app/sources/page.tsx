@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { coverage, results, revision } from "@/lib/results";
+import { coverage, results } from "@/lib/results";
+import { exhibitTitle } from "@/lib/types";
 import { bcomFile, datasets } from "@/lib/eda";
 import sources from "@/data/sources.json";
 import manuscript from "@/data/manuscript.json";
@@ -51,8 +52,9 @@ export default function Sources() {
         <h2>Research figures and tables</h2>
         <p>
           {manuscript.numberedFigures} numbered figures and{" "}
-          {coverage.filter(c => c.kind === "table" && c.number !== "notation").length} numbered tables, plus the notation
+          {manuscript.numberedTables} numbered tables, plus the notation
           glossary. Multi-panel tables retain their individual panels.
+          {" "}The app also includes {coverage.filter(c => c.number === null).length} additional figures and tables.
         </p>
         {tabs.map((t) => (
           <details key={t.id} className="source-group">
@@ -65,7 +67,7 @@ export default function Sources() {
                 .filter((c) => c.tab === t.id)
                 .map((c) => (
                   <li key={c.id}>
-                    <Link href={c.route + "#results"}>{c.caption}</Link>
+                    <Link href={c.route + "#results"}>{exhibitTitle(c)}</Link>
                   </li>
                 ))}
             </ul>
@@ -75,10 +77,8 @@ export default function Sources() {
       <section>
         <h2>Verification</h2>
         <p>
-          The original figures and tables were checked against the {manuscript.pages}-page
+          The numbered figures and tables were checked against the {manuscript.pages}-page
           manuscript on {manuscript.verifiedOn}.{" "}
-          {revision && <>Table D.2, Panel F and Table E.7 were checked against the
-            {" "}{revision.pages}-page revision on {revision.verifiedOn}.{" "}</>}
           The release contains{" "}
           {results.length} named result collections. The SHA-256 fingerprints in
           each export identify the data used for that view.

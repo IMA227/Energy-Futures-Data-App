@@ -114,13 +114,13 @@ test("every exhibit, table panel, source and old result link opens in a visible 
   }
   assert.deepEqual([figures, tables, panels], [18, 54, 71]);
   const alternatives = menuFor("robustness").groups.find(g => g.name === "Alternatives");
-  assert.ok(alternatives?.entries.some(item => item.id === "table-d-6"));
+  assert.ok(alternatives?.entries.some(item => item.id === "table-d-5"));
   assert.ok(alternatives?.entries.some(item => item.id === "table-e-7"));
 });
 
 test("shared figures and model selectors keep standalone panel links", () => {
   for (const [tab, source, parent, index] of [
-    ["eda", "profile-hydro", "figure-4-4", 2],
+    ["eda", "profile-hydro", "figure-4-3", 2],
     ["eda", "figure-2-1", "raw-ttf", 0],
     ["did", "pretrend-prices", "figure-d-1", 1],
     ["robustness", "historical-counts", "figure-6-6", 1],
@@ -129,7 +129,8 @@ test("shared figures and model selectors keep standalone panel links", () => {
     ["mean-forecasting", "annual-baseline", "figure-7-2", 0],
     ["quantile-forecasting", "interval-generation", "intervals", 0],
     ["event-study", "ttf-car-references", "event-paths", 0],
-    ["ols", "table-b-1", "weekly-coefs", 0],
+    ["ols", "table-weekly-sample", "weekly-coefs", 0],
+    ["ols", "table-b-1", "table-b-1", 0],
   ] as const) {
     assert.deepEqual(menuFor(tab).resolve(source), { id: source, parent, panel: index });
   }

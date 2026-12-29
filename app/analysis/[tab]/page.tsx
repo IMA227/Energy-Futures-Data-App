@@ -5,14 +5,14 @@ import { coverage, results } from "@/lib/results";
 import Scenario from "@/components/Scenarios";
 import Workbench from "@/components/Workbench";
 const related: Record<string, [string, number, string][]> = {
-  "event-study": [["D.5", 2, "Compare compounded gains by contract"]],
+  "event-study": [["D.4", 2, "Compare compounded gains by contract"]],
   benchmarks: [["8.1", 1, "Review the evidence for H1–H5"]],
   ols: [["E.6", 1, "Check the effect of omitting weeks or quarters"]],
-  "mean-forecasting": [["A.5", 2, "Check generation data at forecast origins"]],
+  "mean-forecasting": [["A.3", 2, "Check generation data at forecast origins"]],
   "quantile-forecasting": [
-    ["F.4", 3, "Compare score improvements without generation inputs"],
-    ["F.4", 4, "Compare pooled and 2022 coverage"],
-    ["F.1", 1, "Inspect crossings before reordering"],
+    ["F.3", 3, "Compare score improvements without generation inputs"],
+    ["F.3", 4, "Compare pooled and 2022 coverage"],
+    ["F.1", 1, "Compare pinball losses and read the app note on quantile crossings"],
   ],
 };
 export const generateStaticParams = () => tabs.map((t) => ({ tab: t.id }));

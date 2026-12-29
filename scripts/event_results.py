@@ -59,7 +59,7 @@ def event_estimates(add, rows, base, nb):
     add("short-references", "Shorter TTF estimation windows", "robustness", car_file,
         "estimation", ["CAR_log_pp", "CI_low_log_pp", "CI_high_log_pp"], LOG,
         source_rows=short, units=car_units(), chart="bar", kind="Reported sensitivity analysis",
-        note="Table D.2, panel A. Both references end at session −31. The event covers sessions 0 to +7 with a three-session HAC bandwidth. " + GAIN_NOTE)
+        note="Table D.1, Panel A. Both references end at session −31. The event covers sessions 0 to +7 with a three-session HAC bandwidth. " + GAIN_NOTE)
     add("pair-estimates", "Pairwise direct and centred estimates", "benchmarks", pair_file, "pair",
         "log_pp", LOG, ["estimation", "window", "measure"], chart="bar",
         source_rows=inference_rows(rows(pair_file), "log_pp"), units=inferred_units("log_pp"),
@@ -100,7 +100,7 @@ def event_estimates(add, rows, base, nb):
         series="Treatment and bandwidth", default={"HAC_bandwidth_sessions":"3"},source_rows=contracts,
         units={**inferred_units(), "compounded_percent": "%"},chart="bar",kind="Reported sensitivity analysis",
         note="Table 6.7 uses three-session Bartlett HAC intervals. For H1, the compounded abnormal gain adjusts the TTF return "
-             "for its historical mean (Table D.5). For each market pair, compounding the centred gap gives a relative gain.")
+             "for its historical mean (Table D.4). For each market pair, compounding the centred gap gives a relative gain.")
 
 
 def event_figures(add, rows, base, hist):

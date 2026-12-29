@@ -32,7 +32,7 @@ export default function Framework() {
   const path = paths[index];
   const frame: Frame = {
     title: "Conceptual framework linking the two empirical questions",
-    kind: "Research design",
+    kind: "Additional app figure",
     unit: "Research-design elements",
     columns: [
       "Starting point",
@@ -48,7 +48,7 @@ export default function Framework() {
         outcome,
         path.interpretation,
       ]),
-    source: "Final manuscript · Figure 3.1",
+    source: "Additional app figure · Research design",
     note: path.interpretation,
   };
   return (

@@ -30,18 +30,27 @@ export type BlobRef = { file: string; sha256: string; bytes: number };
 export type Coverage = {
   id: string;
   kind: string;
-  number: string;
+  number: string | null;
   caption: string;
   tab: string;
   view: string;
   units: string;
   source: string;
-  origin: { latexLabel: string; pdfPage: number | null };
+  origin: { latexLabel: string | null; pdfPage: number | null };
   route: string;
   panels?: number;
   panelTitles?: string[];
   blob?: BlobRef;
 };
+
+export function exhibitTitle(entry: Coverage, caption = entry.caption) {
+  if (entry.number === "notation") return caption;
+  const label = entry.number === null
+    ? entry.source
+    : (entry.kind === "table" ? "Table " : "Figure ") + entry.number;
+  return label + " · " + caption;
+}
+
 export type Result = {
   id: string;
   title: string;

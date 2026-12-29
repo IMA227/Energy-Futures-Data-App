@@ -50,26 +50,60 @@ test("every registered output is checksum-pinned, rectangular and uses available
     );
   }
 });
-test("all retained manuscript exhibits have a verified route, source and underlying panel", () => {
+test("the catalogue matches the final PDF and separates additional app exhibits", () => {
   const m = read("manuscript.json"),
     views = read("figure-views.json");
-  assert.equal(m.pages, 121);
+  assert.equal(m.pages, 107);
   assert.equal(
     m.sha256,
-    "d5668a0015e3f83b711e1774f32a641d85d52a9c323822c89e58f4f252529f07",
+    "4dda1356b135ac9a6a9b7878b2f6b6f32b05812dc491d9b5c9a0e0d1c89201b5",
   );
-  assert.equal(m.numberedFigures, 20);
-  assert.equal(m.numberedTables, 56);
-  // The archived manuscript metadata stays fixed as the app catalogue changes.
-  assert.equal(coverage.filter((c) => c.kind === "figure").length, 18);
-  assert.equal(
-    coverage.filter((c) => c.kind === "table" && c.number !== "notation")
-      .length,
-    53,
-  );
+  assert.equal(m.verifiedOn, "2026-12-29");
+  assert.equal(m.supplement, undefined);
+  assert.equal(m.numberedFigures, 16);
+  assert.equal(m.numberedTables, 48);
+  const manuscript = coverage.filter(c => c.number !== null);
+  assert.equal(manuscript.filter(c => c.kind === "figure").length, m.numberedFigures);
+  assert.equal(manuscript.filter(c => c.kind === "table" && c.number !== "notation").length, m.numberedTables);
+  assert.equal(new Set(manuscript.map(c => c.origin.latexLabel)).size, manuscript.length);
+  const extra = coverage.filter(c => c.number === null);
+  assert.deepEqual(new Set(extra.map(c => c.id)), new Set([
+    "figure-framework", "figure-dispersion", "table-policy", "table-weekly-sample",
+    "table-diagnostics", "table-historical-windows", "table-annual-means",
+  ]));
+  for (const c of extra) {
+    assert.deepEqual(c.origin, { latexLabel: null, pdfPage: null }, c.id);
+    assert.equal(c.source, "Additional app " + c.kind, c.id);
+  }
+  // Physical PDF pages from the lists of figures and tables, in order within each chapter.
+  const pages = {
+    figure: {
+      2: [15], 4: [30, 31, 32, 34], 5: [36], 6: [50, 51, 52, 54, 57, 58],
+      7: [63, 68], D: [100], E: [104],
+    },
+    table: {
+      2: [15], 3: [23], 4: [25, 27, 29, 30, 33], 5: [39, 44],
+      6: [49, 51, 52, 53, 55, 56, 59], 7: [61, 64, 65, 67, 67, 68, 69, 69], 8: [71],
+      A: [93, 93, 94, 95, 95], B: [96], C: [96, 96], D: [97, 99, 100, 101, 101],
+      E: [102, 102, 103, 103, 104, 104, 105], F: [105, 105, 106],
+    },
+  };
+  for (const [kind, chapters] of Object.entries(pages)) {
+    for (const [chapter, locations] of Object.entries(chapters)) {
+      for (const [index, page] of locations.entries()) {
+        const number = chapter + "." + (index + 1);
+        const id = kind + "-" + chapter.toLowerCase() + "-" + (index + 1);
+        const entry = manuscript.find(c => c.id === id);
+        assert.ok(entry?.origin.latexLabel, id);
+        assert.equal(entry.kind, kind, id);
+        assert.equal(entry.number, number, id);
+        assert.equal(entry.origin.pdfPage, page, id);
+      }
+    }
+  }
+  assert.equal(manuscript.find(c => c.id === "notation" && c.number === "notation")?.origin.pdfPage, 9);
   assert.equal(coverage.length, 72);
   assert.equal(new Set(coverage.map(c => c.id)).size, coverage.length);
-  assert.equal(new Set(coverage.map(c => c.origin.latexLabel)).size, coverage.length);
   let panels = 0, rows = 0;
   const ids = new Set([
     "method",
@@ -77,7 +111,6 @@ test("all retained manuscript exhibits have a verified route, source and underly
     ...releases.map((r) => r.id),
   ]);
   for (const c of coverage) {
-    assert.ok(c.origin.pdfPage && c.origin.pdfPage <= m.pages);
     assert.equal(c.route, `/analysis/${c.tab}?result=${c.id}`);
     if (c.kind === "figure") {
       assert.ok(
@@ -86,7 +119,7 @@ test("all retained manuscript exhibits have a verified route, source and underly
       );
       continue;
     }
-    const t = table(c.number);
+    const t = tableData(c);
     assert.equal(t.panels.length, c.panels, c.id);
     assert.equal(t.panels.length, c.panelTitles?.length, c.id);
     for (const p of t.panels) {
@@ -109,17 +142,20 @@ type PrintedTable = {
   notes: string[];
   panels: { columns: string[]; rows: string[][]; heading?: string; notes?: string[] }[];
 };
+function tableData(entry: Coverage): PrintedTable {
+  return contexts[entry.id] ?? payload(entry.blob!);
+}
 function table(number: string): PrintedTable {
   const entry = coverage.find((c) => c.kind === "table" && c.number === number);
   assert.ok(entry, number);
-  return contexts[entry.id] ?? payload(entry.blob!);
+  return tableData(entry);
 }
-test("Table D.6 keeps both BCOM models and all four bandwidths per hypothesis", () => {
-  const entry = coverage.find(c => c.id === "table-d-6")!;
+test("Table D.5 keeps both BCOM models and all four bandwidths per hypothesis", () => {
+  const entry = coverage.find(c => c.id === "table-d-5")!;
   assert.equal(entry.tab, "robustness");
   assert.equal(entry.origin.latexLabel, "tab:bcom-market-model");
-  assert.equal(entry.origin.pdfPage, 111);
-  const { panels: [models, estimates], notes } = table("D.6");
+  assert.equal(entry.origin.pdfPage, 101);
+  const { panels: [models, estimates], notes } = table("D.5");
   assert.deepEqual(models.rows, [
     ["H1 — TTF", "216", "0.678135", "1.115510", "0.031667"],
     ["H2 — TTF minus Henry Hub", "214", "0.798982", "-0.309175", "0.002490"],
@@ -137,8 +173,8 @@ test("Table D.6 keeps both BCOM models and all four bandwidths per hypothesis", 
   assert.match(notes.join(" "), /eight event returns.*do not test the difference between benchmarks/);
 });
 
-test("event endpoints and weekly HDD timing match Tables D.2 F and E.7", () => {
-  const panel = table("D.2").panels[5];
+test("event endpoints and weekly HDD timing match Table D.1, Panel F and Table E.7", () => {
+  const panel = table("D.1").panels[5];
   assert.match(panel.heading!, /Panel F.*H1 and H2/);
   assert.match(panel.notes![0], /24 February 2022.*three TTF sessions/);
   assert.deepEqual(panel.rows, [
@@ -164,11 +200,23 @@ test("event endpoints and weekly HDD timing match Tables D.2 F and E.7", () => {
     ]);
   });
 });
-test("the December manuscript maps new and renumbered exhibits to their source labels", () => {
+test("renumbered exhibits retain their source labels and analysis destinations", () => {
   for (const [id, label, page, tab] of [
-    ["table-d-5", "tab:ttf-contract-gains", 110, "robustness"],
-    ["table-e-6", "tab:weekly-influence", 115, "robustness"],
-    ["table-e-7", "tab:hdd-timing", 109, "robustness"],
+    ["figure-4-2", "fig:4-3", 31, "eda"],
+    ["figure-4-3", "fig:4-4", 32, "eda"],
+    ["figure-4-4", "fig:4-5", 34, "eda"],
+    ["table-a-3", "tab:physical-source-coverage", 94, "eda"],
+    ["table-a-4", "tab:4-3", 95, "eda"],
+    ["table-a-5", "tab:3-2", 95, "eda"],
+    ["table-b-1", "tab:B-2", 96, "ols"],
+    ["table-c-2", "tab:news-level-stationarity", 96, "robustness"],
+    ["table-d-1", "tab:D-1", 97, "robustness"],
+    ["table-d-2", "tab:6-8", 99, "did"],
+    ["table-d-3", "tab:6-10", 100, "robustness"],
+    ["table-d-4", "tab:ttf-contract-gains", 101, "robustness"],
+    ["table-e-6", "tab:weekly-influence", 104, "robustness"],
+    ["table-e-7", "tab:hdd-timing", 105, "robustness"],
+    ["table-f-3", "tab:forecast-generation-omission", 106, "mean-forecasting"],
   ] as const) {
     const entry = coverage.find(c => c.id === id);
     assert.ok(entry, id);
@@ -202,6 +250,11 @@ test("statistical blocks retain their published headings, values and observation
   assert.equal(new Set(flow.panels[0].rows.map((r) => r[0])).size, 4);
   assert.match(flow.notes.join(" "), /match both endpoints/);
   assert.match(flow.notes.join(" "), /Section 5\.9\.1/);
+  assert.doesNotMatch(flow.notes.join(" "), /Table B\.1/);
+  assert.match(table("3.1").notes.join(" "), /Table A\.4 defines the physical increments.*Table B\.1 reports their sample means/);
+  assert.deepEqual(table("B.1").panels[0].columns, ["Control and unit", "Mean"]);
+  const weeklySample = coverage.find(c => c.id === "table-weekly-sample")!;
+  assert.deepEqual(tableData(weeklySample).panels[0].rows, [["147", "147", "0"]]);
 });
 test("panel-specific inference, measurement units, citations and PDF locations survive transcription", () => {
   const [fit, hac] = table("7.3").panels;
@@ -209,7 +262,7 @@ test("panel-specific inference, measurement units, citations and PDF locations s
   assert.deepEqual(fit.notes, []);
   assert.match(hac.heading!, /bandwidth sensitivity/);
   assert.match(hac.notes!.join(" "), /Only the bandwidth varies/);
-  const robust = table("D.2").panels;
+  const robust = table("D.1").panels;
   assert.deepEqual(robust.map(p => p.rows.length), [12, 22, 6, 8, 2, 6]);
   const welch = robust[4];
   assert.match(welch.heading!, /Unequal-variance sensitivity/);
@@ -217,8 +270,8 @@ test("panel-specific inference, measurement units, citations and PDF locations s
   assert.deepEqual(welch.rows.map(r => [r[3], r[4], r[7]]), [["87.49","66.50","0.2296"],["83.26","63.35","0.2300"]]);
   const summary = table("8.1").notes.join(" ");
   assert.match(summary, /Assuming independent observations, the supplementary Welch tests for the mean-adjusted estimates/);
-  assert.ok(summary.includes("p=" + welch.rows[0][7] + " for H1 and p=" + welch.rows[1][7] + " for H2 (Appendix Table D.2, Panel E)."));
-  assert.match(table("D.3").panels[1].heading!, /Linear trends/);
+  assert.ok(summary.includes("p=" + welch.rows[0][7] + " for H1 and p=" + welch.rows[1][7] + " for H2 (Appendix Table D.1, Panel E)."));
+  assert.match(table("D.2").panels[1].heading!, /Linear trends/);
   assert.match(table("8.1").notes.join(" "), /confidence intervals for H1 and H2.*projection intervals for H3 and H4.*exclude zero.*three and five.*include zero.*zero and one/);
   assert.match(table("2.1").notes.join(" "), /Rogge \(2024\).*Geyer-Klingeberg and Rathgeber \(2021\)/);
   assert.match(table("4.1").panels[0].rows[0][0], /n\.d\.-e/);
@@ -227,26 +280,24 @@ test("panel-specific inference, measurement units, citations and PDF locations s
   assert.match(settings.panels[0].rows.flat().join(" "), /\{0\.1, 0\.5, 0\.9, 1\.0\}/);
   assert.match(table("6.1").notes.join(" "), /Section 5\.7\.2/);
   assert.match(table("E.4").notes.join(" "), /break date of 24 February 2022.*on or after 7 March.*2018–2021 means/);
-  assert.equal(coverage.find((c) => c.id === "table-a-6")?.origin.pdfPage, 102);
-  assert.equal(coverage.find((c) => c.id === "table-8-1")?.origin.pdfPage, 79);
   for (const c of coverage.filter((c) => c.kind === "table"))
-    assert.doesNotMatch(JSON.stringify(table(c.number)), /ref_yahoo_|app:supporting-data|eq:elastic|sec:|Table Table|enlargethispage/);
+    assert.doesNotMatch(JSON.stringify(tableData(c)), /ref_yahoo_|app:supporting-data|eq:elastic|sec:|Table Table|enlargethispage/);
 });
 test("source coverage preserves affected forecast counts and price-unit guidance", () => {
-  const [, origins] = table("A.5").panels;
+  const [, origins] = table("A.3").panels;
   assert.match(origins.columns[0], /898/);
   assert.deepEqual(origins.rows, [
     ["Interpolation", "4", "3", "2", "5"],
     ["Adjustment for incomplete coverage", "574", "0", "0", "574"],
   ]);
-  assert.match(table("A.7").panels[0].rows.at(-1)![3], /3\.819 CNY\/m³ does not imply a 381\.9% return/);
+  assert.match(table("A.5").panels[0].rows.at(-1)![3], /3\.819 CNY\/m³ does not imply a 381\.9% return/);
 });
-test("D.5 reconciles compounded abnormal gains with the three contract treatments", () => {
-  const [daily, gains] = table("D.5").panels;
+test("D.4 reconciles compounded abnormal gains with the three contract treatments", () => {
+  const [daily, gains] = table("D.4").panels;
   assert.equal(daily.rows.length, 4);
   assert.match(daily.notes!.join(" "), /\+1\.3595/);
   assert.match(gains.columns[2], /Compounded abnormal gain \(%\)/);
-  assert.match(gains.rows[0][0], /Equation \(20\)/);
+  assert.match(gains.rows[0][0], /Equation \(19\)/);
   const prices = records("roll-prices");
   const change = prices.find(r => r.Date === "2022-02-28")!;
   assert.equal((100 * (Number(change.April_return) - Number(change.AuditedReturn))).toFixed(4), "1.3595");
@@ -290,7 +341,7 @@ test("paired forecast comparisons retain 56-day intervals and generation sensiti
     ["Historical quantiles", "[0.9347, 2.3345]"],
     ["Forest without news", "[0.1804, 0.7527]"],
   ]);
-  const [mean, quantile, improvement, generation] = table("F.4").panels;
+  const [mean, quantile, improvement, generation] = table("F.3").panels;
   for (const forecast of [mean, quantile])
     assert.deepEqual(forecast.rows.map(row => row[0]), ["None", "With news"]);
   assert.deepEqual(improvement.rows, [
@@ -308,7 +359,7 @@ test("raw source URLs and the saved EDA validation retain their release fingerpr
   const benchmark = sources[bcomFile];
   assert.equal(benchmark.url, "https://masterthesisdata2026.blob.core.windows.net/thesis-data/" + bcomFile);
   assert.equal(benchmark.sha256, "2fd7ceb9ba52baaf69e0b15c7a0f9cd712a057b0fcc465a26ca2b20660cb3f2c");
-  assert.equal(benchmark.variables[0].analysis, coverage.find(c => c.id === "table-d-6")?.route);
+  assert.equal(benchmark.variables[0].analysis, coverage.find(c => c.id === "table-d-5")?.route);
   assert.equal(datasets.length, 15);
   for (const d of datasets) {
     const raw = sources[d.file],

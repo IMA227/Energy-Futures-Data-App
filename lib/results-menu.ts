@@ -1,5 +1,5 @@
 import { datasets } from "./eda";
-import type { Coverage, Frame, Result } from "./types";
+import { exhibitTitle, type Coverage, type Frame, type Result } from "./types";
 import { figureViews } from "./research";
 
 export type Item = Pick<Result, "id" | "title" | "group">;
@@ -54,11 +54,11 @@ export const families: Record<string, Family> = {
 const layout: Record<string, { main: string[]; alternatives?: string[]; detail?: string[] }> = {
   eda: {
     main: datasets.map(d => "raw-" + d.id),
-    alternatives: ["figure-4-1", "figure-4-2", "figure-4-3", "figure-4-4", "figure-4-5", "seasonal-storage"],
+    alternatives: ["figure-4-1", "figure-dispersion", "figure-4-2", "figure-4-3", "figure-4-4", "seasonal-storage"],
   },
   "event-study": {
     main: ["event-paths", "event-estimates", "figure-5-1"],
-    detail: ["event-reference", "figure-3-1"],
+    detail: ["event-reference", "figure-framework"],
   },
   benchmarks: {
     main: ["figure-6-2", "pair-paths", "pair-estimates", "joint-contrasts", "common-three", "common-four"],
@@ -71,7 +71,7 @@ const layout: Record<string, { main: string[]; alternatives?: string[]; detail?:
   },
   robustness: {
     main: ["inference-comparison", "figure-6-5", "joint-projections", "figure-6-6", "roll-returns"],
-    alternatives: ["matching-references", "short-references", "influence-summary", "influence", "historical", "roll-prices", "table-d-6", "table-e-7"],
+    alternatives: ["matching-references", "short-references", "influence-summary", "influence", "historical", "roll-prices", "table-d-5", "table-e-7"],
     detail: ["diagnostics", "figure-e-1", "stationarity", "daily-vif", "daily-influence"],
   },
   "mean-forecasting": {
@@ -85,14 +85,14 @@ const layout: Record<string, { main: string[]; alternatives?: string[]; detail?:
 };
 
 const labels: Record<string, string> = {
-  "table-d-6": "BCOM for H1 and H2 · Table D.6",
+  "table-d-5": "BCOM for H1 and H2 · Table D.5",
   "table-e-7": "HDD timing on 135 common weeks · Table E.7",
   "raw-ttf": "Dutch TTF · Figure 2.1",
   "event-paths": "Daily and cumulative abnormal returns · Figure 6.1",
   "pair-paths": "Daily and cumulative market gaps · Figures 6.3 and 6.4",
   "figure-7-2": "Annual forecast accuracy · Figure 7.2",
   "generation-folds": "Validation schedule for both input sets",
-  "weekly-coefs": "Weekly physical adjustment and sample · Table B.1",
+  "weekly-coefs": "Weekly physical adjustment and sample · Additional app table",
   "diagnostics": "Residual and functional-form diagnostics",
   "figure-6-2": "TTF–Henry Hub daily and cumulative gaps · Figure 6.2",
   "figure-d-1": "Pre-event gaps and indexed prices · Figure D.1",
@@ -175,7 +175,7 @@ const presets: Record<string, string> = {
   "pair-direct-daily": "pair-paths",
   "pair-direct-cumulative": "pair-paths",
   "ttf-hh-horizon": "figure-6-2",
-  "table-b-1": "weekly-coefs",
+  "table-weekly-sample": "weekly-coefs",
   "matching": "matching-references",
   "welch-event": "inference-comparison",
   "weekly-specification-check": "diagnostics",
@@ -195,8 +195,7 @@ export function resultMenu(tab: string, items: Item[], exhibits: Coverage[]) {
   const results = new Map(items.map(item => [item.id, item]));
   const title = (id: string) => {
     const e = catalog.get(id);
-    if (e) return (e.number === "notation" ? "" : (e.kind === "table" ? "Table " : "Figure ") + e.number + " · ")
-      + e.caption.split(" — Panel A")[0];
+    if (e) return exhibitTitle(e, e.caption.split(" — Panel A")[0]);
     return sources.get(id)?.name ?? results.get(id)?.title ?? id;
   };
   const entry = (id: string) => ({

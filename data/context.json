@@ -114,7 +114,7 @@
     "notes": []
   },
   "table-2-1": {
-    "title": "Geographical settings and roles of the selected benchmarks",
+    "title": "Gas and oil benchmarks and their roles",
     "panels": [
       {
         "columns": [
@@ -199,11 +199,11 @@
       }
     ],
     "notes": [
-      "Note. For H5, G_j is the sum of the lag coefficients for indicator j. The one- and two-lag models use the same 147 consecutive post-invasion weeks. Appendix Table A.6 defines the physical increments."
+      "Note. For H5, G_j is the sum of the lag coefficients for indicator j. The one- and two-lag models use the same 147 consecutive post-invasion weeks. Appendix Table A.4 defines the physical increments, and Appendix Table B.1 reports their sample means."
     ]
   },
   "table-4-1": {
-    "title": "Futures data sources, underlying instruments and quotation units",
+    "title": "Futures contracts and data sources",
     "panels": [
       {
         "columns": [
@@ -280,7 +280,7 @@
     "notes": []
   },
   "table-5-2": {
-    "title": "HAC settings and covariance sensitivities",
+    "title": "HAC bandwidths by analysis",
     "panels": [
       {
         "columns": [
@@ -324,7 +324,7 @@
     ],
     "notes": []
   },
-  "table-a-4": {
+  "table-policy": {
     "title": "Policy chronology and original provisions",
     "panels": [
       {
@@ -359,7 +359,7 @@
     ],
     "notes": []
   },
-  "table-a-6": {
+  "table-a-4": {
     "title": "Physical variable construction and coefficient units",
     "panels": [
       {
@@ -404,7 +404,7 @@
     ],
     "notes": []
   },
-  "table-a-7": {
+  "table-a-5": {
     "title": "Questions, outcomes and identification in the selected literature",
     "panels": [
       {
@@ -508,7 +508,7 @@
     ],
     "notes": []
   },
-  "table-c-2": {
+  "table-diagnostics": {
     "title": "Diagnostic specifications and limits",
     "panels": [
       {
