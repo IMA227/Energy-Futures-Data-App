@@ -2,8 +2,6 @@
 
 [Open the app](https://energy-futures-data-app.vercel.app/) · [Visual guide](https://energy-futures-data-app.vercel.app/how-to) · [Thesis repository](https://github.com/IMA227/Master-Thesis)
 
-European gas futures rose sharply after Russia invaded Ukraine on 24 February 2022. How different was the response in the US? And does the answer change if you follow prices for six weeks instead of eight trading sessions?
-
 This app was developed as a companion to a master’s thesis in Data Analytics at Justus Liebig University Giessen. By 7 April, the gap between Dutch and US gas returns had reversed. In the app, you can follow that reversal day by day, choose a different benchmark and check the numbers behind each chart.
 
 ## A comparison to try
@@ -62,8 +60,8 @@ npm run manifests
 
 </details>
 
-## Thesis and licence
+## Thesis
 
 *The Russian Invasion of Ukraine and European Energy Futures Prices: Event-Study Evidence from Gas and Oil Markets, 2018–2024*
 
-The original application code and scripts are released under the [Apache License 2.0](LICENSE). The thesis, datasets, research outputs, screenshots and university logo are outside this licence. Third-party packages retain their own licences. See the [attribution notice](NOTICE).
+Third-party packages retain their own licences. See the [attribution notice](NOTICE).
