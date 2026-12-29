@@ -47,7 +47,7 @@ Open [localhost:3000](http://localhost:3000). For private Azure files, set `THES
 
 Run `npm test` and `npm run check` to test the app and check types. Use `npm run build` followed by `npm start` for a production build.
 
-The [source register](data/sources.json) identifies the original files. The [results catalogue](data/results.json) lists the saved outputs, and the [coverage register](data/coverage.json) links the thesis figures and tables to the app. See [verification notes](VERIFICATION.md) for checks against the manuscript.
+The [source register](data/sources.json) identifies the original files. The [results catalogue](data/results.json) lists the saved outputs, and the [coverage register](data/coverage.json) links the thesis figures and tables to the app.
 
 To refresh the manuscript catalogue, install [the Python dependencies](scripts/requirements-release.txt) and run
 
