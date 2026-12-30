@@ -56,6 +56,7 @@ export default function Plot({ frame, data, selection, reset, onView }: Props) {
     const times = weeklyNews ? dates.map(Date.parse) : [];
     const horizon = frame.id === "ttf-hh-horizon";
     const validationCounts = frame.id === "splits" && dim.type === "bar";
+    // Mark 24 February even when it falls between two weekly observations
     const invasion = dim.x === "EventTime" ? "0" : "2022-02-24";
     const markerInRange = weeklyNews
       ? dates[0] <= invasion && invasion <= dates[dates.length - 1]

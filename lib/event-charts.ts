@@ -4,7 +4,6 @@ import type { PlotData } from "./chart-data";
 import { prettify, type Frame } from "./types";
 
 type Renderer = NonNullable<CustomSeriesOption["renderItem"]>;
-// These are the theme-aware, single-grid options supplied by the shared plot.
 type Base = {
   xAxis: Record<string, unknown>;
   yAxis: Record<string, unknown>;
@@ -58,6 +57,7 @@ function timeline(frame: Frame, data: PlotData, base: Base) {
       coverage: row[idx("valid_n")] + " / " + row[idx("nominal_n")],
     };
   });
+  // Give the longer estimation period its own axis
   const panels = [
     points.filter(p => p.key === "Estimation"),
     points.filter(p => p.key !== "Estimation"),
@@ -278,8 +278,7 @@ function distribution(frame: Frame, data: PlotData, base: Base) {
 
 function bandwidth(frame: Frame, data: PlotData, base: Base) {
   const compare = frame.id === "inference-comparison";
-  // The method panel passes only the selected interval. Keep zero and the
-  // estimate stationary across bandwidth changes, expanding for wider releases.
+  // Keep the scale fixed across HAC bandwidths unless an interval needs more room
   const single = !compare && frame.rows.length === 1;
   const limits = single ? data.series.flatMap(s => s.values).filter((v): v is number => v !== null) : [];
   const isWelch = (q: number) => compare && data.categories[q] === "Welch";
@@ -424,6 +423,7 @@ function referencePaths(frame: Frame, data: PlotData, base: Base) {
         )
         .map((r) => [String(r[idx("EventTime")]), r]),
     );
+    // Shade the interval only between consecutive sessions with observed returns
     const pieces: number[][] = [];
     data.categories.slice(1).forEach((slot, j) => {
       const first = records.get(data.categories[j]),

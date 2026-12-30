@@ -34,6 +34,7 @@ export default function Exploration({
   };
   const base = useMemo(() => {
     if (!frame) return;
+    // Keep only complete Monday–Sunday weeks
     if (completeNewsWeeks) {
       const days = frame.columns.indexOf("queried_days");
       if (days < 0) return;
@@ -44,6 +45,7 @@ export default function Exploration({
         note: frame.note + " This view includes complete Monday–Sunday weeks. Each share uses the matching and eligible URL-day counts pooled across all seven days.",
       };
     }
+    // Calculate returns before applying the date filter
     return s.group === "Energy futures" ? marketFrame(frame, rep) : frame;
   }, [frame, completeNewsWeeks, s, rep]);
   const resolved = useMemo(() => {

@@ -23,7 +23,7 @@ type Range = {
   max: string;
 };
 
-/** Classify the actual observations. Some saved monthly profiles call their month column Date. */
+// Check the values because some monthly series use Date for the month number
 export function chartRange(frame: Frame): Range | null {
   const field = frame.chart?.x ?? frame.columns.find(c => ["Date", "date", "event_end"].includes(c));
   if (!field || frame.id === "ttf-hh-horizon") return null;

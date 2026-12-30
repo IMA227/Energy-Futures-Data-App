@@ -69,7 +69,7 @@ export type Result = {
   verifiedOn: string;
   blob: BlobRef;
 };
-// Keep the verified source keys for filtering and scoring. Translate them only for readers.
+// Use the original news codes for filtering and scoring
 const newsTerms: Record<string, string> = {
   NoNews: "No news",
   AllMediaNews: "With news",
@@ -91,7 +91,7 @@ export function newsLabel(value: string, frameId?: string): string {
 
 export const prettify = (s: string) => labels[s] ?? newsLabel(s).replaceAll("_", " ");
 
-/** Use the release-specific scale. The same field can have different units across outputs. */
+// Check the units for each result before labelling the column
 export function columnTitle(frame: Frame, key: string): string {
   const name = key === "compounded_percent" && frame.id === "roll-returns"
     ? "Compounded abnormal gain (TTF) or relative gain (pairs)"

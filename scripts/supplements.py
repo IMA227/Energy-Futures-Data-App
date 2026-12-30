@@ -25,6 +25,7 @@ def html_table(source):
     data=[];carry={}
     for tr in body:
         vals=[];pos=0
+        # Repeat a shared row label for each observation it covers
         def consume():
             nonlocal pos
             while pos in carry:
@@ -35,6 +36,7 @@ def html_table(source):
         for c in tr.xpath("./td|./th"):
             consume()
             val=" ".join(" ".join(c.itertext()).split())
+            # Skip tables where the notebook cut off rows or columns
             if val in ["...","…"]:return None
             if re.search(r"[A-Za-z]:[\\/]|(?:sig|token|key)=",val,re.I):return None
             n=int(c.get("rowspan",1))
@@ -67,6 +69,7 @@ def extend(nb,hist,add,raw):
     residuals=[current/"06_Daily_TTF_Regression"/"daily_main_residuals.csv",current/"07_Weekly_Adjustment_Model"/"weekly_main_residuals.csv"]
     acf=[]
     for p,label in zip(residuals,["Daily","Weekly"]):
+        # Use the longest uninterrupted run of residuals at each frequency
         runs=[];last=None
         for r in rows(p):
             if last is None or r["slot"]!=last+1:runs.append([])
@@ -81,6 +84,7 @@ def extend(nb,hist,add,raw):
         add("seasonal-"+key,"Pre-war monthly reference · "+key,"eda",eda/("seasonal_"+field+".csv"),"Date","mean",unit,note="Calendar-month reference over 2018–2021. Count is the number of available observations.",group="Physical seasonality")
     weekly_source=current/"07_Weekly_Adjustment_Model"/"weekly_model_data.csv"
     weeks=rows(weekly_source)
+    # Compare each week in 2022 with the same ISO week in 2018–2021
     reference=defaultdict(list)
     for r in weeks:
         if "2018"<=r["Date"][:4]<="2021" and r["StorageFill"] is not None:reference[r["ISOWeek"]].append(r["StorageFill"])
@@ -102,6 +106,7 @@ def extend(nb,hist,add,raw):
     for pair in ["TTF_HenryHub","TTF_NBP","TTF_JKM","Brent_WTI"]:
         p=base/"04_Benchmark_Comparisons"/(pair+"_paths.csv");prepaths.append(p)
         records=[r for r in rows(p) if -30<=r["EventTime"]<=-1]
+        # Index each pair to the first date with both closes
         ref=next(r for r in records if r["Close_target"] is not None and r["Close_benchmark"] is not None)
         for r in records:
             def index(key):return None if r[key] is None else 100*r[key]/ref[key]
@@ -118,6 +123,7 @@ def extend(nb,hist,add,raw):
         p=current/"11_Forecast_Uncertainty"/(name+".csv")
         if name=="paired_daily_scores":
             scores_by_day=rows(p)
+            # Convert the target to log percentage points to match the interval scores
             for record in scores_by_day: record["Target"]*=100
             values=[k for k in scores_by_day[0] if k not in ("Date","OriginDate","FeatureDate","SessionSlot")]
             add(SLUG(name),"Paired daily interval scores","quantile-forecasting",p,unit=LOG,source_rows=scores_by_day,units=dict.fromkeys(values,LOG),group="Forecast inference",note="The realised return, interval bounds, widths, miss distances and score differences are all in log percentage points.")
@@ -128,7 +134,7 @@ def extend(nb,hist,add,raw):
     for model in sorted({str(r.get("model")) for r in full}):
         rr=[r for r in full if str(r.get("model"))==model]
         add("grid-"+SLUG(model),"Validation grid · "+model,"quantile-forecasting" if model=="QRF" else "mean-forecasting",grid,source_rows=rr,facet=[k for k in ["variant","month"] if k in rr[0]],group="Tuning and selection")
-    # Archived EDA displays use provider rows; they predate the final event-study interval audit.
+    # Read the original EDA tables based on consecutive provider rows
     edadir=nb.parents[2]/"EDA"/"Master_Thesis_EDA_Notebooks"
     codes=["ttf","henryhub","nbp","jkm","brent","wti","storage","lng","hdd","wind","hydro","hdd-anomaly"]
     fields=["Close"]*6+["storage_fill_pct","sendOut_gwh_day","HDD_Europe_PopWeighted","Wind_Main_GWh","Hydro_Main_B11_GWh","HDD_Anomaly"]
@@ -144,6 +150,7 @@ def extend(nb,hist,add,raw):
         for record in rows(source):
             a=record.get(fields[i])
             if isinstance(a,(int,float)):byyear[record["Date"][:4]].append(a)
+        # Check all seven annual means before using the saved tables
         checkkey="Mean_Close" if i<6 else "Mean"
         agrees=bool(annual) and all(y in byyear and any(str(r.get("Index"))==y and r.get(checkkey) is not None and abs(mean(byyear[y])-float(r[checkkey]))<.00001 for r in annual) for y in [str(y) for y in range(2018,2025)])
         audit.append({"dataset":code,"archivedNotebook":path.name,"sha256":hashlib.sha256(path.read_bytes()).hexdigest(),"annualMeansMatchFinalSeries":agrees,"declaredAnnualMeanColumn":checkkey})
@@ -180,6 +187,7 @@ def extend(nb,hist,add,raw):
     archive=next(edadir.glob("13*.zip"))
     with zipfile.ZipFile(archive) as z:
         inputs={Path(p).name:p for p in z.namelist() if p.startswith("data/") and Path(p).name in NEWS_FILES}
+        # Check both the daily and weekly news files against the Azure copies
         aligned=inputs.keys()==NEWS_FILES and all(hashlib.sha256(z.read(p)).hexdigest()==raw[name]["sha256"] for name,p in inputs.items())
         if aligned:
             for name in z.namelist():

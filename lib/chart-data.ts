@@ -15,7 +15,6 @@ export type PlotData = {
 };
 const markets = ["TTF", "HenryHub", "NBP", "JKM", "Brent", "WTI"];
 
-// Keep every observation when several model specifications share an x coordinate.
 export function chartData(frame: Frame, rows: Row[]): PlotData | null {
   const c = frame.chart;
   if (!c) return null;
@@ -32,6 +31,7 @@ export function chartData(frame: Frame, rows: Row[]): PlotData | null {
   const signature = (r: Row) =>
     JSON.stringify([category(r), ...dimensions.map((k) => r[at(k)])]);
   const identifiers = rows.map(signature);
+  // Separate model specifications that share the same point on the x-axis
   if (new Set(identifiers).size < rows.length) {
     for (const key of frame.filters ?? []) {
       if (
@@ -93,9 +93,9 @@ export function chartData(frame: Frame, rows: Row[]): PlotData | null {
   return { categories, series: Array.from(grouped.values()), rowKeys };
 }
 
-/** Match the chart's zoom window to the observations exported by DataView. */
 export function zoomedCategories(frame: Frame, dates: string[], start: number, end: number): string[] {
   if (!dates.length) return [];
+  // Use elapsed calendar time to match the residual plot
   if (frame.id === "residuals") {
     const first = Date.parse(dates[0]);
     const span = Date.parse(dates[dates.length - 1]) - first;
@@ -126,6 +126,7 @@ export function visibleObservations(
     const keys = plot.rowKeys[i];
     if (keys.every((k) => off.has(k))) return [];
     if (!keys.some((k) => off.has(k))) return [row];
+    // Keep the row and blank out only the hidden series
     const visible = [...row];
     keys.forEach((key, j) => {
       if (off.has(key)) visible[measures[j]] = null;

@@ -1,6 +1,6 @@
 import type { Frame } from "./types";
 
-/** Join the displayed daily observations to the verified event-horizon ledger. */
+// Match cumulative gaps by date and leave them blank before the invasion
 export function dailyBenchmarkPanel(daily: Frame, horizon: Frame): Frame {
   const pair = daily.columns.indexOf("pair");
   const date = daily.columns.indexOf("Date");

@@ -11,8 +11,7 @@ const baselines: Record<string, string[]> = {
   "weekly-coefs": ["weekly_main", "weekly_HAC4", "weekly_common_one_lag"],
 };
 
-/** Collapse only numerically identical estimates. A future release with a
- * different sample, coefficient, unit or inference retains its own option. */
+// Group duplicate baselines only if the full regression results agree
 export function groupBaselineModels(frame: Frame): Frame {
   const group = baselines[frame.id ?? ""];
   if (!group) return frame;
@@ -36,7 +35,7 @@ export function groupBaselineModels(frame: Frame): Frame {
   };
 }
 
-/** Retain both source digests and all fields in the combined detail download. */
+// Keep both source checksums when combining the daily and weekly tests
 export function functionalFormTests(daily: Frame, weekly: Frame): Frame {
   const columns = [...new Set([...daily.columns, ...weekly.columns])];
   return {

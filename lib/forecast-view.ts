@@ -32,6 +32,7 @@ export function forecastView(
   raw: boolean,
 ): Frame {
   if (!source.chart) return source;
+  // Show the original quantile fits so crossings are visible
   if (raw && rawQuantiles.every((name) => source.columns.includes(name))) {
     return {
       ...source,

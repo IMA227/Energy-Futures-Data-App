@@ -1,6 +1,6 @@
 export const bcomFile = "BCOM_Bloomberg_Commodity_Index_Daily_2018_2024.csv";
 
-// The app preserves the original exploratory outputs. The thesis groups the work by topic.
+// Link each archived series to the thesis notebooks that cover it
 export function relatedEdaNotebooks(dataset: string) {
   return dataset === "news"
     ? ["02 EDAs/03 Conflict news.ipynb"]

@@ -40,6 +40,7 @@ export default async function Analysis({
   if (destination) redirect(destination);
   const figures = coverage.filter((x) => x.tab === tab);
   const panel = Number(sp.panel);
+  // Count panels from one in shared links and from zero in the app
   const initialPanel = Number.isInteger(panel) && panel > 0 ? panel - 1 : 0;
   const items = results
     .filter((x) => x.tab === tab && x.id !== "headlines")

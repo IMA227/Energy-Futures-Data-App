@@ -36,6 +36,7 @@ function h5Options(frame: Frame, data: PlotData, base: ChartBase): EChartsCoreOp
     const colour = base.series[j]?.itemStyle?.color ?? "#168e91";
     const values = (s.observations ?? []).flatMap((row, i) => {
       if (!row) return [];
+      // Label each indicator with the sign predicted by H5
       const direction = Number(row[index("expected_sign")]) > 0 ? "+" : "−";
       sign.set(data.categories[i], direction);
       return [[row[index("sum_coefficients")], i, row[index("CI_low")], row[index("CI_high")],
@@ -100,6 +101,7 @@ function h5Options(frame: Frame, data: PlotData, base: ChartBase): EChartsCoreOp
 }
 
 function residualOptions(data: PlotData, base: ChartBase): EChartsCoreOption {
+  // Plot daily and weekly residuals on the same calendar
   const dates = data.categories.map((value) => Date.parse(value));
   return {
     ...base, useUTC: true,

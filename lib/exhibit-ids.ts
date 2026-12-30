@@ -6,7 +6,7 @@ export function canonicalResultId(id: string): string {
   return aliases.get(id) ?? id;
 }
 
-// Preserve panel selections and any other query parameters on bookmarked links.
+// Keep the selected panel and filters when opening an old link
 export function legacyDestination(tab: string, params: Record<string, string | string[] | undefined>) {
   const { result } = params;
   if (typeof result !== "string" || !aliases.has(result)) return null;

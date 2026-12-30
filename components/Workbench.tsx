@@ -56,6 +56,7 @@ export default function Workbench({
   const section = menu.groups.find(g => g.entries.some(e => e.id === parent))!;
   const choices = section.name === "Main findings" && chartChoices[tab];
   const hypotheses = tabs.find(t => t.id === tab)?.hypotheses ?? [];
+  // Remember the last selection in each results section
   const last = useRef(new Map<string, typeof active>());
   function choose(key: string, index = 0, selection = "") {
     last.current.set(section.name, active);

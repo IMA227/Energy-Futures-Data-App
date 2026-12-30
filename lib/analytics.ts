@@ -19,6 +19,7 @@ export function marketFrame(input: Frame, representation: string): Frame {
   const date = input.columns.indexOf("Date"),
     level = input.columns.indexOf("Value"),
     ends = input.columns.indexOf("Interval eligible");
+  // Use 10 January 2022 as the base date for all six markets
   const base = input.rows.find((r) => r[date] === "2022-01-10")?.[level];
   const history: (number | null)[] = [];
   const rows = input.rows.map((r, i) => {
@@ -28,6 +29,7 @@ export function marketFrame(input: Frame, representation: string): Frame {
       r[ends] === "Yes" && isNum(prev) && isNum(p) && p > 0 && prev > 0;
     const log = valid ? 100 * Math.log(p / prev) : null;
     history.push(log);
+    // Take the last 20 sessions before dropping missing returns
     const recent = history.slice(-20).filter(isNum);
     const vals: Record<string, Cell> = {
       Level: p,
@@ -152,6 +154,7 @@ export function summaryFrame(
       "observations",
     );
   }
+  // Pool the same month across years for the seasonal means
   const groups = new Map<string, (number | null)[]>();
   for (const r of selected) {
     const d = String(r[date]),

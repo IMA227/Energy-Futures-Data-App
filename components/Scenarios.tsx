@@ -240,6 +240,7 @@ function Educational({ tab }: { tab: string }) {
       ys = ["Return"];
     }
     if (tab === "mean-forecasting") {
+      // Compare the three forecast rules on the same standardised input
       const calculate = (x: number) =>
         rule === "OLS"
           ? 1.5 * x
@@ -414,6 +415,7 @@ function Fitted({
   };
   if (!frame) return <Notice error={error} retry={retry} />;
   const col = (s: string) => frame.columns.indexOf(s);
+  // Use the saved estimates for the chosen reference period or regression
   const base = frame.rows.filter((r) =>
     hac
       ? r[col("estimation")] === ref

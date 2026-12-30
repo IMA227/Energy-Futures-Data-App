@@ -85,7 +85,7 @@ export default function ForecastPanels({
     );
     const min = Math.min(0, ...values),
       max = Math.max(0, ...values);
-    // One scale across models, as in Figure 7.2.
+    // Use the same scale for all three forecast models
     const span = max - min || 1;
     const minScale = min < 0 ? min - span * 0.05 : 0;
     const maxScale = max + span * 0.05;
@@ -95,6 +95,7 @@ export default function ForecastPanels({
       const colour = css.getPropertyValue("--muted").trim();
       const ink = css.getPropertyValue("--ink").trim();
       const border = css.getPropertyValue("--line").trim();
+      // Stack the panels at the same width as in ForecastPanels.module.css
       const stack = chart.getWidth() < 760;
       const width = chart.getWidth(),
         height = chart.getHeight();
@@ -225,6 +226,7 @@ export default function ForecastPanels({
       const { selected } = event as unknown as {
         selected: Record<string, boolean>;
       };
+      // Apply the news selection to every model panel
       hidden = [...groups]
         .filter(([, g]) => selected[prettify(g.variant)] === false)
         .map(([name]) => name);

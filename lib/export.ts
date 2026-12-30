@@ -12,6 +12,7 @@ function save(blob: Blob, name: string) {
 }
 export function csvCell(v: Cell) {
   if (v === null) return "";
+  // Escape formula prefixes in text without changing negative numbers
   const s =
     typeof v === "string" && /^\s*[=+\-@\t\r]/.test(v) ? "'" + v : String(v);
   return '"' + s.replaceAll('"', '""') + '"';
@@ -68,6 +69,7 @@ export async function createDownload(
     metadata.compounded_percent = columnTitle(frame, "compounded_percent");
   if (frame.sha256) metadata["SHA-256"] = frame.sha256;
   if (frame.verifiedOn) metadata["Verification date"] = frame.verifiedOn;
+  // Repeat the source and units on each CSV row
   if (format === "csv") {
     const meta = Object.entries(metadata);
     const title = [...columns, ...meta.map(([k]) => "metadata." + k)];

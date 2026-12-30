@@ -21,7 +21,7 @@ def inference_rows(records, estimate="estimate_log_pp"):
     for source in records:
         row = dict(source)
         if "CAR" in row:
-            row.pop("CAR")  # The source supplies the same CAR separately in log pp.
+            row.pop("CAR")  # Drop the decimal copy and keep CAR_log_pp
         for field, label in scaled.items():
             if field not in row:
                 continue
@@ -72,6 +72,7 @@ def event_estimates(add, rows, base, nb):
     for r in contrasts:
         h, ref = r["hypothesis"],r["estimation"]
         if h in {"H3", "H4"}:
+            # Match H3 by reference period and H4 by hypothesis alone
             match = next(b for (bh,br),b in bounds.items() if bh==h and (h=="H4" or br==ref))
             if not math.isclose(match["contrast_log_pp"],r["estimate_log_pp"],abs_tol=1e-8):
                 raise ValueError("Joint estimates differ across the evidence and projection archives")
@@ -108,6 +109,7 @@ def event_figures(add, rows, base, hist):
     bench=base/"04_Benchmark_Comparisons"
     cal_file=event/"event_window_calendar.csv"
     ref_file=event/"estimation_window_baselines.csv"
+    # Compare the planned sessions with the eligible returns in each window
     calendar=[]
     for r in rows(ref_file):
         calendar.append(dict(market=r["market"],estimation=r["estimation"],window="Estimation",
@@ -153,6 +155,7 @@ def event_figures(add, rows, base, hist):
     ]:
         add(key,title,"benchmarks",pair_files,"EventTime",x,LOG,["pair"],series="pair",source_rows=source,
             default={"pair":"TTF_HenryHub"},note="Returns use identical start and end dates in both markets. Session 0 is the invasion date.")
+    # Leave gaps where the two markets have no matched return
     pre_files=[base/"05_Supporting_DiD"/f"{p}_pretrend_sample.csv" for p in PAIRS]
     pre=[]
     for p,sample,file in zip(PAIRS,pre_files,pair_files):
@@ -172,6 +175,7 @@ def event_figures(add, rows, base, hist):
 def histogram(add, rows, hist):
     file=hist/"historical_windows.csv"
     summary=hist/"historical_summary.csv"
+    # Compare absolute values so both tails count towards the total
     events={r["hypothesis"]:abs(r["normalised_statistic"]) for r in rows(summary)}
     eligible=[r for r in rows(file) if r["normalised_status"]=="eligible"]
     width=0.4

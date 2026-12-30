@@ -59,6 +59,7 @@ function worksheet(bytes: Uint8Array, sheet: string): Record<string, string>[] {
   return list<XmlNode>(data.row).flatMap((row, i) => {
     const record: Record<string, string> = {};
     for (const c of list<XmlNode>(row.c as XmlNode[])) {
+      // Use the cell address so empty cells do not shift the columns
       const col = String(c["@_r"]).replace(/\d/g, "");
       const val =
         c["@_t"] === "s"
@@ -150,6 +151,7 @@ const cache = new Map<
   { expires: number; promise: Promise<Record<string, string>[]> }
 >();
 function records(spec: SourceSpec, ref: Source) {
+  // Share a worksheet across series from the same file
   const key = ref.sha256 + "/" + (spec.sheet ?? "csv");
   const hit = cache.get(key);
   if (hit && hit.expires > Date.now()) return hit.promise;
@@ -200,6 +202,7 @@ export async function rawFrame(id: string): Promise<Frame> {
       const v = value(r[s.field]),
         quality = extra.map((k) => value(r[k]));
       if (!market) return [d, v, ...quality];
+      // Allow Friday to Monday and any gaps confirmed by the market calendar
       const gap = (Date.parse(d) - Date.parse(previous)) / 86400000;
       const connected =
         gap === 1 ||

@@ -40,7 +40,7 @@ test("only exactly equivalent OLS models share a selector entry and all aliases 
     assert.deepEqual(grouped.rows, raw.rows.filter(r => r[model] !== hac && r[model] !== common));
     for (const alias of [main, hac, common]) assert.ok(grouped.source.includes(alias));
 
-    // Future revisions must keep a separate choice if even one limit changes.
+    // Keep the model separate if one confidence limit is missing
     const revision = structuredClone(raw);
     const first = revision.rows.find(r => r[model] === hac)!;
     first[revision.columns.indexOf("CI_high")] = null;

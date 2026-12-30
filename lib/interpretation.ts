@@ -35,7 +35,7 @@ function bounds(points: Point[]) {
   return { low, high };
 }
 
-// Use the unsorted chart selection. Missing or hidden values must never become zero.
+// Skip missing values and hidden series when summarising the chart
 function selection(frame: Frame, rows: Row[]) {
   const columns = new Map(frame.columns.map((k, i) => [k, i]));
   const get = (row: Row, key: string) => row[columns.get(key) ?? -1];
@@ -67,7 +67,7 @@ function selection(frame: Frame, rows: Row[]) {
 }
 type Selection = ReturnType<typeof selection>;
 
-// Use manuscript precision when two-decimal labels would conceal small score differences.
+// Keep small forecast score differences visible after rounding
 const forecastNumber = (n: number) => n !== 0 && Math.abs(n) < 0.00005
   ? fmt(n) : n.toFixed(4).replace(/^-/, "−");
 
@@ -84,7 +84,7 @@ function forecastPath(s: Selection): string | null {
     }
   }
   if (!target.length) return null;
-  // A text search can leave distinct dates from different models or input sets.
+  // Check for a mix of models or inputs even when the dates are unique
   const groups = new Set(rows.map(r => JSON.stringify(["model", "variant", "generation_inputs"].map(k => get(r, k)))));
   const n = dates(target);
   if (groups.size > 1 || n !== target.length) {
@@ -110,7 +110,7 @@ function forecast(s: Selection, key: string): string | null {
   const { get, text, points, spec } = s;
   if (/^(mean|quantile)-path-/.test(s.id)) return forecastPath(s);
   if (!["coverage", "coverage_pct", "mean_width", "interval_score", "RMSE", "MAE", "OOS_R2", "pinball_loss"].includes(key)) return null;
-  // Both input sets carry the same benchmark. Count that result once per period.
+  // Count each shared benchmark once per period
   const benchmarks = new Set<string>();
   const values = points(key).filter(({ row, value }) => {
     if (!get(row, "version") || (get(row, "variant") !== "Common" && get(row, "model") !== "Historical")) return true;
@@ -236,7 +236,7 @@ function intervals(s: Selection) {
   if (["inference-comparison", "hac-h1", "hac-h2", "joint-projections"].includes(id)) {
     const key = id === "joint-projections" ? "contrast_log_pp" : "estimate_log_pp";
     const name = distinct("hypothesis").join(" and ") || id.slice(-2).toUpperCase();
-    // Never combine the point for one reference with the limits for another.
+    // Pair each estimate with the limits from the same row
     const estimates = s.points(key).filter(p => !ranges.length || ranges.includes(p.row));
     const numbers = [...new Set(estimates.map(p => fmt(p.value)))];
     const kind = id === "joint-projections" ? "projection " : "";
@@ -489,7 +489,7 @@ function table(s: Selection) {
     if (flags.length) return `Cook’s distance flagged ${flags.filter(r => get(r, "large_Cooks_flag") === "True").length} of ${flags.length} selected observations for review.`;
   }
   if (id === "daily-vif" || id === "weekly-vif") {
-    // Tables 7.2, E.1 and E.3 exclude the fitted constant from the diagnostic.
+    // Exclude the intercept from the VIF comparison
     const slopes = points("VIF").filter(p => get(p.row, "term") !== "const");
     if (!slopes.length) return "The thesis excludes the intercept from the VIF comparison.";
     const { low, high } = bounds(slopes);
@@ -543,7 +543,7 @@ function table(s: Selection) {
     return format(low.value) === format(high.value) ? `${name} was ${format(low.value)} in the selection.`
       : `${name} ranged from ${format(low.value)} to ${format(high.value)} across the selected rows.`;
   }
-  // Text-only reference material has no common outcome to calculate.
+  // Use the reported finding when a single row is selected
   const finding = frame.columns.find(c => /^(main finding|result|annual result|interpretation)$/i.test(c));
   if (finding && rows.length === 1) return text(rows[0], finding) || null;
   return null;

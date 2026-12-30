@@ -50,7 +50,6 @@ export const families: Record<string, Family> = {
   },
 };
 
-// Menu entries are independent of release IDs. Old links still open their specific panel or sample.
 const layout: Record<string, { main: string[]; alternatives?: string[]; detail?: string[] }> = {
   eda: {
     main: datasets.map(d => "raw-" + d.id),
@@ -208,6 +207,7 @@ export function resultMenu(tab: string, items: Item[], exhibits: Coverage[]) {
     { name: tab === "eda" ? "Comparisons" : "Alternatives", entries: (section.alternatives ?? []).map(entry) },
     { name: "Technical details", entries: [...(section.detail ?? []).map(entry), ...tables.map(t => entry(t.id))] },
   ].filter(g => g.entries.length);
+  // Map saved links back to the right menu entry and figure panel
   const routes = new Map<string, { parent: string; panel: number }>();
   for (const { entries } of groups) for (const { id } of entries) {
     routes.set(id, { parent: id, panel: 0 });

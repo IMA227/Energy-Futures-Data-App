@@ -76,7 +76,7 @@ test("the catalogue matches the final PDF and separates additional app exhibits"
     assert.deepEqual(c.origin, { latexLabel: null, pdfPage: null }, c.id);
     assert.equal(c.source, "Additional app " + c.kind, c.id);
   }
-  // Physical PDF pages from the lists of figures and tables, in order within each chapter.
+  // Check the physical PDF pages in the order of the figure and table lists
   const pages = {
     figure: {
       2: [15], 4: [30, 31, 32, 34], 5: [36], 6: [50, 51, 52, 54, 57, 58],

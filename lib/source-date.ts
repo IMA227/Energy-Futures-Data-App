@@ -1,4 +1,3 @@
-/** Normalise the three date representations used in the pinned source files. */
 export function sourceDate(input: string): string {
   const s = input.trim();
   if (/^\d{4}-\d{2}-\d{2}(?:$|[T ])/.test(s)) return s.slice(0, 10);
@@ -10,6 +9,7 @@ export function sourceDate(input: string): string {
     if (new Date(iso + "T00:00:00Z").toISOString().slice(0, 10) === iso)
       return iso;
   }
+  // Convert Excel day numbers to calendar dates in UTC
   if (/^\d+(?:\.\d+)?$/.test(s))
     return new Date(Date.UTC(1899, 11, 30) + Math.round(Number(s)) * 86400000)
       .toISOString()

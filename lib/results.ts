@@ -22,6 +22,7 @@ const contexts: Record<string, Printed> = contextFile;
 async function payload<Obj>(ref: BlobRef): Promise<Obj> {
   if (!/^[a-z0-9-]+-[a-f0-9]{16}\.json\.gz$/.test(ref.file))
     throw new Error("Invalid release path");
+  // Check the uncompressed JSON against the saved size and checksum
   const raw = gunzipSync(
     await readFile(path.join(process.cwd(), "data", "releases", ref.file)),
     { maxOutputLength: Math.max(ref.bytes, 1) },
@@ -33,7 +34,7 @@ async function payload<Obj>(ref: BlobRef): Promise<Obj> {
     throw new Error("Release integrity check failed");
   return JSON.parse(raw.toString("utf8")) as Obj;
 }
-// Keep the verified release intact. The app and its downloads share these notes.
+// Remove table references from the notes shown in the app and downloads
 function displayNote(note: string) {
   return note
     .replace(" to compare with the log percentage points in Table D.1, Panel B", " to express them in log percentage points")

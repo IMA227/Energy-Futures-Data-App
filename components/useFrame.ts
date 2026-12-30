@@ -36,6 +36,7 @@ export function useFrame(id: string | null, panel = 0) {
       });
     return () => ctrl.abort();
   }, [id, panel, key]);
+  // Hide the previous panel while the new request is pending
   return {
     frame: result.key === key ? result.frame : undefined,
     error: result.key === key ? result.error : undefined,

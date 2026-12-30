@@ -53,6 +53,7 @@ def series_list(value):
 def build(nb,hist,verification):
     release_dir=META/"releases"
     results=[]
+    # Use the CME calendar for event returns and revised HDD for regressions
     old=nb/RUNS["event"]
     new=nb/RUNS["revised"]
     prep=new/"01_Data_Preparation"; eda=new/"02_Descriptive_Analysis"
@@ -68,6 +69,7 @@ def build(nb,hist,verification):
             data=forecast_rows(data)
         if transform is not None: data=transform(data)
         if not data:raise ValueError("Empty result "+key)
+        # Check the chart and filter columns after converting the data
         fields=list(dict.fromkeys(k for row in data for k in row))
         ys=series_list(ys)
         for k in [x,series,facet_by,*ys,*facet,*(units or {})]:
@@ -94,9 +96,9 @@ def build(nb,hist,verification):
     def pivot_label(data):
         for row in data:row["Specification"]=str(row["model"])+" · "+str(row["variant"])
         return data
-    # The published SHA values apply to the decoded complete workbook or CSV.
+    # Check the checksum of each complete workbook or CSV
     manifest=json.loads((nb/"source_manifest.json").read_text(encoding="utf-8-sig"))
-    # The benchmark was added after the original notebook release.
+    # Add BCOM if it is missing from the original list of sources
     bcom="BCOM_Bloomberg_Commodity_Index_Daily_2018_2024.csv"
     if bcom not in manifest:
         manifest[bcom]=json.loads((META/"sources.json").read_text(encoding="utf-8"))[bcom]
@@ -111,12 +113,12 @@ def build(nb,hist,verification):
         if live.get(name)!=(sha,True):raise ValueError("Unverified raw source "+name)
         raw[name]={"url":obj["url"].split("?")[0],"sha256":sha,"verifiedOn":obj.get("verifiedOn", DATE) if name==bcom else DATE,"observationPeriod":"2018–2024"}
     save(META/"sources.json",raw)
-    # Documented closure schedule is a methodological rule, not a series of prices.
+    # Keep both return dates for intervals spanning market closures
     closures=[{"market":r["Market"],"end":r["Date"],"start":r["PreviousDate"],"evidence":r["Source"]} for r in rows(nb/"calendar_closure_review.csv") if r["Approved"]=="True"]
     save(META/"calendar.json",closures)
     add("indexed","Indexed futures around the invasion","eda",eda/"indexed_prices.csv","Date",MARKETS,"10 Jan 2022 = 100",note="All six contracts use the same positive closing-price reference. Date alignment does not equalise delivery months or closing times.",transform=lambda d:[r for r in d if "2021-12-01"<=r["Date"]<="2022-06-30"])
     add("dispersion","Rolling dispersion across gas markets","eda",eda/"rolling_volatility.csv","Date","rolling_sd_20",LOG,series="market",note="Sample standard deviation over 20 source sessions with at least 15 eligible log returns. Unannualised.",transform=lambda d:scale(["rolling_sd_20"])([r for r in d if r["market"] in ["TTF","HenryHub","NBP"]]))
-    # Event paths preserve every source slot and both published reference periods.
+    # Keep the same trading sessions under both reference periods
     eps=[]; event_data=[]
     for m in MARKETS:
         for suff,ref in [("","Original"),("_long_396","Longer")]:
@@ -134,6 +136,7 @@ def build(nb,hist,verification):
     add("event-reference","Estimation-period means","event-study",ev/"estimation_window_baselines.csv",
         units={"normal_mean":DEC, "historical_mean_log_pp":LOG},
         note="The same normal return is shown in decimal log units and in log percentage points per eligible interval.")
+    # Keep daily gaps before the invasion and cumulate from session zero
     pathfiles=[]; pairrows=[]
     for pair in ["TTF_HenryHub","TTF_NBP","TTF_JKM","Brent_WTI"]:
         centred=bench/(pair+"_centred_paths_estimation_window_comparison.csv")
@@ -171,6 +174,7 @@ def build(nb,hist,verification):
         else:paths=[p for p in paths if p.name.startswith(ident+"_")]
         paths=[p for p in paths if "HAC_SE" in rows(p)[0] and "term" in rows(p)[0]]
         if ident=="weekly":
+            # Include the weekly model with current HDD and lagged controls
             paths.append(META/"review-inputs"/"weekly_current_HDD_only_coefficients.csv")
         add(ident+"-coefs",name+" coefficients","ols",paths,"term",["coefficient","CI_low","CI_high"],"log pp per indicated increment",["model"],chart="bar",default={"model":ident+"_main" if ident!="news-models" else "DAll"},transform=coefficient_records,
             verified_on="2026-12-27" if ident=="weekly" else DATE,
@@ -197,6 +201,7 @@ def build(nb,hist,verification):
         yy=["Target","prediction","historical_mean"] if group=="mean" else ["Target","q10","q50","q90"]
         omitted=gen/"omit_generation"/(group+"_forecasts.csv")
         with_inputs=forecast_rows(rows(f)); without_inputs=forecast_rows(rows(omitted))
+        # Check the target return on each date with and without wind and hydropower
         targets={r["Date"]:r["Target"] for r in with_inputs}
         assert all(r["Date"] in targets and abs(targets[r["Date"]]-r["Target"])<1e-12 for r in without_inputs)
         data=[dict(r,generation_inputs=variant,year=r["Date"][:4]) for variant,rr in [("Included",with_inputs),("Excluded",without_inputs)] for r in rr]
@@ -215,6 +220,7 @@ def build(nb,hist,verification):
                 measures.extend(["Raw 10th percentile","Raw median","Raw 90th percentile"])
                 filters.append("Raw quantiles crossed")
                 title="Linear quantile forecasts before and after ordering"
+                # Count crossings separately for forecasts with and without news
                 base=[r for r in selected if r["generation_inputs"]=="Included"]
                 crossings=[r for r in base if r["Raw quantiles crossed"]=="Yes"]
                 breakdown=", ".join(f"{sum(r['variant']==variant for r in crossings)} {label}"

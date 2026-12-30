@@ -2,7 +2,7 @@ import { prettify, type Frame } from "./types";
 
 export function validationFrame(source: Frame, month: string, quantile = false): Frame {
   const at = (key: string) => source.columns.indexOf(key);
-  // The same calendar is stored once per news specification.
+  // Use one copy of the folds shared by both news specifications
   const rows = source.rows.filter(r => r[at("month")] === month && r[at("variant")] === "NoNews");
   const labels: Record<string, string> = {
     month: "Tuning month", fold: "Fold", training_n: "Training targets",
@@ -68,7 +68,7 @@ export function forecastOptions(id: string) {
     initial: (id === pair?.[1] ? "both" : "baseline") as Comparison,
     source(view: Comparison) {
       if (pair) return view === "baseline" ? pair[0] : pair[1];
-      // This archive has both benchmark series on the same dates.
+      // Read both benchmarks from the zero-return file
       if (id === "mean-path-historicalmean") return "mean-path-zeroreturn";
       return id;
     },
@@ -82,7 +82,7 @@ const sensitivityTitles: Record<string, string> = {
   "generation-interval-comparison": "Paired interval-score improvements",
 };
 
-/** Select complete, published rows. Preserve the active archive and its checksum for exports. */
+// Keep the source and checksum of the selected forecast file for downloads
 export function forecastDisplay(source: Frame, view: Comparison): Frame {
   const { id, columns, rows, chart } = source;
   if (!id || !chart) return source;
@@ -113,7 +113,7 @@ export function forecastDisplay(source: Frame, view: Comparison): Frame {
     chart: {
       ...chart,
       series: compare ? "version" : null,
-      // Show a single metric for a direct comparison. The others remain selectable.
+      // Keep the confidence limits with the paired score differences
       ys: paired ? chart.ys : [chart.ys[0]],
     },
     note: paired

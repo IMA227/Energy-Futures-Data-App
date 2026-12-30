@@ -26,7 +26,7 @@ export async function GET(
         { error: "This result is unavailable." },
         { status: 404 },
       );
-    // Older clients use the requested frame ID to format their table cells.
+    // Return the original ID so older clients can format the table cells
     if (requested !== id && data.id === id) data.id = requested;
     return NextResponse.json(data, {
       headers: {

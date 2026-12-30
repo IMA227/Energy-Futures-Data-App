@@ -203,6 +203,7 @@ export default function DataView({
     () => visibleObservations(frame, filtered, plot, zoom, hidden),
     [frame, filtered, plot, zoom, hidden],
   );
+  // Summarise the visible observations before sorting the table
   const interpretation = useMemo(
     () => showInterpretation ? interpretSelection(frame, visible) : null,
     [frame, visible, showInterpretation],
@@ -240,6 +241,7 @@ export default function DataView({
     setBusy(format);
     setError("");
     try {
+      // Export all selected rows before rounding for display
       const dest = { ...frame, columns: visibleCols.map(({ name }) => name) };
       const data = shown.map((row) => visibleCols.map(({ i }) => row[i]));
       await exportRows(

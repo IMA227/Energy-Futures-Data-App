@@ -17,7 +17,7 @@ const previews = new Set([
   "Final twelve monthly observations",
 ]);
 
-// Each reduced annual table is a column subset of the full seven-year table.
+// Skip annual tables that repeat columns from the full table
 export const annualSubsets: Record<string, string> = {
   "nb-lng-19-0": "nb-lng-10-0",
   "nb-hdd-17-0": "nb-hdd-10-0",

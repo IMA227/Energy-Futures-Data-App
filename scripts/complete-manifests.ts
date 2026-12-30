@@ -67,6 +67,7 @@ const ids = new Set([
   ...datasets.map((x) => "raw-" + x.id),
   "method",
 ]);
+// Match each figure to the results or source series used to plot it
 const augmented = catalog.map((c) => {
   const views = c.kind === "figure" ? figures[c.view] : [c.id];
   if (!views?.length || (c.kind === "figure" && views.some((k) => !ids.has(k))))
@@ -110,6 +111,7 @@ const augmented = catalog.map((c) => {
 });
 save("coverage.json", augmented);
 for (const [file, pin] of Object.entries(sources)) {
+  // Link BCOM directly to the market model table
   if (file === bcomFile) {
     const table = catalog.find(c => c.id === "table-bcom-market-model");
     if (!table) throw Error("Missing BCOM table");
@@ -127,6 +129,7 @@ for (const [file, pin] of Object.entries(sources)) {
   const views = datasets.filter((d) => d.file === file);
   if (!views.length) throw Error("Unknown raw input " + file);
   const items = views.map((d) => {
+    // Use the same notebook for LNG send-out and capacity
     const notebook = notebooks.find(
       (n) => n.dataset === (d.id === "capacity" ? "lng" : d.id),
     );

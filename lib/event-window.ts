@@ -29,6 +29,7 @@ export function eventWindowFrame(
   const end = window === "invasion" ? 0 : Number(cell(calendar, period, "last_slot"));
   const rows: Row[] = [];
   if (window === "Estimation") {
+    // Use the preceding close for the first return in the window
     const returns = marketFrame(observations, "Log return");
     const first = String(cell(calendar, period, "source_first"));
     const last = String(cell(calendar, period, "source_last"));
@@ -38,6 +39,7 @@ export function eventWindowFrame(
       rows.push([start + i, row[0], observed, normal,
         typeof observed === "number" ? observed - normal : null, label]);
     }
+    // Check the number of returns and their mean against the estimation sample
     const valid = rows.map(r => r[2]).filter((v): v is number => typeof v === "number");
     if (valid.length !== cell(calendar, period, "valid_n") ||
       Math.abs(valid.reduce((a, b) => a + b, 0) / valid.length - normal) > 0.000001)

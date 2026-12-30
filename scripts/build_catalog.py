@@ -1,8 +1,4 @@
-"""Build a source inventory and a separate, content-addressed analytical release.
-
-Use the final PDF for numbering and location, with matching TeX for cells.
-No models are fitted.
-"""
+"""Read figure and table numbers from the PDF and table cells from LaTeX."""
 import argparse
 import csv
 import hashlib
@@ -81,7 +77,7 @@ def text(s):
     for a,b in {r"\%":"%",r"\&":"&",r"\_":"_",r"\$":"$",r"\,":" ",r"\;":" ",r"\ ":" ",r"\times":"×",r"\div":"÷",r"\leq":"≤",r"\geq":"≥",r"\approx":"≈",r"\Delta":"Δ",r"\tau":"τ",r"\mu":"μ",r"\alpha":"α",r"\beta":"β",r"\chi":"χ",r"\pm":"±",r"\sum":"Σ",r"\vert":"|",r"\textendash":"–",r"\textemdash":"—",r"\S":"§","---":"—","--":"–","~":" "}.items():
         s=s.replace(a,b)
     s=re.sub(r"\\(?:textbf|textit|emph|ensuremath|mathrm|text|mbox|operatorname|mathbf|boldsymbol|hat|overline|textnormal|textasciitilde|protect|raggedright|RaggedRight|arraybackslash)\b","",s)
-    # Protect literal set delimiters while removing TeX grouping braces.
+    # Keep braces around sets when stripping the LaTeX commands
     s=s.replace(r"\{","\ufff0").replace(r"\}","\ufff1")
     s=s.replace("$","").replace("{","").replace("}","").replace(r"\(","").replace(r"\)","")
     s=s.replace("\ufff0","{").replace("\ufff1","}").replace("R^2","R²").replace("χ^2","χ²")
@@ -114,8 +110,7 @@ def expand_cells(row, columns=()):
             val,_=braced(cell,j)
             start = len(cells)
             for col in range(start, start + int(m[1])):
-                # Model-level statistics span the estimate and p-value cells
-                # in print. A shared fit statistic has no coefficient p-value.
+                # Leave the p-value blank when a fit statistic spans both columns
                 is_p = columns and col > start and columns[col].endswith(" · p")
                 cells.append("" if is_p else text(val))
         else:
@@ -134,14 +129,14 @@ def parse_panel(block):
     block=re.sub(r"\\(?:c?midrule)(?:\([^)]*\))?\{[\d-]+\}", "", block)
     block=re.sub(r"\\(?:endfoot|endlastfoot|bottomrule|toprule|addlinespace)(?:\[[^\]]*\])?", "", block)
     block=re.sub(r"\\end\{(?:tabular\*?|tabularx|longtable)\}.*","",block,flags=re.S)
-    # First midrule separates composite headers from observations.
+    # Split the column headings from the data at the first midrule
     header,sep,body=block.partition(r"\midrule")
     rows=[expand_cells(r) for r in split_cells(header) if any(c.strip() for c in r)]
     if not sep or not rows:
         return None
     heading=None
     if len(rows)>1 and len(rows[0])>1 and len(set(rows[0]))==1:
-        # A heading spanning all columns belongs in the panel selector.
+        # Use the full-width heading as the panel title
         heading=rows.pop(0)[0]
     elif len(rows)==1 and len(rows[0])>1 and len(set(rows[0]))==1 and r"\midrule" in body:
         heading=rows[0][0]
@@ -165,7 +160,7 @@ def parse_panel(block):
     return {"columns":columns,"rows":out,**({"heading":heading} if heading else {})} if out else None
 
 def panels(block, typ):
-    # A two-line cell can contain its own tabular in the source.
+    # Join the two lines of a cell before splitting the table into panels
     block = re.sub(r"\\begin\{tabular\}\[t\]\{@\{\}l@\{\}\}(.*?)\\end\{tabular\}",
                    lambda m: m[1].replace(r"\\", " "), block, flags=re.S)
     block = re.sub(r"(?m)^[ \t]*\\(?:noalign\{|contractseparator\b).*?$", "", block)
@@ -190,7 +185,7 @@ def release(path, key, obj):
         raise ValueError(f"Existing release failed integrity check: {name}")
     return {"file":name,"sha256":sha,"bytes":len(data)}
 
-# Non-exhibit cross-references in the published PDF.
+# Look up citations, sections and equations referenced in the tables
 PUBLISHED_REFS = {
     "ref_yahoo_TTF": "n.d.-e", "ref_yahoo_NG": "n.d.-d",
     "ref_nbp_dataset": "n.d.-d", "ref_yahoo_JKM": "n.d.-c",
@@ -208,8 +203,7 @@ def caption_page(pages, kind, number, caption):
     candidates = [(i+1, p[m.end():]) for i,p in enumerate(pages) for m in tag.finditer(p)]
     if len(candidates) == 1:
         return candidates[0][0]
-    # A citation can end with a colon at a line break before an equation.
-    # Require caption text to distinguish that case from an exhibit heading.
+    # Check the caption when the same table or figure number appears in the text
     normal = lambda s: re.sub(r"[\W_]+", "", s.casefold())
     prefix = normal(text(caption))[:24]
     return next(page for page,following in candidates if normal(following).startswith(prefix))
@@ -256,7 +250,7 @@ def labelled_panels(slug, blocks, caption):
         out[0]["heading"] = "Physical data and coverage"
         out[1]["heading"] = "Forecast origins affected"
     elif slug in {"table-primary-window-sensitivity", "table-hdd-timing"}:
-        # Panel B spans two pages in the sensitivity results. Only one panel belongs in the selector.
+        # Join the two pages of Panel B
         if slug == "table-primary-window-sensitivity" and out[1].get("heading") == out[2].get("heading"):
             assert out[1]["heading"].startswith("Panel B.") and out[1]["columns"] == out[2]["columns"]
             out[1]["rows"].extend(out.pop(2)["rows"])
@@ -271,8 +265,7 @@ def labelled_panels(slug, blocks, caption):
         for row in out[1]["rows"]:
             row[4] = row[4].replace(",", ", ")
     elif slug == "table-contract-treatment-returns":
-        # The final line of panel A spans three cells and is a comparison
-        # between the preceding rows, not another daily return.
+        # Move the 28 February comparison to the notes below Panel A
         change = out[0]["rows"].pop()
         assert len(set(change[:-1])) == 1 and change[0].startswith("Change in the 28 February")
         out[0]["notes"].append(f"{change[0]}: {change[-1]}.")
@@ -286,7 +279,7 @@ def labelled_panels(slug, blocks, caption):
                 rows.append(row)
         panel["rows"] = rows
     elif slug in {"table-futures-data-sources", "table-pinball-loss"}:
-        # Repeat the provider or method so the rows remain meaningful after sorting.
+        # Fill in the provider or method before the rows can be sorted
         rows = out[0]["rows"]
         for i, row in enumerate(rows):
             if i and not row[0]:
@@ -359,12 +352,11 @@ def compile_catalog(tex_file,pdf_file,release_dir):
         last=(kind,number,captext,lab[1],[(typ,block)])
         records.append(last)
     assert all(counts[k]==len(v) for k,v in ids.items()),(counts,ids)
-    # The PDF cannot recreate the app-only views. Keep their definitions and data.
     def saved(name, default):
         path = META / name
         return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
 
-    # LaTeX labels identify the same exhibit even when its printed number changes.
+    # Match tables and figures by LaTeX label in case the numbering changes
     exhibits = json.loads((META / "exhibit-ids.json").read_text(encoding="utf-8"))
     by_label = {item["latexLabel"]: slug for slug, item in exhibits.items()}
     aliases = {item["legacyId"]: slug for slug, item in exhibits.items()}
@@ -409,8 +401,7 @@ def compile_catalog(tex_file,pdf_file,release_dir):
             entry["panelTitles"]=[p.get("heading","Panel "+chr(65+i)) for i,p in enumerate(pp)]
             if slug == "table-bcom-market-model":
                 entry["panelTitles"] = ["Panel A. Market models", "Panel B. Cumulative estimates"]
-            # Keep shared notes once and put continuation-specific notes on
-            # the individual panel, including an explicitly empty note list.
+            # Share notes only when every panel has the same ones
             notes=pp[0]["notes"]
             if all(p["notes"]==notes for p in pp):
                 for p in pp:
@@ -420,8 +411,7 @@ def compile_catalog(tex_file,pdf_file,release_dir):
             if slug == "table-pinball-loss" and not any("cross" in note.lower() for panel in pp for note in panel.get("notes",notes)):
                 notes.append("Before reordering, the linear quantiles crossed on 4 of 898 dates without news and 2 of 898 with news. The quantile forest had no crossings.")
             payload={"title":entry["caption"].split(" — Panel A")[0],"panels":pp,"notes":notes}
-            # The app keeps additional rows, precision and explanatory notes.
-            # Only reuse them for the exact release from which they were verified.
+            # Reuse the extra rows and precision only if both source files match
             if same_release and slug in previous:
                 retained = read_payload(previous[slug])
                 if retained and len(retained["panels"]) == len(pp):
@@ -433,6 +423,7 @@ def compile_catalog(tex_file,pdf_file,release_dir):
             if slug in TEXT_TABLES: contexts[slug]=payload
             else: entry["blob"]=release(release_dir,slug,payload)
         coverage.append(entry)
+    # Carry over the extra tables and figures that appear only in the app
     for key, extra in previous.items():
         if extra["number"] is not None:
             continue

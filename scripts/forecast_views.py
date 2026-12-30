@@ -35,6 +35,7 @@ def attach_raw_quantiles(issued, diagnostics):
         raw = json.loads(source["raw_quantiles"])
         if row["OriginDate"] != source["OriginDate"] or row["SessionSlot"] != source["SessionSlot"]:
             raise ValueError(f"Misaligned forecast origin for {key(row)}")
+        # Check that scoring used the three quantiles in ascending order
         scored = [row[f"q{tau}"] for tau in (10, 50, 90)]
         if len(raw) != 3 or not all(math.isclose(a, b, rel_tol=1e-10, abs_tol=1e-12) for a, b in zip(sorted(raw), scored)):
             raise ValueError(f"Scored bounds disagree with archived raw quantiles for {key(row)}")

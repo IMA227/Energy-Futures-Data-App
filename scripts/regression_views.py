@@ -15,6 +15,7 @@ def coefficient_records(records):
     for (model, term), rec in unique.items():
         persistence = term in PERSISTENCE_TERMS
         out = dict(rec)
+        # Leave the lagged return slope unchanged as both returns scale by 100
         if not persistence:
             for field in COEFFICIENT_FIELDS:
                 if out[field] is not None:

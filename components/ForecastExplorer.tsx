@@ -16,7 +16,7 @@ export default function ForecastExplorer({ id }: { id: string }) {
   const data = useMemo(() => frame && forecastDisplay(frame, view), [frame, view]);
   const choices: [Comparison, string][] = [["baseline", "Wind and B11"], ["omit", "Neither"], ["both", "Compare both"]];
   function changeView(next: Comparison) {
-    // Keep model, evaluation period and any other applicable filters when comparing.
+    // Keep the model and period fixed when switching generation inputs
     setChoice({ view: next, filters: { ...selected.current } });
   }
   const toggle = options.generation && (

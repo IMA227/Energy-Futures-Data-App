@@ -22,6 +22,7 @@ def inference_comparison(results):
 
     fields = ["hypothesis", "procedure", "reference_n", "event_n", "estimate_log_pp",
               "se_log_pp", "df", "CI_low_log_pp", "CI_high_log_pp", "p_two_sided"]
+    # Compare HAC and Welch intervals on the same eight event sessions
     welch = {r["hypothesis"]: r for r in records("welch-event")}
     observations = []
     for hypothesis in ("H1", "H2"):
